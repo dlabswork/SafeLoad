@@ -11,7 +11,7 @@ See the [Windows Installation Guide](INSTALL.md) for the full setup, offline ins
 Run in PowerShell on Windows 10/11 x64:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/SafeLoad/main/install.ps1)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/SafeLoad/main/install.ps1)))
 ```
 
 The installer downloads the latest Windows release from this public repository, verifies its SHA-256 checksum, installs under `%LOCALAPPDATA%\Programs\SafeLoad\versions`, creates Desktop and Start Menu shortcuts with the SafeLoad icon, and opens SafeLoad. The same icon appears on the taskbar while the app runs. No administrator account, Git, Python or Microsoft Office installation is required. GitHub access is required during installation; the app runs offline afterward. The executable is unsigned and normal organization software policies still apply. The command does not change PowerShell or Windows security policies. You can [review the installer](install.ps1) before running it.
@@ -20,7 +20,7 @@ To keep the icon on the taskbar after closing the app, right-click its running t
 
 Run the same command to install a newer release. Each installation uses a new version directory so an existing running app is not overwritten; shortcuts point to the new version. Older versions are retained. To uninstall, close SafeLoad, delete its installation directory and remove its two shortcuts.
 
-For a disconnected computer, download [the latest ZIP and checksum](https://github.com/aalokshah-business/SafeLoad/releases/latest) on an approved machine. Transfer them and `install.ps1`, then run:
+For a disconnected computer, download [the latest ZIP and checksum](https://github.com/dlabswork/SafeLoad/releases/latest) on an approved machine. Transfer them and `install.ps1`, then run:
 
 ```powershell
 & .\install.ps1 -ArchivePath .\SafeLoad-Windows-x64.zip -ChecksumPath .\SafeLoad-Windows-x64.zip.sha256
