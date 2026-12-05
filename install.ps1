@@ -28,7 +28,7 @@ if ($env:OS -ne 'Windows_NT' -or -not [Environment]::Is64BitOperatingSystem) {
 if ([bool]$ArchivePath -ne [bool]$ChecksumPath) {
     throw 'Supply both ArchivePath and ChecksumPath for an offline installation.'
 }
-$releaseBase = 'https://github.com/aalokshah-business/SafeLoad/releases/latest/download'
+$releaseBase = 'https://github.com/dlabswork/SafeLoad/releases/latest/download'
 $asset = 'SafeLoad-Windows-x64.zip'
 $work = Join-Path ([IO.Path]::GetTempPath()) ('SafeLoad-install-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work | Out-Null

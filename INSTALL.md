@@ -11,18 +11,18 @@ The app works locally. Scanning (tabs 1 and 2) never modifies the files being ch
 Open PowerShell and run:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/SafeLoad/main/install.ps1)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/SafeLoad/main/install.ps1)))
 ```
 
 The command runs [install.ps1](install.ps1), which:
 
-1. Downloads the latest [Windows release ZIP and SHA-256 checksum](https://github.com/aalokshah-business/SafeLoad/releases/latest).
+1. Downloads the latest [Windows release ZIP and SHA-256 checksum](https://github.com/dlabswork/SafeLoad/releases/latest).
 2. Verifies the checksum and rejects unsafe archive paths before extracting.
 3. Installs a new version under `%LOCALAPPDATA%\Programs\SafeLoad\versions`.
 4. Creates **SafeLoad** shortcuts on the Desktop and in the Start Menu, with the application icon.
 5. Attempts to open SafeLoad.
 
-You can [review the script](https://github.com/aalokshah-business/SafeLoad/blob/main/install.ps1) before running it. It does not disable App Control, change execution policy, install certificates, or clear downloaded-file zone metadata. A SHA-256 checksum checks the downloaded package against the published hash; it is not a publisher signature or Windows policy approval.
+You can [review the script](https://github.com/dlabswork/SafeLoad/blob/main/install.ps1) before running it. It does not disable App Control, change execution policy, install certificates, or clear downloaded-file zone metadata. A SHA-256 checksum checks the downloaded package against the published hash; it is not a publisher signature or Windows policy approval.
 
 ## Shortcuts And Taskbar Icon
 
@@ -64,7 +64,7 @@ To uninstall, close SafeLoad, remove `%LOCALAPPDATA%\Programs\SafeLoad`, and del
 
 ## Offline Installation
 
-On an approved connected machine, download these files from the [same release](https://github.com/aalokshah-business/SafeLoad/releases/latest):
+On an approved connected machine, download these files from the [same release](https://github.com/dlabswork/SafeLoad/releases/latest):
 
 - `SafeLoad-Windows-x64.zip`
 - `SafeLoad-Windows-x64.zip.sha256`
@@ -102,9 +102,9 @@ Microsoft references: [App Control troubleshooting](https://learn.microsoft.com/
 
 The comparison below is based on AskAi commit `bbae260e66212103f2f566c87309d201ad0d55bf` inspected locally:
 
-- [AskAi's Windows desktop builder](https://github.com/aalokshah-business/AskAi/blob/bbae260e66212103f2f566c87309d201ad0d55bf/lib/desktop.js) compiles `standalone/desktop.cs` locally with the Windows .NET Framework compiler, creates a source-hash-named executable under `desktop-bin`, and creates shortcuts to it.
-- [Its Windows UI](https://github.com/aalokshah-business/AskAi/blob/bbae260e66212103f2f566c87309d201ad0d55bf/standalone/desktop.cs) is a .NET Windows Forms app. It starts an installed Node.js runtime for its desktop bridge and commands. Windows does not use the Linux Python UI path.
-- [Its bootstrap](https://github.com/aalokshah-business/AskAi/blob/bbae260e66212103f2f566c87309d201ad0d55bf/get.ps1) retrieves source. It also contains downloaded-file metadata removal and a process-specific PowerShell execution-policy override. SafeLoad does not adopt those operations as a remedy for an App Control block.
+- [AskAi's Windows desktop builder](https://github.com/dlabswork/AskAi/blob/bbae260e66212103f2f566c87309d201ad0d55bf/lib/desktop.js) compiles `standalone/desktop.cs` locally with the Windows .NET Framework compiler, creates a source-hash-named executable under `desktop-bin`, and creates shortcuts to it.
+- [Its Windows UI](https://github.com/dlabswork/AskAi/blob/bbae260e66212103f2f566c87309d201ad0d55bf/standalone/desktop.cs) is a .NET Windows Forms app. It starts an installed Node.js runtime for its desktop bridge and commands. Windows does not use the Linux Python UI path.
+- [Its bootstrap](https://github.com/dlabswork/AskAi/blob/bbae260e66212103f2f566c87309d201ad0d55bf/get.ps1) retrieves source. It also contains downloaded-file metadata removal and a process-specific PowerShell execution-policy override. SafeLoad does not adopt those operations as a remedy for an App Control block.
 - SafeLoad downloads a self-contained, prebuilt PyInstaller executable with its Python runtime and native document libraries. The destination does not compile the application or install Python/Node.js.
 
 Local compilation, trusted runtime availability, file origin, reputation, signing, and organization-specific rules can produce different outcomes. AskAi running on a machine does not establish that another executable is permitted there. The exact allow decision for AskAi requires that machine's policy evidence. AskAi's builder also explicitly reports application-control and permission failures rather than guaranteeing it will run everywhere.
