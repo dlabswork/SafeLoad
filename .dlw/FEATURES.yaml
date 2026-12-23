@@ -1,0 +1,5 @@
+# Feature inventory. Suggested features stay "proposed" until a human approves them.
+# A platform missing under "platforms" is treated as applicable.
+schema_version: 1
+requirement_revision: 1
+features: []

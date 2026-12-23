@@ -1,0 +1,52 @@
+# DLabs Work project profile (schema version 1).
+# "undecided" and null mark open decisions. They are not facts: dlw never invents them.
+# Fill them in through P00 or by hand, then run `dlw validate`.
+schema_version: 1
+project:
+  id: "180e88f8-5740-4504-ae74-1ce89654d675"
+  name: "SafeLoad"
+  description: ""        # vision and purpose; planning needs this
+  revision: 1
+  lifecycle: discovery
+platforms:
+  order: [desktop]
+  shared_workspace: false
+  android: { enabled: false, path: android, stack: null }
+  web: { enabled: false, path: web, stack: null }
+  ios: { enabled: false, path: ios, stack: null }
+  desktop: { enabled: true, path: desktop, stack: null }
+  firmware: { enabled: false, path: firmware, stack: null }
+  software: { enabled: false, path: software, stack: null }
+localization:
+  default: en
+  supported: [en]
+design:
+  themes: [light, dark]
+  accessibility_target: null
+backend:
+  strategy: undecided
+  authentication: undecided
+  synchronization: undecided
+  contract_paths: []
+features_file: .dlw/FEATURES.yaml
+architecture_file: .dlw/ARCHITECTURE.md
+references: []
+quality:
+  checks: []             # argv arrays only, for example { id: android-unit, platform: android, argv: [./gradlew, test], cwd: android }
+  release_requires_full_review: true
+execution:
+  default_runner: manual
+  allow_network: false
+  retry_limit: 2
+  deployment: manual
+model_policy:
+  implementation: { provider: codex, model: null }
+  architecture: { provider: browser_manual, model: null }
+  review: { provider: browser_manual, model: null }
+  max_cost_per_run: null
+  currency: USD
+context:
+  max_estimated_tokens: 12000
+  include: []
+  exclude: [".env", ".env.*", "**/.env", "**/.env.*", "**/secrets/**", "**/build/**", "**/node_modules/**"]
+extensions: {}
