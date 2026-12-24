@@ -8,9 +8,9 @@
       "platform": "all",
       "title": "Repository and reference discovery",
       "source_digest": "86fa791116e5b130765e2df8fdf8dda52309e4bbaa7636692d103ecafec485c7",
-      "revision": 36,
+      "revision": 42,
       "created_at": "2026-12-23T17:35:46.574Z",
-      "updated_at": "2026-12-24T02:44:52.740Z",
+      "updated_at": "2026-12-24T12:17:46.208Z",
       "last_run_at": null,
       "checkpoint": null,
       "items": [
@@ -29,66 +29,71 @@
           "id": "C-ad9348847101-1",
           "category": "P01 Repository and reference discovery: [Project Name]",
           "text": "- G02 Original visual quality: derive hierarchy, typography, spacing, illustrations, clipart, charts and motion from this project's audience and goal. References are inspiration only; never reproduce their names, prose, palettes, layouts, code or assets. Use original or properly licensed resources, record provenance and preserve copyright notices. In review, record copyright for copy, images, fonts, icons, code and third-party packages. Each item is original or licensed. A missing license or a copied asset is a finding. Decorative watermarks/backdrops must not obscure content or be confused with legal ownership marks.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-23T17:35:46.574Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-f42636c179bd-1",
           "category": "P01 Repository and reference discovery: [Project Name]",
           "text": "- G03 Themes and appearance: plan four distinct project-specific color/artwork themes for apps, with at least three unless an explicit exception is approved. Each supports light and dark; system appearance is a separate preference. Web needs appearance and text-size controls, plus multiple color presets when appropriate to its identity. Persist preferences; use shared semantic tokens and consistent components, states, headers and footers. Respect reduced motion, readable contrast, keyboard/screen-reader access and native text scaling.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-23T17:35:46.574Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-32917df04d62-1",
           "category": "P01 Repository and reference discovery: [Project Name]",
           "text": "- G04 Complete localization: confirm the supported-language matrix at scoping; the default product requirement is English, Gujarati (`gu`), Hindi (`hi`) and Marathi (`mr`) across the three platforms. A selected language covers every page, screen, dialog, validation/error, notification and generated report, including dynamic application-owned copy. Do not conceal missing translations with English fallback. Check Indic shaping, fonts, clipping and formats, not only key parity. Preserve user-entered content unless translation is explicitly authorized; document proper-name/source-quotation exceptions.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner confirms the supported languages and a native reviewer. <PLACEHOLDER: languages, reviewer> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-23T17:35:46.574Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-ba8f84f08c4a-1",
           "category": "P01 Repository and reference discovery: [Project Name]",
           "text": "- G05 Data safety and trust: treat zero silent user-data loss as an acceptance requirement, not an unprovable guarantee. Preserve data and settings through crashes, upgrades, migrations and failed imports. After the first deployment, every later release, including a small update, must still show the data a person already saved on a website, Android, iOS, desktop, or any other application they use. If a change would drop, reset, hide, or fail to open that data, highlight it as a finding in the investigation, the review, and the deployment prompt. It does not pass. Validate before committing, retain recoverable last-good state and test backup restoration. Never repair a bug by wiping user data or using destructive migration fallbacks. Protect account isolation, secrets, sessions, logs, exports, retention and copyright/licensing throughout.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "MakeItSafe rewrites files in place after a confirmation and keeps no backup; removed lines cannot be restored. <PLACEHOLDER: owner accepts this or asks for a backup before rewrite> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-23T17:35:46.574Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-84285f9494b3-1",
           "category": "P01 Repository and reference discovery: [Project Name]",
           "text": "- G06 Product services: where reports exist, provide usable localized PDF export/download and appropriate sharing. Plan device import/export and user-controlled cloud/Google Drive backup when applicable, with consent, quota/retention settings and safe restore. Where accounts are required, include sign-up, login, forgotten-password recovery and shared account/entitlement behavior. Provide dedicated feedback and support paths; do not force accounts onto a public informational site merely to satisfy a checklist.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner decides report, backup, account, feedback and support scope. <PLACEHOLDER: decision per feature> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-23T17:35:46.574Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-149e2c643911-1",
           "category": "P01 Repository and reference discovery: [Project Name]",
           "text": "- G07 Optional assistance: assess voice input/assistant and read-aloud controls for suitable workflows; document value, privacy, language availability and text alternatives before implementation. AI integration may include approved Internet research, retrieval and tool-assisted actions, with provenance, injection defenses, permissions, human control and spending limits. Neither this policy nor a prompt download authorizes paid calls, purchases, deployment or third-party load tests.",
-          "state": "pending",
+          "state": "done",
           "owner": "ai",
-          "note": "",
-          "evidence": [],
-          "updated_at": "2026-12-23T17:35:46.574Z",
+          "note": "Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md.",
+          "evidence": [
+            {
+              "path": "test/evidence/dlw-checks-2026-12-24.md",
+              "digest": "e25769cdcd5a338df2b0486f856f9744557928436c142afe20836a7c0adf97c5"
+            }
+          ],
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -1055,6 +1060,66 @@
           },
           "action": "item",
           "note": "A41 => done: Server, fetch, auth and export lines listed with locations. Static scan, test/evidence/dlw-verification-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A2 => blocked: Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A3 => blocked: Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A4 => blocked: Owner confirms the supported languages and a native reviewer. <PLACEHOLDER: languages, reviewer> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A5 => blocked: MakeItSafe rewrites files in place after a confirmation and keeps no backup; removed lines cannot be restored. <PLACEHOLDER: owner accepts this or asks for a backup before rewrite> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A6 => blocked: Owner decides report, backup, account, feedback and support scope. <PLACEHOLDER: decision per feature> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A7 => done: Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md.",
           "snapshot": null
         }
       ]
@@ -2778,9 +2843,9 @@
       "platform": "desktop",
       "title": "Desktop complete verification",
       "source_digest": "4574dac6a33fa92b9280d1108e459cc2fa5aa0741912f2ab95c64a791616082a",
-      "revision": 57,
+      "revision": 78,
       "created_at": "2026-12-24T02:35:43.400Z",
-      "updated_at": "2026-12-24T02:45:26.348Z",
+      "updated_at": "2026-12-24T12:18:58.061Z",
       "last_run_at": null,
       "checkpoint": null,
       "items": [
@@ -2799,22 +2864,22 @@
           "id": "C-6ff0259a2d12-1",
           "category": "P34 Delta review and regression planning: [Project Name]",
           "text": "- G02 Original visual quality: derive hierarchy, typography, spacing, illustrations, clipart, charts and motion from this project's audience and goal. References are inspiration only; never reproduce their names, prose, palettes, layouts, code or assets. Use original or properly licensed resources, record provenance and preserve copyright notices. In review, record copyright for copy, images, fonts, icons, code and third-party packages. Each item is original or licensed. A missing license or a copied asset is a finding. Decorative watermarks/backdrops must not obscure content or be confused with legal ownership marks.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-dfd07238edc7-1",
           "category": "P34 Delta review and regression planning: [Project Name]",
           "text": "- G03 Themes and appearance: plan four distinct project-specific color/artwork themes for apps, with at least three unless an explicit exception is approved. Each supports light and dark; system appearance is a separate preference. Web needs appearance and text-size controls, plus multiple color presets when appropriate to its identity. Persist preferences; use shared semantic tokens and consistent components, states, headers and footers. Respect reduced motion, readable contrast, keyboard/screen-reader access and native text scaling.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -2832,33 +2897,38 @@
           "id": "C-686b35d08dc8-1",
           "category": "P34 Delta review and regression planning: [Project Name]",
           "text": "- G05 Data safety and trust: treat zero silent user-data loss as an acceptance requirement, not an unprovable guarantee. Preserve data and settings through crashes, upgrades, migrations and failed imports. After the first deployment, every later release, including a small update, must still show the data a person already saved on a website, Android, iOS, desktop, or any other application they use. If a change would drop, reset, hide, or fail to open that data, highlight it as a finding in the investigation, the review, and the deployment prompt. It does not pass. Validate before committing, retain recoverable last-good state and test backup restoration. Never repair a bug by wiping user data or using destructive migration fallbacks. Protect account isolation, secrets, sessions, logs, exports, retention and copyright/licensing throughout.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "MakeItSafe rewrites files in place after a confirmation and keeps no backup; removed lines cannot be restored. <PLACEHOLDER: owner accepts this or asks for a backup before rewrite> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-fba898906bb5-1",
           "category": "P34 Delta review and regression planning: [Project Name]",
           "text": "- G06 Product services: where reports exist, provide usable localized PDF export/download and appropriate sharing. Plan device import/export and user-controlled cloud/Google Drive backup when applicable, with consent, quota/retention settings and safe restore. Where accounts are required, include sign-up, login, forgotten-password recovery and shared account/entitlement behavior. Provide dedicated feedback and support paths; do not force accounts onto a public informational site merely to satisfy a checklist.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner decides report, backup, account, feedback and support scope. <PLACEHOLDER: decision per feature> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-59a4964c6fc1-1",
           "category": "P34 Delta review and regression planning: [Project Name]",
           "text": "- G07 Optional assistance: assess voice input/assistant and read-aloud controls for suitable workflows; document value, privacy, language availability and text alternatives before implementation. AI integration may include approved Internet research, retrieval and tool-assisted actions, with provenance, injection defenses, permissions, human control and spending limits. Neither this policy nor a prompt download authorizes paid calls, purchases, deployment or third-party load tests.",
-          "state": "pending",
+          "state": "done",
           "owner": "ai",
-          "note": "",
-          "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "note": "Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md.",
+          "evidence": [
+            {
+              "path": "test/evidence/dlw-checks-2026-12-24.md",
+              "digest": "e25769cdcd5a338df2b0486f856f9744557928436c142afe20836a7c0adf97c5"
+            }
+          ],
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -3269,22 +3339,22 @@
           "id": "C-beb17195ef96-1",
           "category": "Steps",
           "text": "- UX01 Build an applicability matrix by screen/route and feature. Include normal, loading, empty, error, offline, permission-denied and recovery states. Tie each design choice to the project's vision; references supply quality observations, never a design to copy. Use original wireframes/moodboards, then actual rendered product baselines with approved synthetic data.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-35fa88532376-1",
           "category": "Steps",
           "text": "- UX02 Separate color/artwork theme IDs from light/dark/system appearance. Verify at least three app themes (four by default), theme-specific decorative backgrounds/watermarks, persistent selection, readable overlay contrast and consistency across cards, forms, charts, menus, dialogs, headers and footers. Offer web color presets and text-size controls; preserve browser zoom and native Dynamic Type/font scaling.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -3302,11 +3372,11 @@
           "id": "C-d39932ce48b0-1",
           "category": "Steps",
           "text": "- UX04 Inspect the complete `en`, `gu`, `hi`, `mr` journey inventory: navigation, search, forms, validation, dialogs, accessibility labels, notifications, account/recovery/support flows, server-provided product copy and PDF/share output. Fail untranslated or mixed-language application text. Validate plural/date/number formats, Gujarati/Devanagari shaping, line height, long strings and missing glyphs at large text sizes. Native-language review and actual rendered evidence supplement dictionary checks.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner confirms the supported languages and a native reviewer. <PLACEHOLDER: languages, reviewer> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -3324,11 +3394,11 @@
           "id": "C-3348181b39f8-1",
           "category": "Steps",
           "text": "- UX06 Where identity is in scope, verify sign-up, login, password recovery, session expiry/revocation and account deletion/retention decisions, with localized accessible errors and cross-account isolation. Shared account/subscription state must agree across platforms without trusting client entitlement flags. Dedicated feedback/support pages must have a working, accessible submission or contact route, privacy controls, confirmation and failure/retry behavior.",
-          "state": "pending",
+          "state": "not_applicable",
           "owner": "ai",
-          "note": "",
+          "note": "No accounts, sign-in or sessions exist in this tool. See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -3346,33 +3416,33 @@
           "id": "C-0dbd8ce3e260-1",
           "category": "Steps",
           "text": "- UX08 Review an explicit matrix of themes, appearances, languages, text scales, viewports/devices and motion settings. Cover every critical workflow and each language; use justified pairwise coverage for additional combinations and state omissions. Pin renderer/fonts/test data/time for visual comparisons; view screenshots and diffs, and obtain required design approval. Never raise tolerances, hide content or refresh baselines merely to turn a failure green.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-1d78416bd8b2-1",
           "category": "Steps",
           "text": "- UX09 For mobile UI, apply accepted type/visual criteria at each workflow stage. Audit shared tokens and overrides, casing, density, alignment, action hierarchy and competing decoration. Account for each screen/state as accepted, defective, uninspected or not applicable with evidence/reason and ordered repairs. Reuse components; extra fonts, artwork, dependencies or settings need a product reason.",
-          "state": "pending",
+          "state": "not_applicable",
           "owner": "ai",
-          "note": "",
+          "note": "Mobile UI criteria: this project is a desktop/command-line tool with no mobile target. See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
           "id": "C-e07f71bdc7c0-1",
           "category": "Steps",
           "text": "- UX10 Preserve mobile text scaling. Inspect narrow layouts, long localized navigation/actions, default and largest supported accessibility text, combined with approved in-app preferences. Do not shrink labels, clamp scale, hide essential copy or weaken checks to fit fixed layouts. Reflow or use a verified platform-supported accessible alternative; document native-control exceptions. Spoken labels do not prove visual readability.",
-          "state": "pending",
+          "state": "not_applicable",
           "owner": "ai",
-          "note": "",
+          "note": "Mobile text scaling: no mobile target. See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -3412,11 +3482,11 @@
           "id": "C-e457ef938905-1",
           "category": "Steps",
           "text": "- RD03 Device and cloud import/export need schema/size/path validation, preview and an explicit merge/replace decision before mutation. Use OS file pickers and durable user-selected locations, not only disposable app caches. For approved Google Drive support, distinguish visible user-owned backups from hidden app configuration, use least-privilege consent, and handle revoked access, quota, partial uploads, concurrency, encryption/key recovery, retention and deletion. Test restoration; an upload receipt alone proves no recoverability.",
-          "state": "pending",
+          "state": "not_applicable",
           "owner": "ai",
-          "note": "",
+          "note": "No device or cloud import or export: the tool scans local files and saves a text report. See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -3445,11 +3515,11 @@
           "id": "C-23d136ffc0a9-1",
           "category": "Steps",
           "text": "- RD06 Include approved baseline latency, startup, frame/rendering, memory, battery or web-vitals budgets as relevant; memory budgets need retained-object evidence from repeated cycles, not resident size. Plan functional and negative paths, contract/integration/E2E, visual/localization/accessibility, security, upgrade/backup recovery, performance, and bounded load/stress/spike/soak tests. Use synthetic data, workload/stop limits and explicit authorization; never stress production, paid providers or third parties by default. Distinguish lab results from field guarantees.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "No approved performance budget. <PLACEHOLDER: approved budgets> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -3478,11 +3548,11 @@
           "id": "C-6a3e892bde7f-1",
           "category": "Steps",
           "text": "- RD09 After the first deployment, upgrade from the previous version with saved user data still present and confirm that data still appears. Cover a website, Android, iOS, desktop, and any other application a person uses. A major or minor update that would wipe, reset, hide, or fail to open that data is a highlighted finding in review and deployment. The first install has no earlier user data to preserve. Do not call the release ready while that finding is open.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "Needs a released earlier version with real saved data. <PLACEHOLDER: release owner, previous version> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -3810,11 +3880,11 @@
           "id": "C-004ddced165d-1",
           "category": "Evidence reuse and release decisions",
           "text": "- TC01 Matrix: lowest, middle and target platform versions; small and large screens; light and dark; each language; normal and large text; slow, offline, interrupted, timeout, authorization-failure, server-error and malformed-response networks. Emulators are not real-device compatibility; test the release artifact too.",
-          "state": "pending",
+          "state": "blocked",
           "owner": "ai",
-          "note": "",
+          "note": "<PLACEHOLDER: lowest and target operating system versions and machines> See test/evidence/dlw-checks-2026-12-24.md.",
           "evidence": [],
-          "updated_at": "2026-12-24T02:35:43.400Z",
+          "updated_at": "2026-12-24T12:17:46.208Z",
           "custom": false
         },
         {
@@ -4148,6 +4218,61 @@
           "evidence": [],
           "custom": true,
           "updated_at": "2026-12-24T02:45:26.348Z"
+        },
+        {
+          "id": "U-00e16adc-283d-428f-a2d0-82650c99dc42",
+          "category": "Human decisions and checks",
+          "text": "Approve themes, design direction and visual baselines: <PLACEHOLDER: decision>",
+          "state": "pending",
+          "owner": "human",
+          "note": "Needed to close G02, G03, UX01, UX02 and UX08.",
+          "evidence": [],
+          "custom": true,
+          "updated_at": "2026-12-24T12:18:10.163Z"
+        },
+        {
+          "id": "U-5f830492-5b96-4dc3-8562-933b94283d91",
+          "category": "Human decisions and checks",
+          "text": "Confirm supported languages and a native reviewer: <PLACEHOLDER: languages, reviewer>",
+          "state": "pending",
+          "owner": "human",
+          "note": "Needed to close G04 and UX04.",
+          "evidence": [],
+          "custom": true,
+          "updated_at": "2026-12-24T12:18:23.831Z"
+        },
+        {
+          "id": "U-e0051812-66bb-4c27-8a31-c482992e7c69",
+          "category": "Human decisions and checks",
+          "text": "Decide report, backup, account, feedback and support scope: <PLACEHOLDER: decision per feature>",
+          "state": "pending",
+          "owner": "human",
+          "note": "Needed to close G06.",
+          "evidence": [],
+          "custom": true,
+          "updated_at": "2026-12-24T12:18:34.259Z"
+        },
+        {
+          "id": "U-a32de78e-92e6-4382-b46f-fd32ca63c8cf",
+          "category": "Human decisions and checks",
+          "text": "Name supported operating system versions, test machines, budgets and release owner: <PLACEHOLDER: versions, machines, numbers, name>",
+          "state": "pending",
+          "owner": "human",
+          "note": "Needed to close RD06, RD09 and TC01.",
+          "evidence": [],
+          "custom": true,
+          "updated_at": "2026-12-24T12:18:44.254Z"
+        },
+        {
+          "id": "U-19cc83c3-aae2-4b34-8d11-559a76c57914",
+          "category": "Human decisions and checks",
+          "text": "Decide whether MakeItSafe must keep a backup before rewriting files: <PLACEHOLDER: decision>",
+          "state": "pending",
+          "owner": "human",
+          "note": "Needed to close G05.",
+          "evidence": [],
+          "custom": true,
+          "updated_at": "2026-12-24T12:18:58.061Z"
         }
       ],
       "history": [
@@ -4719,6 +4844,216 @@
           },
           "action": "item",
           "note": "U-34e145a1-9fac-4cbc-a097-c231578bdf99 => pending: Load, stress and soak checks stay blocked until then.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A2 => blocked: Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A3 => blocked: Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A5 => blocked: MakeItSafe rewrites files in place after a confirmation and keeps no backup; removed lines cannot be restored. <PLACEHOLDER: owner accepts this or asks for a backup before rewrite> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A6 => blocked: Owner decides report, backup, account, feedback and support scope. <PLACEHOLDER: decision per feature> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A7 => done: Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A37 => blocked: Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A38 => blocked: Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A40 => blocked: Owner confirms the supported languages and a native reviewer. <PLACEHOLDER: languages, reviewer> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A42 => not_applicable: No accounts, sign-in or sessions exist in this tool. See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A44 => blocked: Owner decision on themes, design direction and visual baselines. <PLACEHOLDER: decision> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A45 => not_applicable: Mobile UI criteria: this project is a desktop/command-line tool with no mobile target. See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A46 => not_applicable: Mobile text scaling: no mobile target. See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A50 => not_applicable: No device or cloud import or export: the tool scans local files and saves a text report. See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A53 => blocked: No approved performance budget. <PLACEHOLDER: approved budgets> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A56 => blocked: Needs a released earlier version with real saved data. <PLACEHOLDER: release owner, previous version> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:17:46.208Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A83 => blocked: <PLACEHOLDER: lowest and target operating system versions and machines> See test/evidence/dlw-checks-2026-12-24.md.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:18:10.163Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "U-00e16adc-283d-428f-a2d0-82650c99dc42 => pending: Needed to close G02, G03, UX01, UX02 and UX08.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:18:23.831Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "U-5f830492-5b96-4dc3-8562-933b94283d91 => pending: Needed to close G04 and UX04.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:18:34.259Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "U-e0051812-66bb-4c27-8a31-c482992e7c69 => pending: Needed to close G06.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:18:44.254Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "U-a32de78e-92e6-4382-b46f-fd32ca63c8cf => pending: Needed to close RD06, RD09 and TC01.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-24T12:18:58.061Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "U-19cc83c3-aae2-4b34-8d11-559a76c57914 => pending: Needed to close G05.",
           "snapshot": null
         }
       ]

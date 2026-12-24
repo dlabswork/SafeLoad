@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Desktop complete verification
 
-Prompt: desktop-testing; Platform: desktop; Revision: 57.
-Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-24T02:45:26.348Z; Last Completed Run: Never.
+Prompt: desktop-testing; Platform: desktop; Revision: 78.
+Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-24T12:18:58.061Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -17,20 +17,20 @@ Evidence: None.
 
 ### A2 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G02 Original visual quality: derive hierarchy, typography, spacing, illustrations, clipart, charts and motion from this project's audience and goal. References are inspiration only; never reproduce their names, prose, palettes, layouts, code or assets. Use original or properly licensed resources, record provenance and preserve copyright notices. In review, record copyright for copy, images, fonts, icons, code and third-party packages. Each item is original or licensed. A missing license or a copied asset is a finding. Decorative watermarks/backdrops must not obscure content or be confused with legal ownership marks.
 
-Note: None.
+Note: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A3 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G03 Themes and appearance: plan four distinct project-specific color/artwork themes for apps, with at least three unless an explicit exception is approved. Each supports light and dark; system appearance is a separate preference. Web needs appearance and text-size controls, plus multiple color presets when appropriate to its identity. Persist preferences; use shared semantic tokens and consistent components, states, headers and footers. Respect reduced motion, readable contrast, keyboard/screen-reader access and native text scaling.
 
-Note: None.
+Note: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A4 — P34 Delta review and regression planning: [Project Name]
@@ -44,30 +44,30 @@ Evidence: None.
 
 ### A5 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G05 Data safety and trust: treat zero silent user-data loss as an acceptance requirement, not an unprovable guarantee. Preserve data and settings through crashes, upgrades, migrations and failed imports. After the first deployment, every later release, including a small update, must still show the data a person already saved on a website, Android, iOS, desktop, or any other application they use. If a change would drop, reset, hide, or fail to open that data, highlight it as a finding in the investigation, the review, and the deployment prompt. It does not pass. Validate before committing, retain recoverable last-good state and test backup restoration. Never repair a bug by wiping user data or using destructive migration fallbacks. Protect account isolation, secrets, sessions, logs, exports, retention and copyright/licensing throughout.
 
-Note: None.
+Note: MakeItSafe rewrites files in place after a confirmation and keeps no backup; removed lines cannot be restored. &lt;PLACEHOLDER: owner accepts this or asks for a backup before rewrite&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A6 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G06 Product services: where reports exist, provide usable localized PDF export/download and appropriate sharing. Plan device import/export and user-controlled cloud/Google Drive backup when applicable, with consent, quota/retention settings and safe restore. Where accounts are required, include sign-up, login, forgotten-password recovery and shared account/entitlement behavior. Provide dedicated feedback and support paths; do not force accounts onto a public informational site merely to satisfy a checklist.
 
-Note: None.
+Note: Owner decides report, backup, account, feedback and support scope. &lt;PLACEHOLDER: decision per feature&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A7 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G07 Optional assistance: assess voice input/assistant and read-aloud controls for suitable workflows; document value, privacy, language availability and text alternatives before implementation. AI integration may include approved Internet research, retrieval and tool-assisted actions, with provenance, injection defenses, permissions, human control and spending limits. Neither this policy nor a prompt download authorizes paid calls, purchases, deployment or third-party load tests.
 
-Note: None.
-Evidence: None.
+Note: Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md..
+Evidence: test/evidence/dlw-checks-2026-12-24.md (e25769cdcd5a338df2b0486f856f9744557928436c142afe20836a7c0adf97c5).
 
 ### A8 — P34 Delta review and regression planning: [Project Name]
 
@@ -332,20 +332,20 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01b
 
 ### A37 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - UX01 Build an applicability matrix by screen/route and feature. Include normal, loading, empty, error, offline, permission-denied and recovery states. Tie each design choice to the project's vision; references supply quality observations, never a design to copy. Use original wireframes/moodboards, then actual rendered product baselines with approved synthetic data.
 
-Note: None.
+Note: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A38 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - UX02 Separate color/artwork theme IDs from light/dark/system appearance. Verify at least three app themes (four by default), theme-specific decorative backgrounds/watermarks, persistent selection, readable overlay contrast and consistency across cards, forms, charts, menus, dialogs, headers and footers. Offer web color presets and text-size controls; preserve browser zoom and native Dynamic Type/font scaling.
 
-Note: None.
+Note: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A39 — Steps
@@ -359,11 +359,11 @@ Evidence: None.
 
 ### A40 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - UX04 Inspect the complete `en`, `gu`, `hi`, `mr` journey inventory: navigation, search, forms, validation, dialogs, accessibility labels, notifications, account/recovery/support flows, server-provided product copy and PDF/share output. Fail untranslated or mixed-language application text. Validate plural/date/number formats, Gujarati/Devanagari shaping, line height, long strings and missing glyphs at large text sizes. Native-language review and actual rendered evidence supplement dictionary checks.
 
-Note: None.
+Note: Owner confirms the supported languages and a native reviewer. &lt;PLACEHOLDER: languages, reviewer&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A41 — Steps
@@ -377,11 +377,11 @@ Evidence: None.
 
 ### A42 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: not_applicable; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - UX06 Where identity is in scope, verify sign-up, login, password recovery, session expiry/revocation and account deletion/retention decisions, with localized accessible errors and cross-account isolation. Shared account/subscription state must agree across platforms without trusting client entitlement flags. Dedicated feedback/support pages must have a working, accessible submission or contact route, privacy controls, confirmation and failure/retry behavior.
 
-Note: None.
+Note: No accounts, sign-in or sessions exist in this tool. See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A43 — Steps
@@ -395,29 +395,29 @@ Evidence: None.
 
 ### A44 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - UX08 Review an explicit matrix of themes, appearances, languages, text scales, viewports/devices and motion settings. Cover every critical workflow and each language; use justified pairwise coverage for additional combinations and state omissions. Pin renderer/fonts/test data/time for visual comparisons; view screenshots and diffs, and obtain required design approval. Never raise tolerances, hide content or refresh baselines merely to turn a failure green.
 
-Note: None.
+Note: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A45 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: not_applicable; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - UX09 For mobile UI, apply accepted type/visual criteria at each workflow stage. Audit shared tokens and overrides, casing, density, alignment, action hierarchy and competing decoration. Account for each screen/state as accepted, defective, uninspected or not applicable with evidence/reason and ordered repairs. Reuse components; extra fonts, artwork, dependencies or settings need a product reason.
 
-Note: None.
+Note: Mobile UI criteria: this project is a desktop/command-line tool with no mobile target. See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A46 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: not_applicable; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - UX10 Preserve mobile text scaling. Inspect narrow layouts, long localized navigation/actions, default and largest supported accessibility text, combined with approved in-app preferences. Do not shrink labels, clamp scale, hide essential copy or weaken checks to fit fixed layouts. Reflow or use a verified platform-supported accessible alternative; document native-control exceptions. Spoken labels do not prove visual readability.
 
-Note: None.
+Note: Mobile text scaling: no mobile target. See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A47 — Steps
@@ -449,11 +449,11 @@ Evidence: None.
 
 ### A50 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: not_applicable; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - RD03 Device and cloud import/export need schema/size/path validation, preview and an explicit merge/replace decision before mutation. Use OS file pickers and durable user-selected locations, not only disposable app caches. For approved Google Drive support, distinguish visible user-owned backups from hidden app configuration, use least-privilege consent, and handle revoked access, quota, partial uploads, concurrency, encryption/key recovery, retention and deletion. Test restoration; an upload receipt alone proves no recoverability.
 
-Note: None.
+Note: No device or cloud import or export: the tool scans local files and saves a text report. See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A51 — Steps
@@ -476,11 +476,11 @@ Evidence: None.
 
 ### A53 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - RD06 Include approved baseline latency, startup, frame/rendering, memory, battery or web-vitals budgets as relevant; memory budgets need retained-object evidence from repeated cycles, not resident size. Plan functional and negative paths, contract/integration/E2E, visual/localization/accessibility, security, upgrade/backup recovery, performance, and bounded load/stress/spike/soak tests. Use synthetic data, workload/stop limits and explicit authorization; never stress production, paid providers or third parties by default. Distinguish lab results from field guarantees.
 
-Note: None.
+Note: No approved performance budget. &lt;PLACEHOLDER: approved budgets&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A54 — Steps
@@ -503,11 +503,11 @@ Evidence: None.
 
 ### A56 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - RD09 After the first deployment, upgrade from the previous version with saved user data still present and confirm that data still appears. Cover a website, Android, iOS, desktop, and any other application a person uses. A major or minor update that would wipe, reset, hide, or fail to open that data is a highlighted finding in review and deployment. The first install has no earlier user data to preserve. Do not call the release ready while that finding is open.
 
-Note: None.
+Note: Needs a released earlier version with real saved data. &lt;PLACEHOLDER: release owner, previous version&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A57 — Steps
@@ -746,11 +746,11 @@ Evidence: None.
 
 ### A83 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - TC01 Matrix: lowest, middle and target platform versions; small and large screens; light and dark; each language; normal and large text; slow, offline, interrupted, timeout, authorization-failure, server-error and malformed-response networks. Emulators are not real-device compatibility; test the release artifact too.
 
-Note: None.
+Note: &lt;PLACEHOLDER: lowest and target operating system versions and machines&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A84 — Evidence reuse and release decisions
@@ -996,6 +996,51 @@ Set performance and load budgets and name an authorized non-production target fo
 Note: Load, stress and soak checks stay blocked until then..
 Evidence: None.
 
+### A111 — Human decisions and checks
+
+Status: pending; Owner: human; Updated: 2026-12-24T12:18:10.163Z.
+
+Approve themes, design direction and visual baselines: &lt;PLACEHOLDER: decision&gt;
+
+Note: Needed to close G02, G03, UX01, UX02 and UX08..
+Evidence: None.
+
+### A112 — Human decisions and checks
+
+Status: pending; Owner: human; Updated: 2026-12-24T12:18:23.831Z.
+
+Confirm supported languages and a native reviewer: &lt;PLACEHOLDER: languages, reviewer&gt;
+
+Note: Needed to close G04 and UX04..
+Evidence: None.
+
+### A113 — Human decisions and checks
+
+Status: pending; Owner: human; Updated: 2026-12-24T12:18:34.259Z.
+
+Decide report, backup, account, feedback and support scope: &lt;PLACEHOLDER: decision per feature&gt;
+
+Note: Needed to close G06..
+Evidence: None.
+
+### A114 — Human decisions and checks
+
+Status: pending; Owner: human; Updated: 2026-12-24T12:18:44.254Z.
+
+Name supported operating system versions, test machines, budgets and release owner: &lt;PLACEHOLDER: versions, machines, numbers, name&gt;
+
+Note: Needed to close RD06, RD09 and TC01..
+Evidence: None.
+
+### A115 — Human decisions and checks
+
+Status: pending; Owner: human; Updated: 2026-12-24T12:18:58.061Z.
+
+Decide whether MakeItSafe must keep a backup before rewriting files: &lt;PLACEHOLDER: decision&gt;
+
+Note: Needed to close G05..
+Evidence: None.
+
 ## History
 
 - 2026-12-24T02:35:43.400Z | agent:claude | track | Checklist created. | No Snapshot
@@ -1055,3 +1100,24 @@ Evidence: None.
 - 2026-12-24T02:45:15.315Z | agent:claude | item | U-e0e3d196-80cf-42ad-8164-db2665444e62 =&gt; pending: Decides the localization gate G04 and UX04. | No Snapshot
 - 2026-12-24T02:45:20.308Z | agent:claude | item | U-adc29959-bfc2-48a9-bd65-c1068854f909 =&gt; pending: Unit tests do not prove native UI or installer behaviour. | No Snapshot
 - 2026-12-24T02:45:26.348Z | agent:claude | item | U-34e145a1-9fac-4cbc-a097-c231578bdf99 =&gt; pending: Load, stress and soak checks stay blocked until then. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A2 =&gt; blocked: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A3 =&gt; blocked: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A5 =&gt; blocked: MakeItSafe rewrites files in place after a confirmation and keeps no backup; removed lines cannot be restored. &lt;PLACEHOLDER: owner accepts this or asks for a backup before rewrite&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A6 =&gt; blocked: Owner decides report, backup, account, feedback and support scope. &lt;PLACEHOLDER: decision per feature&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A7 =&gt; done: Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A37 =&gt; blocked: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A38 =&gt; blocked: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A40 =&gt; blocked: Owner confirms the supported languages and a native reviewer. &lt;PLACEHOLDER: languages, reviewer&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A42 =&gt; not_applicable: No accounts, sign-in or sessions exist in this tool. See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A44 =&gt; blocked: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A45 =&gt; not_applicable: Mobile UI criteria: this project is a desktop/command-line tool with no mobile target. See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A46 =&gt; not_applicable: Mobile text scaling: no mobile target. See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A50 =&gt; not_applicable: No device or cloud import or export: the tool scans local files and saves a text report. See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A53 =&gt; blocked: No approved performance budget. &lt;PLACEHOLDER: approved budgets&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A56 =&gt; blocked: Needs a released earlier version with real saved data. &lt;PLACEHOLDER: release owner, previous version&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A83 =&gt; blocked: &lt;PLACEHOLDER: lowest and target operating system versions and machines&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:18:10.163Z | agent:claude | item | U-00e16adc-283d-428f-a2d0-82650c99dc42 =&gt; pending: Needed to close G02, G03, UX01, UX02 and UX08. | No Snapshot
+- 2026-12-24T12:18:23.831Z | agent:claude | item | U-5f830492-5b96-4dc3-8562-933b94283d91 =&gt; pending: Needed to close G04 and UX04. | No Snapshot
+- 2026-12-24T12:18:34.259Z | agent:claude | item | U-e0051812-66bb-4c27-8a31-c482992e7c69 =&gt; pending: Needed to close G06. | No Snapshot
+- 2026-12-24T12:18:44.254Z | agent:claude | item | U-a32de78e-92e6-4382-b46f-fd32ca63c8cf =&gt; pending: Needed to close RD06, RD09 and TC01. | No Snapshot
+- 2026-12-24T12:18:58.061Z | agent:claude | item | U-19cc83c3-aae2-4b34-8d11-559a76c57914 =&gt; pending: Needed to close G05. | No Snapshot
