@@ -133,6 +133,35 @@ class ResultLayoutTests(unittest.TestCase):
         finally:
             close_app(app)
 
+    def test_highlight_positions_across_lines_and_non_bmp_text(self):
+        app = make_app()
+        try:
+            text = 'secret\n\U0001F600\U0001F600 ગુજ secret\n\nx\nsecret'
+            app.raw_replace(text)
+            starts = [i for i in range(len(text)) if text.startswith('secret', i)]
+            app.raw_highlight([(i, i + 6) for i in starts])
+            ranges = app.raw_text.tag_ranges('hit')
+            self.assertEqual([app.raw_text.get(a, b) for a, b in zip(ranges[::2], ranges[1::2])], ['secret'] * 3)
+        finally:
+            close_app(app)
+
+    def test_tab_and_shift_tab_leave_text_boxes_without_editing_them(self):
+        app = make_app()
+        try:
+            for tab, box in ((1, app.keywords), (2, app.safe_keywords), (2, app.safe_clean), (0, app.detail)):
+                app.tabs.select(tab)
+                app.update()
+                before = box.get('1.0', 'end')
+                for key in ('<Tab>', '<Shift-Tab>'):
+                    box.focus_force()
+                    app.update()
+                    box.event_generate(key, when='now')
+                    app.update()
+                    self.assertIsNot(app.focus_get(), box)
+                    self.assertEqual(box.get('1.0', 'end'), before)
+        finally:
+            close_app(app)
+
 
 class KeywordSettingsTests(unittest.TestCase):
     def test_keywords_survive_close_and_reopen(self):

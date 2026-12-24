@@ -1,5 +1,6 @@
 """Three-tab, offline desktop interface for keyword inspection and MakeItSafe."""
 from pathlib import Path
+import bisect
 import os
 import json
 import tempfile
@@ -191,6 +192,9 @@ class App(tk.Tk):
         self.source.trace_add('write', self.tab_changed)
         self.keywords.bind('<<Modified>>', self.keywords_modified)
         tabs.bind('<<NotebookTabChanged>>', self.tab_changed)
+        for box in (self.keywords, self.safe_keywords, self.safe_clean, self.detail):  # Tk text boxes trap Tab
+            box.bind('<Tab>', lambda event: event.widget.tk_focusNext().focus_set() or 'break')
+            box.bind('<Shift-Tab>', lambda event: event.widget.tk_focusPrev().focus_set() or 'break')
 
     def load_settings(self):
         try:
@@ -346,8 +350,15 @@ class App(tk.Tk):
 
     def raw_highlight(self, spans):
         self.raw_text.tag_remove('hit', '1.0', 'end')
+        # Count from the start of each line: Tk walks the text for every "1.0+Nc", which stalls on large pastes.
+        breaks = [-1] + [i for i, char in enumerate(self.raw_content()) if char == '\n']
+
+        def index(offset):
+            line = bisect.bisect_left(breaks, offset)
+            return f'{line}.0+{offset - breaks[line - 1] - 1}c'
+
         for start, end in spans:
-            self.raw_text.tag_add('hit', f'1.0+{start}c', f'1.0+{end}c')
+            self.raw_text.tag_add('hit', index(start), index(end))
         self.raw_text.edit_modified(False)
 
     def raw_replace(self, text):

@@ -1,6 +1,9 @@
+import ctypes
 import io
 import json
+import os
 from pathlib import Path
+import stat
 import tempfile
 import threading
 import unittest
@@ -9,7 +12,7 @@ import zipfile
 
 import pymupdf
 import legacy
-from scanner import Keywords, Plan, inspect_file, make_safe_folder, make_safe_text, scan_folder, scan_text
+from scanner import Keywords, Plan, alternate_streams, inspect_file, make_safe_folder, make_safe_text, scan_folder, scan_text
 
 TEST_TMP = Path(__file__).resolve().parents[1] / 'tmp' / 'tests'
 TEST_TMP.mkdir(parents=True, exist_ok=True)
@@ -308,6 +311,61 @@ class MakeItSafeTests(unittest.TestCase):
             self.assertEqual((root / 'b.mdc').read_text(), 'const tig = 1\n')
 
 FIXTURES = Path(__file__).resolve().parent / 'fixtures'
+
+
+class RewriteRegressionTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+
+    def test_line_removal_keeps_other_lines_for_every_line_ending(self):
+        path = self.root / 'a.txt'
+        for ending in (b'\n', b'\r\n', b'\r'):
+            path.write_bytes(ending.join([b'one', b'secret', b'two']))
+            make_safe_folder(self.root, Plan(clean_text='secret'))
+            self.assertEqual(path.read_bytes(), ending.join([b'one', b'two']))
+            path.write_bytes(ending.join([b'one', b'secret']))
+            make_safe_folder(self.root, Plan(clean_text='secret'))
+            self.assertEqual(path.read_bytes(), b'one')
+
+    def test_line_numbers_count_every_line_ending(self):
+        scan = scan_text('a\rb\r\nc\nsecret', Keywords('secret'))
+        self.assertEqual([hit.location for hit in scan.hits], ['Line 4'])
+
+    def test_read_only_file_is_left_alone_without_a_temporary_file(self):
+        path = self.root / 'a.txt'
+        path.write_text('secret', encoding='utf-8')
+        path.chmod(stat.S_IREAD)
+        self.addCleanup(path.chmod, stat.S_IWRITE | stat.S_IREAD)
+        with patch('scanner.os.replace', side_effect=PermissionError('read-only')):
+            report = make_safe_folder(self.root, Plan('secret'))
+        self.assertEqual(report.files[0].status, 'Error')
+        self.assertEqual(path.read_text(encoding='utf-8'), 'secret')
+        self.assertEqual([p.name for p in self.root.iterdir()], ['a.txt'])
+
+    @unittest.skipUnless(os.name == 'nt', 'NTFS streams are Windows only')
+    def test_stream_checks_do_not_keep_new_types_per_file(self):
+        alternate_streams(Path(__file__))
+        known = len(ctypes._pointer_type_cache)
+        for _ in range(3):
+            alternate_streams(Path(__file__))
+        self.assertEqual(len(ctypes._pointer_type_cache), known)
+
+    def test_internal_office_targets_keep_naming_their_parts(self):
+        path = self.root / 'a.docx'
+        with zipfile.ZipFile(path, 'w') as package:
+            package.writestr('_rels/.rels', '<Relationships xmlns="urn:r">'
+                             '<Relationship Id="a" Type="t" Target="word/document.xml"/>'
+                             '<Relationship Id="b" Type="t" TargetMode="External" Target="https://x.test/document"/>'
+                             '</Relationships>')
+            package.writestr('word/document.xml', '<d><p><t>a document</t></p></d>')
+        make_safe_folder(self.root, Plan('document'))
+        with zipfile.ZipFile(path) as package:
+            rels = package.read('_rels/.rels').decode()
+            self.assertIn(b'a tnemucod', package.read('word/document.xml'))
+        self.assertIn('Target="word/document.xml"', rels)
+        self.assertIn('https://x.test/tnemucod', rels)
 
 
 class RawTextTests(unittest.TestCase):

@@ -1,19 +1,19 @@
 <!-- dlw:prompt-status -->
 # Repository and reference discovery
 
-Prompt: P01; Platform: all; Revision: 42.
-Created: 2026-12-23T17:35:46.574Z; Updated: 2026-12-24T12:17:46.208Z; Last Completed Run: Never.
+Prompt: P01; Platform: all; Revision: 52.
+Created: 2026-12-23T17:35:46.574Z; Updated: 2026-12-24T16:54:03.526Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
 ### A1 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:03.526Z.
 
 - G01 Scope and progress: read the profile, approved criteria, architecture, `docs/PROJECT_STRUCTURE.md`, `status/action.md` and this prompt's status sheet first. Resume pending work or inspect changes since its content checkpoint. Apply these standards to the applicable product scope; record a reason for exclusions. Missing requirements become proposed criteria or owner actions, never silently omitted or auto-approved. Library maintenance and backend-only tasks do not acquire unrelated UI features.
 
-Note: None.
-Evidence: None.
+Note: Read profile, architecture stub, PROJECT_STRUCTURE, status/action.md headings and open rows. No approved criteria exist; gaps are owner actions A108-A115. Exclusions recorded in evidence..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A2 — P01 Repository and reference discovery: [Project Name]
 
@@ -71,21 +71,21 @@ Evidence: test/evidence/dlw-checks-2026-12-24.md (e25769cdcd5a338df2b0486f856f97
 
 ### A8 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:03.526Z.
 
 - G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/&lt;platform&gt;/&lt;version&gt;/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.
 
-Note: None.
-Evidence: None.
+Note: scripts/package_release.py:37 writes dist/SafeLoad-Windows-x64.zip: not under out/desktop/&lt;version&gt;/ and no version in name. PROJECT_STRUCTURE.md has no dist-to-out mapping (noted in docs/ARCHITECTURE.md)..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A9 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:03.526Z.
 
 - G09 Evidence: design, implement, review and test against the same criterion IDs. Include functional, integration, UI, visual, accessibility/localization, security/privacy, recovery/migration, performance and authorized stress/load/soak coverage as applicable. Unit tests do not prove rendering or device behavior. Record actual tools, revisions, environments, limits and artifacts. Missing devices, signing, translation review or console settings remain human actions.
 
-Note: None.
-Evidence: None.
+Note: Ran functional, window, security, recovery and timing checks, but no approved criterion IDs exist. &lt;PLACEHOLDER: owner-approved acceptance criteria, accessibility target and visual approval (A111, A114)&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A10 — Exhaustive analysis and repeat-run contract
 
@@ -98,12 +98,12 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (2e4
 
 ### A11 — Exhaustive analysis and repeat-run contract
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:03.526Z.
 
 - Keep result artifacts immutable and hash-bound to the checked snapshot. If a referenced file changes, retain the original or revalidate before refreshing status evidence; never silently bless new contents. Keep the producing script, tracked, beside it.
 
-Note: None.
-Evidence: None.
+Note: File hashes recorded and producing scripts saved beside the evidence, but nothing is committed. &lt;PLACEHOLDER: approval to commit source changes, evidence and scripts&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A12 — Exhaustive analysis and repeat-run contract
 
@@ -188,12 +188,12 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (2e4
 
 ### A21 — Exhaustive analysis and repeat-run contract
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:03.526Z.
 
 - Per prompt: diff baseline source/tests/renders; separate implementation/decisions. Generalize configurable rules; no copied structure/silent lock upgrades.
 
-Note: None.
-Evidence: None.
+Note: git diff vs 1aa5701: 7 proven fixes with tests (35 to 42), decisions listed separately, before/after renders identical, requirements.txt and library lock unchanged..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A22 — Exhaustive analysis and repeat-run contract
 
@@ -464,3 +464,13 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (2e4
 - 2026-12-24T12:17:46.208Z | agent:claude | item | A5 =&gt; blocked: MakeItSafe rewrites files in place after a confirmation and keeps no backup; removed lines cannot be restored. &lt;PLACEHOLDER: owner accepts this or asks for a backup before rewrite&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
 - 2026-12-24T12:17:46.208Z | agent:claude | item | A6 =&gt; blocked: Owner decides report, backup, account, feedback and support scope. &lt;PLACEHOLDER: decision per feature&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
 - 2026-12-24T12:17:46.208Z | agent:claude | item | A7 =&gt; done: Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T16:51:24.810Z | agent:claude | item | A1 =&gt; done: Read profile, architecture stub, PROJECT_STRUCTURE, status/action.md headings and open rows. No approved criteria exist; gaps are owner actions A108-A115. Exclusions recorded in evidence. | No Snapshot
+- 2026-12-24T16:51:24.810Z | agent:claude | item | A8 =&gt; failed: scripts/package_release.py:37 writes dist/SafeLoad-Windows-x64.zip: not under out/desktop/&lt;version&gt;/ and no version in name. PROJECT_STRUCTURE.md has no dist-to-out mapping (noted in docs/ARCHITECTURE.md). | No Snapshot
+- 2026-12-24T16:51:24.810Z | agent:claude | item | A9 =&gt; blocked: Ran functional, window, security, recovery and timing checks, but no approved criterion IDs exist. &lt;PLACEHOLDER: owner-approved acceptance criteria, accessibility target and visual approval (A111, A114)&gt; | No Snapshot
+- 2026-12-24T16:51:24.810Z | agent:claude | item | A11 =&gt; blocked: File hashes recorded and producing scripts saved beside the evidence, but nothing is committed. &lt;PLACEHOLDER: approval to commit source changes, evidence and scripts&gt; | No Snapshot
+- 2026-12-24T16:51:24.810Z | agent:claude | item | A21 =&gt; done: git diff vs 1aa5701: 7 proven fixes with tests (35 to 42), decisions listed separately, before/after renders identical, requirements.txt and library lock unchanged. | No Snapshot
+- 2026-12-24T16:54:03.526Z | agent:claude | item | A1 =&gt; done: Read profile, architecture stub, PROJECT_STRUCTURE, status/action.md headings and open rows. No approved criteria exist; gaps are owner actions A108-A115. Exclusions recorded in evidence. | No Snapshot
+- 2026-12-24T16:54:03.526Z | agent:claude | item | A8 =&gt; failed: scripts/package_release.py:37 writes dist/SafeLoad-Windows-x64.zip: not under out/desktop/&lt;version&gt;/ and no version in name. PROJECT_STRUCTURE.md has no dist-to-out mapping (noted in docs/ARCHITECTURE.md). | No Snapshot
+- 2026-12-24T16:54:03.526Z | agent:claude | item | A9 =&gt; blocked: Ran functional, window, security, recovery and timing checks, but no approved criterion IDs exist. &lt;PLACEHOLDER: owner-approved acceptance criteria, accessibility target and visual approval (A111, A114)&gt; | No Snapshot
+- 2026-12-24T16:54:03.526Z | agent:claude | item | A11 =&gt; blocked: File hashes recorded and producing scripts saved beside the evidence, but nothing is committed. &lt;PLACEHOLDER: approval to commit source changes, evidence and scripts&gt; | No Snapshot
+- 2026-12-24T16:54:03.526Z | agent:claude | item | A21 =&gt; done: git diff vs 1aa5701: 7 proven fixes with tests (35 to 42), decisions listed separately, before/after renders identical, requirements.txt and library lock unchanged. | No Snapshot

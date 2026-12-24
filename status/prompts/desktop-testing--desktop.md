@@ -1,19 +1,19 @@
 <!-- dlw:prompt-status -->
 # Desktop complete verification
 
-Prompt: desktop-testing; Platform: desktop; Revision: 78.
-Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-24T12:18:58.061Z; Last Completed Run: Never.
+Prompt: desktop-testing; Platform: desktop; Revision: 154.
+Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-24T16:54:21.815Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
 ### A1 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - G01 Scope and progress: read the profile, approved criteria, architecture, `docs/PROJECT_STRUCTURE.md`, `status/action.md` and this prompt's status sheet first. Resume pending work or inspect changes since its content checkpoint. Apply these standards to the applicable product scope; record a reason for exclusions. Missing requirements become proposed criteria or owner actions, never silently omitted or auto-approved. Library maintenance and backend-only tasks do not acquire unrelated UI features.
 
-Note: None.
-Evidence: None.
+Note: Read profile, architecture stub, PROJECT_STRUCTURE, status/action.md headings and open rows. No approved criteria exist; gaps are owner actions A108-A115. Exclusions recorded in evidence..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A2 — P34 Delta review and regression planning: [Project Name]
 
@@ -71,21 +71,21 @@ Evidence: test/evidence/dlw-checks-2026-12-24.md (e25769cdcd5a338df2b0486f856f97
 
 ### A8 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/&lt;platform&gt;/&lt;version&gt;/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.
 
-Note: None.
-Evidence: None.
+Note: scripts/package_release.py:37 writes dist/SafeLoad-Windows-x64.zip: not under out/desktop/&lt;version&gt;/ and no version in name. PROJECT_STRUCTURE.md has no dist-to-out mapping (noted in docs/ARCHITECTURE.md)..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A9 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - G09 Evidence: design, implement, review and test against the same criterion IDs. Include functional, integration, UI, visual, accessibility/localization, security/privacy, recovery/migration, performance and authorized stress/load/soak coverage as applicable. Unit tests do not prove rendering or device behavior. Record actual tools, revisions, environments, limits and artifacts. Missing devices, signing, translation review or console settings remain human actions.
 
-Note: None.
-Evidence: None.
+Note: Ran functional, window, security, recovery and timing checks, but no approved criterion IDs exist. &lt;PLACEHOLDER: owner-approved acceptance criteria, accessibility target and visual approval (A111, A114)&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A10 — Exhaustive analysis and repeat-run contract
 
@@ -98,12 +98,12 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01b
 
 ### A11 — Exhaustive analysis and repeat-run contract
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - Keep result artifacts immutable and hash-bound to the checked snapshot. If a referenced file changes, retain the original or revalidate before refreshing status evidence; never silently bless new contents. Keep the producing script, tracked, beside it.
 
-Note: None.
-Evidence: None.
+Note: File hashes recorded and producing scripts saved beside the evidence, but nothing is committed. &lt;PLACEHOLDER: approval to commit source changes, evidence and scripts&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A12 — Exhaustive analysis and repeat-run contract
 
@@ -350,12 +350,12 @@ Evidence: None.
 
 ### A39 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - UX03 Use graphics, icons, clipart, illustrations and data visualizations where they clarify the product. Supply accessible names or mark decoration appropriately, truthful chart scales/legends and non-color cues. License fonts and assets, optimize image/vector size, prevent layout shifts and keep content usable without animation. Support reduced motion, pause/stop and low-resource behavior; never let a decorative layer capture input or delay reading.
 
-Note: None.
-Evidence: None.
+Note: UI Automation: 27 elements, 0 accessible names (Tk 8.6). Status uses text labels. Icon licence provenance not recorded..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333).
 
 ### A40 — Steps
 
@@ -368,12 +368,12 @@ Evidence: None.
 
 ### A41 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: not_applicable; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - UX05 Reports require correct, paginated, selectable/searchable PDF text with licensed embedded fonts where needed, readable tables/charts, date/units, language, page numbering and no clipped content. Test opening, download, cancellation, file naming, save/share behavior, Unicode extraction and rendering on target devices/browsers. Share only the intended authorized data; no public customer-data links by default.
 
-Note: None.
-Evidence: None.
+Note: No PDF or printable report exists: Report.save and SafeReport.save in scanner.py write JSON only. JSON export, cancel and refusal inside the scanned folder passed (gui.py)..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333).
 
 ### A42 — Steps
 
@@ -386,12 +386,12 @@ Evidence: None.
 
 ### A43 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: not_applicable; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - UX07 Voice input and read-aloud are separate optional capabilities. Plan on-demand microphone consent, visible recording state, cancellation, Play/Pause/Stop, interruption handling, available voices for every supported language and a usable text fallback. No silent recording or automatic reading of sensitive content. Missing device/language support is an explicit limitation, not English speech presented as a localized success.
 
-Note: None.
-Evidence: None.
+Note: No voice input or read-aloud: no speech or microphone code in app.py, scanner.py, legacy.py (searched)..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A44 — Steps
 
@@ -422,30 +422,30 @@ Evidence: None.
 
 ### A47 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - UX11 Bind visual before/after evidence to revision/build, screen/state, device/OS, viewport/density, locale, appearance and effective text setting. Match content/scroll positions or disclose differences. Inspect images and affected interactions/semantics; separate intended changes, regressions and confirmed baseline failures. Passing subsets do not erase failures/skips. Update docs and baselines through existing approvals; name unverified combinations and restore changed device preferences.
 
-Note: None.
-Evidence: None.
+Note: Before (1aa5701) and after captures, first screen and raw scan, 974x668, 96 DPI, en, light, Windows 11 26300: pixel-identical. Other combinations unverified. No device preference changed..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/before-raw-scan.png (844fdf2c4e878342c9d71e6d2bd13ad8abd9a006c81acb9e40101be843ef0e79), test/evidence/dlw-agent-2026-12-24-scripts/after-raw-scan.png (844fdf2c4e878342c9d71e6d2bd13ad8abd9a006c81acb9e40101be843ef0e79), test/evidence/dlw-agent-2026-12-24-scripts/perf.py (54799fd1ef688d94411f5c8c9b1d15e43c6af183b97db891690553b428d5fc4d).
 
 ### A48 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - RD01 Inventory all user data, attachments, settings, history and account-scoped caches. Define ownership, schema versions, retention, backup/restore and realistic RPO/RTO targets. Use transactional or atomic writes and recoverable migrations; retain the previous valid state until the replacement is validated. Synchronization is not a backup. No factory reset, destructive migration or deletion of the sole valid backup as an error-recovery shortcut.
 
-Note: None.
-Evidence: None.
+Note: Data inventory written in docs/ARCHITECTURE.md; writes are temp-then-replace; settings have no schema version; MakeItSafe keeps no backup. &lt;PLACEHOLDER: owner decision on backup, retention and RPO/RTO (A115, A113)&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A49 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - RD02 Fault-test process death/crash, interrupted writes, corrupt/truncated/wrong-version imports, disk full, permission revocation, low memory, duplicate/reordered sync events, offline/reconnect, conflicting devices and app upgrades/rollback. Check record/attachment counts and content, not only successful exits. Recover without silent replacement or mixing one account/language's data into another's. Preserve failed evidence and repair only authorized data.
 
-Note: None.
-Evidence: None.
+Note: Passed: process kill, interrupted and failed write, simulated disk full and low memory, read-only, corrupt inputs, change during run, cancel, settings upgrade/rollback with v1.0.9. No sync or multi-device exists. Residual: temp file after kill..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/probe.py (4101baf574cdacad07a64a038d01cfe0b4d66cb044a8847107f88d3fe63f7b11), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16).
 
 ### A50 — Steps
 
@@ -458,21 +458,21 @@ Evidence: None.
 
 ### A51 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - RD04 Verify authentication/authorization boundaries, secure credential storage, transport, sensitive logs and exports, dependency/asset/font licenses and abuse controls. Where public forms exist, test validation, injection, CSRF where applicable, rate limits and accessible failure states. AI Internet/tool integrations must bound approved sources/actions, minimize customer data, cite retrieved evidence, reject instruction injection, and handle outages, quotas and cancellation without bypassing access controls.
 
-Note: None.
-Evidence: None.
+Note: No accounts, forms, network or AI. Report warnings and in-folder refusal, limits, secret scan and OSV passed. Icon provenance unrecorded. &lt;PLACEHOLDER: owner confirms assets/app.ico, app.png, app.svg are original or licensed&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16).
 
 ### A52 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - RD05 Select tools from the actual stack and current official documentation. Android: JVM/Compose/Espresso/UI Automator and Macrobenchmark; iOS: Swift Testing/XCTest, XCUITest and Instruments on a capable Mac/device; web: Playwright, accessibility tooling and production-build measurements. Candidates are not permission to install everything or claim unavailable coverage. Emulation does not replace all real-device evidence.
 
-Note: None.
-Evidence: None.
+Note: Stack Python 3.10, Tkinter 8.6, PyInstaller 6.16.0 on Windows. Used unittest, Tk events, UI Automation, tracemalloc, cProfile; consulted official unittest and PyInstaller docs. Nothing installed. No real-device claim..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A53 — Steps
 
@@ -485,21 +485,21 @@ Evidence: None.
 
 ### A54 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - RD07 Use one documented build and deployment flow: current status and scope, declared checks (static analysis, sanitizer, leak runs), capable device/browser evidence, security/license/data-recovery gates, versioned packaging, authorized staging smoke, rollback rehearsal and explicit release approval. Name outputs `&lt;project-slug&gt;-&lt;version&gt;-&lt;platform&gt;-&lt;variant&gt;.&lt;ext&gt;` under `out/&lt;platform&gt;/&lt;version&gt;/`, with source revision, checksums, required signatures, release notes and an evidence manifest. Real `.env`, signing credentials, private service files and user data never enter Git or distributable artifacts.
 
-Note: None.
-Evidence: None.
+Note: Build Windows App.cmd:10 passes --version 1.0.4 (latest tag v1.0.9); artifacts not named or placed as required; no static analysis gate. Staging smoke, rollback rehearsal and release approval also need a person..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A55 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - RD08 Keep architecture, installation/one-command prerequisites, support, migration/restore, test cases and release runbooks current in the same project documentation map. Record criterion/check result, command/procedure, revision, timestamp, environment and artifact. Preserve meaningful user/audit history with privacy controls. Human-only store/Drive/provider setup, signing, credentials and manual acceptance belong in categorized `status/action.md`; complete independent AI work while those actions wait. No release-ready claim when required evidence is missing.
 
-Note: None.
-Evidence: None.
+Note: docs/ARCHITECTURE.md now holds components, journeys, data, restore and release runbook; results recorded. &lt;PLACEHOLDER: owner decision on support scope and contact (A113)&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A56 — Steps
 
@@ -593,12 +593,12 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01b
 
 ### A66 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - IM02 Refresh the existing component/dependency map and critical-journey inventory before relying on it. Trace changed shared styles/tokens, routes, schemas, utilities and fixtures through transitive consumers and covering tests. An unmapped changed file is an uncertainty to investigate, not evidence that nothing depends on it. Record direct, consumer and global-build/test/environment invalidation reasons separately.
 
-Note: None.
-Evidence: None.
+Note: Component/dependency map and journeys J1-J6 with covering tests written in docs/ARCHITECTURE.md from current imports and tests..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A67 — Evidence reuse and release decisions
 
@@ -647,12 +647,12 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01b
 
 ### A72 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - IM08 Prefer existing project thresholds and approved budgets, then propose missing ones. Start with targeted checks and broaden for demonstrated dependencies and mandatory release obligations. Do not weaken assertions, silently skip failures, fabricate check counts or invent capabilities to obtain a pass.
 
-Note: None.
-Evidence: None.
+Note: Targeted probes then full suite. 35 to 42 tests, no assertion weakened or skipped. Budgets proposed in evidence, not approved..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A73 — Evidence reuse and release decisions
 
@@ -665,48 +665,48 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01b
 
 ### A74 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - VM02 Integration and contracts: Real adapters: schema/version compatibility, auth/tenant isolation, persistence, ordering/duplicates/retries, timeout/cancellation/idempotency. Separate fake-provider, sandbox-service and real integration proof; use synthetic accounts and reversible cleanup.
 
-Note: None.
-Evidence: None.
+Note: Real filesystem, settings, Office, PDF and old-Office adapters; settings compatibility with v1.0.9 both ways; repeat MakeItSafe changes nothing; cancel. No network, auth or tenants..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16), test/evidence/dlw-agent-2026-12-24-scripts/cases.json (39bf8eb4d392e5b3410f765d51e58310bf5fcba36f58429adbdffe8659c2e453).
 
 ### A75 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - VM03 End-to-end: verify each critical journey through entry/UI/API/domain/storage to visible completion/recovery. Cover first/returning users, loading/empty/error/denied/offline, session expiry/restoration, interrupted/concurrent work and unchanged consumers. Assert each action's outcome.
 
-Note: None.
-Evidence: None.
+Note: J1-J6 plus first/returning, loading, empty, missing, denied, cancel and close-during-run passed in a real Tk window, source run; native dialogs scripted. No session or network..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333), test/evidence/dlw-agent-2026-12-24-scripts/denied.py (719d1d77d00d6a64ca20ceeea6449255960f3a2bc936aa453f48fd06ededefb9).
 
 ### A76 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - VM04 Environment lanes: Android host and instrumented emulator/physical device; iOS host/unit, simulator/physical device on Mac; web supported engines and narrow/wide viewports; desktop native OS/architecture and installer/updater; firmware host, simulator/emulator and hardware-in-the-loop. State lane limits; mobile performance needs physical hardware.
 
-Note: None.
-Evidence: None.
+Note: Win 11 x64 source lane, local build and ZIP install passed; packaged launch blocked by Application Control; installer test refused by execution policy. &lt;PLACEHOLDER: clean Windows 10/11 machines, allow rule or signed build, approved installer test run or CI&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/packaged.py (b7e6a52e5b0b5c7d22f35a726c7f0c7b51cc81b960de142d60bc9163adcfa07b).
 
 ### A77 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - VM05 Visual and interaction: inspect captures/diffs with fixed fonts, assets, clock, renderer and fixtures. Test keyboard/focus, screen reader, touch, large text, zoom/reflow, themes/appearance, every supported language and reduced motion. Cover critical journeys individually; justify secondary pairwise sampling. Never hide failures with baseline/tolerance changes.
 
-Note: None.
-Evidence: None.
+Note: Screen reader gets no names (0 of 27); no dark theme although profile lists it; DPI unaware. Keyboard trap fixed; no clipping at 920x660; contrast 5.64-10.37. Large text and reduced motion unverified..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333).
 
 ### A78 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - VM06 Trace and performance: name scenario/boundary/budget. Inspect retained sanitized Perfetto/system, Instruments, browser or target/RTOS traces for slow steps/frames, main-thread stalls, allocations, I/O and requests. Traceability links are not traces. Report cold/warm starts, samples, percentiles, variance, hardware, build and profiling overhead; one run is no benchmark.
 
-Note: None.
-Evidence: None.
+Note: Timings with samples, percentiles, hardware, memory peak, cProfile and overhead recorded; main-thread stall (212 s) found and fixed. Budgets are proposals. One machine, not a benchmark..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16), test/evidence/dlw-agent-2026-12-24-scripts/perf.py (54799fd1ef688d94411f5c8c9b1d15e43c6af183b97db891690553b428d5fc4d), test/evidence/dlw-agent-2026-12-24-scripts/denied.py (719d1d77d00d6a64ca20ceeea6449255960f3a2bc936aa453f48fd06ededefb9).
 
 ### A79 — Evidence reuse and release decisions
 
@@ -719,21 +719,21 @@ Evidence: None.
 
 ### A80 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - VM08 Security and privacy: abuse/negative paths, authorization at every trust boundary, cross-account isolation, injection, credentials, exported/private data, permissions, dependencies and signed-artifact provenance. Scan authorized targets only; retain redacted reproducible evidence and residual-risk owners.
 
-Note: None.
-Evidence: None.
+Note: MakeItSafe drops Zone.Identifier and other streams without a note (scanner.py:857); executable NotSigned. XXE, oversize, junction, secret scan and OSV passed. Residual-risk owner not named..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16), test/evidence/dlw-agent-2026-12-24-scripts/probe.py (4101baf574cdacad07a64a038d01cfe0b4d66cb044a8847107f88d3fe63f7b11).
 
 ### A81 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - VM09 Recovery and compatibility: upgrade an identified prior release with synthetic records/attachments/history/settings in every locale; read/write, restart and inspect retained data. Test corrupt/older/newer backups, partial migration, target-path conflicts, commit failures, key availability, forward recovery and compatible rollback on copies. Compare stable IDs, counts and normalized checksums; launch/upload alone proves no restore.
 
-Note: None.
-Evidence: None.
+Note: Settings v1.0.9 upgrade and rollback, corrupt/older/newer settings and failed commit passed. Installed update run not done. &lt;PLACEHOLDER: installer upgrade run via CI or approved execution policy on a clean machine&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16).
 
 ### A82 — Evidence reuse and release decisions
 
@@ -764,21 +764,21 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01b
 
 ### A85 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - TC03 Runs: smoke, changed-area, regression, full and release share one entry point; manifest actual commands/exits. Pin expected test identities to that revision; account for unmatched selectors and count mismatches. Derive expectations from approved requirements. Bound case/suite durations; exclude manual hold/debug helpers from automatic discovery. Check availability before shared-environment changes; stop on contention, isolate runs and restore owned changes. Controlled clocks do not prove real elapsed-time/soak behavior. Prove fixture preconditions/cleanup; failed hooks mean unexecuted assertions.
 
-Note: None.
-Evidence: None.
+Note: Single entry point is unittest discover only: no smoke/changed/release selectors, no pinned expected test identities, no per-case time bound..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A86 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - TC04 Exploration: seeded, model-based runs over the navigation graph and inventory with random valid and invalid input; store the seed and action sequence with each failure. Assertion-free runs show stability, not function; destructive actions use synthetic accounts only. For shared objects, test creation, content replacement, metadata edits and deletion as owner, other user and signed-out; verify denials preserve bytes and ownership. Include privileged workers consuming caller-controlled object references.
 
-Note: None.
-Evidence: None.
+Note: Seeds 1-3, 150 actions each over tabs and controls with valid and invalid input, synthetic files: 0 violations, 0 callback errors; sequences reproduce from seed. No shared objects or accounts..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333).
 
 ### A87 — Evidence reuse and release decisions
 
@@ -800,48 +800,48 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01b
 
 ### A89 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - TC07 Case records: keep implementation and execution status as separate fields per stable case ID; a written or compiled test is not a pass. Results are append-only per revision, build and environment; another revision's result is stale until rerun. A retry never erases the first failure. Reuse existing tools, suites and registries before adding any (optional test-case-registry module).
 
-Note: None.
-Evidence: None.
+Note: 42 records keyed by unittest ID with separate implementation and execution fields, revision, environment and time..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/cases.json (39bf8eb4d392e5b3410f765d51e58310bf5fcba36f58429adbdffe8659c2e453), test/evidence/dlw-agent-2026-12-24-scripts/cases.py (66b3fe726ec89047ed0c581b574e4d67f8c5b15d9126c025f4376da655bfbb30).
 
 ### A90 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - TC08 Assurance gates: executed, labeled evidence for static analysis, leak cycles (repeat the flow after warm-up; compare retained objects and handles by heap dump, never resident size alone), sanitizer or checked builds, clean emulator or simulator images, and dependency, secret and security scans. Rows name tool, version, argv, revision, exit and counts; an unavailable required gate is NOT-VERIFIED and keeps the verdict BLOCKED or CONDITIONAL. Full AG01-AG06 when included.
 
-Note: None.
-Evidence: None.
+Note: Passed: -X dev tests (42), leak cycles flat, secret scan 0, OSV 0. Static analysis NOT-VERIFIED: no analyser installed. &lt;PLACEHOLDER: approval to install a static analyser and dependency audit tool&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16).
 
 ### A91 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - Confirm supported operating systems, architecture, UI framework, native integrations and packaging from the project profile and build files. Do not assume Windows-only or substitute a web application for a desktop target.
 
-Note: None.
-Evidence: None.
+Note: README, Build Windows App.cmd, release.yml and imports: Windows 10/11 x64, Tkinter, PyInstaller onedir, kernel32 stream APIs, install.ps1. Desktop only, no web substitute. Profile stack field is empty..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A92 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - Review window lifecycle, shutdown, state recovery, single-instance behavior, file associations and OS permissions where applicable. Keep UI work responsive and propagate cancellation to child processes.
 
-Note: None.
-Evidence: None.
+Note: Reviewed and run: close during run leaves no partial file; settings recover; scan on worker thread; per-file cancel; no child processes or file associations. Finding: no single-instance guard..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333), test/evidence/dlw-agent-2026-12-24-scripts/denied.py (719d1d77d00d6a64ca20ceeea6449255960f3a2bc936aa453f48fd06ededefb9).
 
 ### A93 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - Check keyboard navigation, focus, accessibility semantics, high DPI, themes and localization on the actual supported desktop environments.
 
-Note: None.
-Evidence: None.
+Note: Keyboard trap fixed (app.py:196), but UI Automation shows no names, process is DPI unaware, and no dark theme. Localization is English only per profile..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333).
 
 ### A94 — Evidence reuse and release decisions
 
@@ -854,12 +854,12 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01b
 
 ### A95 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - Preserve user data during installation and updates. Keep signing credentials out of source and logs. Report application-control or signing blocks and request the approved prerequisite; never bypass OS policy.
 
-Note: None.
-Evidence: None.
+Note: Settings path is outside the install root; secret scan 0; Application Control block reported, not bypassed. Update install not run. &lt;PLACEHOLDER: installer update run via CI or approved execution policy&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/packaged.py (b7e6a52e5b0b5c7d22f35a726c7f0c7b51cc81b960de142d60bc9163adcfa07b).
 
 ### A96 — Evidence reuse and release decisions
 
@@ -872,12 +872,12 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01b
 
 ### A97 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 - Cover multiple windows and monitors, DPI changes, resize/minimize/restore, keyboard shortcuts, focus/assistive technology, file associations, protocol/deep links, process cancellation and crash recovery where applicable. Verify the exact packaged executable and signature on each supported OS/architecture, then upgrade/uninstall with synthetic saved data retained according to the approved policy. Record native profiler traces and installer/updater logs; a browser mock cannot prove native behavior. Across repeated open-close cycles run native sanitizers or Application Verifier, count handles, GDI objects and threads, and compare managed heap dumps; run the static analyzers the build declares (TC08).
 
-Note: None.
-Evidence: None.
+Note: Minimize/restore, resize, cancel passed; packaged launch blocked. &lt;PLACEHOLDER: signed or allow-listed build, second monitor, clean Windows 10/11 machines&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333), test/evidence/dlw-agent-2026-12-24-scripts/packaged.py (b7e6a52e5b0b5c7d22f35a726c7f0c7b51cc81b960de142d60bc9163adcfa07b).
 
 ### A98 — Detailed coverage and proof
 
@@ -899,57 +899,57 @@ Evidence: None.
 
 ### A100 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 3. Unchanged dependent behavior and shared contracts.
 
-Note: None.
-Evidence: None.
+Note: All 35 earlier tests pass unchanged, renders identical, settings readable by v1.0.9..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/cases.json (39bf8eb4d392e5b3410f765d51e58310bf5fcba36f58429adbdffe8659c2e453).
 
 ### A101 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 4. Functional, negative and state-transition correctness.
 
-Note: None.
-Evidence: None.
+Note: Reversing "line" turns cell attribute t="inlineStr" into "inenilStr" and reports Processed (scanner.py:691): damaged workbook. Other functional and negative checks passed..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333), test/evidence/dlw-agent-2026-12-24-scripts/probe.py (4101baf574cdacad07a64a038d01cfe0b4d66cb044a8847107f88d3fe63f7b11).
 
 ### A102 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 5. Security, account and permission boundaries.
 
-Note: None.
-Evidence: None.
+Note: A MakeItSafe rewrite drops the downloaded-file mark Zone.Identifier (scanner.py:857). Read-only, junction, in-folder report and XXE checks passed. No accounts exist..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/probe.py (4101baf574cdacad07a64a038d01cfe0b4d66cb044a8847107f88d3fe63f7b11), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16).
 
 ### A103 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 6. Visual, locale, motion and accessibility changes.
 
-Note: None.
-Evidence: None.
+Note: No accessible names for screen readers and no dark theme. Changes left renders identical and improved keyboard focus..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333).
 
 ### A104 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 7. Storage, upgrade and backup compatibility.
 
-Note: None.
-Evidence: None.
+Note: Storage faults and settings upgrade/rollback passed; no backup feature exists. &lt;PLACEHOLDER: installer upgrade run via CI or approved execution policy&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16).
 
 ### A105 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:43.400Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
 
 8. Trace/performance and regression obligations.
 
-Note: None.
-Evidence: None.
+Note: Timings and regression tests recorded (42 passed). Budgets are proposals..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16), test/evidence/dlw-agent-2026-12-24-scripts/cases.json (39bf8eb4d392e5b3410f765d51e58310bf5fcba36f58429adbdffe8659c2e453).
 
 ### A106 — Detailed coverage and proof
 
@@ -1121,3 +1121,79 @@ Evidence: None.
 - 2026-12-24T12:18:34.259Z | agent:claude | item | U-e0051812-66bb-4c27-8a31-c482992e7c69 =&gt; pending: Needed to close G06. | No Snapshot
 - 2026-12-24T12:18:44.254Z | agent:claude | item | U-a32de78e-92e6-4382-b46f-fd32ca63c8cf =&gt; pending: Needed to close RD06, RD09 and TC01. | No Snapshot
 - 2026-12-24T12:18:58.061Z | agent:claude | item | U-19cc83c3-aae2-4b34-8d11-559a76c57914 =&gt; pending: Needed to close G05. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A1 =&gt; done: Read profile, architecture stub, PROJECT_STRUCTURE, status/action.md headings and open rows. No approved criteria exist; gaps are owner actions A108-A115. Exclusions recorded in evidence. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A8 =&gt; failed: scripts/package_release.py:37 writes dist/SafeLoad-Windows-x64.zip: not under out/desktop/&lt;version&gt;/ and no version in name. PROJECT_STRUCTURE.md has no dist-to-out mapping (noted in docs/ARCHITECTURE.md). | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A9 =&gt; blocked: Ran functional, window, security, recovery and timing checks, but no approved criterion IDs exist. &lt;PLACEHOLDER: owner-approved acceptance criteria, accessibility target and visual approval (A111, A114)&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A11 =&gt; blocked: File hashes recorded and producing scripts saved beside the evidence, but nothing is committed. &lt;PLACEHOLDER: approval to commit source changes, evidence and scripts&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A39 =&gt; failed: UI Automation: 27 elements, 0 accessible names (Tk 8.6). Status uses text labels. Icon licence provenance not recorded. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A41 =&gt; not_applicable: No PDF or printable report exists: Report.save and SafeReport.save in scanner.py write JSON only. JSON export, cancel and refusal inside the scanned folder passed (gui.py). | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A43 =&gt; not_applicable: No voice input or read-aloud: no speech or microphone code in app.py, scanner.py, legacy.py (searched). | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A47 =&gt; done: Before (1aa5701) and after captures, first screen and raw scan, 974x668, 96 DPI, en, light, Windows 11 26300: pixel-identical. Other combinations unverified. No device preference changed. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A48 =&gt; blocked: Data inventory written in docs/ARCHITECTURE.md; writes are temp-then-replace; settings have no schema version; MakeItSafe keeps no backup. &lt;PLACEHOLDER: owner decision on backup, retention and RPO/RTO (A115, A113)&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A49 =&gt; done: Passed: process kill, interrupted and failed write, simulated disk full and low memory, read-only, corrupt inputs, change during run, cancel, settings upgrade/rollback with v1.0.9. No sync or multi-device exists. Residual: temp file after kill. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A51 =&gt; blocked: No accounts, forms, network or AI. Report warnings and in-folder refusal, limits, secret scan and OSV passed. Icon provenance unrecorded. &lt;PLACEHOLDER: owner confirms assets/app.ico, app.png, app.svg are original or licensed&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A52 =&gt; done: Stack Python 3.10, Tkinter 8.6, PyInstaller 6.16.0 on Windows. Used unittest, Tk events, UI Automation, tracemalloc, cProfile; consulted official unittest and PyInstaller docs. Nothing installed. No real-device claim. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A54 =&gt; failed: Build Windows App.cmd:10 passes --version 1.0.4 (latest tag v1.0.9); artifacts not named or placed as required; no static analysis gate. Staging smoke, rollback rehearsal and release approval also need a person. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A55 =&gt; blocked: docs/ARCHITECTURE.md now holds components, journeys, data, restore and release runbook; results recorded. &lt;PLACEHOLDER: owner decision on support scope and contact (A113)&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A66 =&gt; done: Component/dependency map and journeys J1-J6 with covering tests written in docs/ARCHITECTURE.md from current imports and tests. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A72 =&gt; done: Targeted probes then full suite. 35 to 42 tests, no assertion weakened or skipped. Budgets proposed in evidence, not approved. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A74 =&gt; done: Real filesystem, settings, Office, PDF and old-Office adapters; settings compatibility with v1.0.9 both ways; repeat MakeItSafe changes nothing; cancel. No network, auth or tenants. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A75 =&gt; done: J1-J6 plus first/returning, loading, empty, missing, denied, cancel and close-during-run passed in a real Tk window, source run; native dialogs scripted. No session or network. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A76 =&gt; blocked: Win 11 x64 source lane, local build and ZIP install passed; packaged launch blocked by Application Control; installer test refused by execution policy. &lt;PLACEHOLDER: clean Windows 10/11 machines, allow rule or signed build, approved installer test run or CI&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A77 =&gt; failed: Screen reader gets no names (0 of 27); no dark theme although profile lists it; DPI unaware. Keyboard trap fixed; no clipping at 920x660; contrast 5.64-10.37. Large text and reduced motion unverified. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A78 =&gt; done: Timings with samples, percentiles, hardware, memory peak, cProfile and overhead recorded; main-thread stall (212 s) found and fixed. Budgets are proposals. One machine, not a benchmark. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A80 =&gt; failed: MakeItSafe drops Zone.Identifier and other streams without a note (scanner.py:857); executable NotSigned. XXE, oversize, junction, secret scan and OSV passed. Residual-risk owner not named. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A81 =&gt; blocked: Settings v1.0.9 upgrade and rollback, corrupt/older/newer settings and failed commit passed. Installed update run not done. &lt;PLACEHOLDER: installer upgrade run via CI or approved execution policy on a clean machine&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A85 =&gt; failed: Single entry point is unittest discover only: no smoke/changed/release selectors, no pinned expected test identities, no per-case time bound. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A86 =&gt; done: Seeds 1-3, 150 actions each over tabs and controls with valid and invalid input, synthetic files: 0 violations, 0 callback errors; sequences reproduce from seed. No shared objects or accounts. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A89 =&gt; done: 42 records keyed by unittest ID with separate implementation and execution fields, revision, environment and time. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A90 =&gt; blocked: Passed: -X dev tests (42), leak cycles flat, secret scan 0, OSV 0. Static analysis NOT-VERIFIED: no analyser installed. &lt;PLACEHOLDER: approval to install a static analyser and dependency audit tool&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A91 =&gt; done: README, Build Windows App.cmd, release.yml and imports: Windows 10/11 x64, Tkinter, PyInstaller onedir, kernel32 stream APIs, install.ps1. Desktop only, no web substitute. Profile stack field is empty. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A92 =&gt; done: Reviewed and run: close during run leaves no partial file; settings recover; scan on worker thread; per-file cancel; no child processes or file associations. Finding: no single-instance guard. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A93 =&gt; failed: Keyboard trap fixed (app.py:196), but UI Automation shows no names, process is DPI unaware, and no dark theme. Localization is English only per profile. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A95 =&gt; blocked: Settings path is outside the install root; secret scan 0; Application Control block reported, not bypassed. Update install not run. &lt;PLACEHOLDER: installer update run via CI or approved execution policy&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A97 =&gt; blocked: Minimize/restore, resize, cancel passed; packaged launch blocked. &lt;PLACEHOLDER: signed or allow-listed build, second monitor, clean Windows 10/11 machines&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A100 =&gt; done: All 35 earlier tests pass unchanged, renders identical, settings readable by v1.0.9. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A101 =&gt; failed: Reversing "line" turns cell attribute t="inlineStr" into "inenilStr" and reports Processed (scanner.py:691): damaged workbook. Other functional and negative checks passed. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A102 =&gt; failed: A MakeItSafe rewrite drops the downloaded-file mark Zone.Identifier (scanner.py:857). Read-only, junction, in-folder report and XXE checks passed. No accounts exist. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A103 =&gt; failed: No accessible names for screen readers and no dark theme. Changes left renders identical and improved keyboard focus. | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A104 =&gt; blocked: Storage faults and settings upgrade/rollback passed; no backup feature exists. &lt;PLACEHOLDER: installer upgrade run via CI or approved execution policy&gt; | No Snapshot
+- 2026-12-24T16:52:15.077Z | agent:claude | item | A105 =&gt; done: Timings and regression tests recorded (42 passed). Budgets are proposals. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A1 =&gt; done: Read profile, architecture stub, PROJECT_STRUCTURE, status/action.md headings and open rows. No approved criteria exist; gaps are owner actions A108-A115. Exclusions recorded in evidence. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A8 =&gt; failed: scripts/package_release.py:37 writes dist/SafeLoad-Windows-x64.zip: not under out/desktop/&lt;version&gt;/ and no version in name. PROJECT_STRUCTURE.md has no dist-to-out mapping (noted in docs/ARCHITECTURE.md). | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A9 =&gt; blocked: Ran functional, window, security, recovery and timing checks, but no approved criterion IDs exist. &lt;PLACEHOLDER: owner-approved acceptance criteria, accessibility target and visual approval (A111, A114)&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A11 =&gt; blocked: File hashes recorded and producing scripts saved beside the evidence, but nothing is committed. &lt;PLACEHOLDER: approval to commit source changes, evidence and scripts&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A39 =&gt; failed: UI Automation: 27 elements, 0 accessible names (Tk 8.6). Status uses text labels. Icon licence provenance not recorded. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A41 =&gt; not_applicable: No PDF or printable report exists: Report.save and SafeReport.save in scanner.py write JSON only. JSON export, cancel and refusal inside the scanned folder passed (gui.py). | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A43 =&gt; not_applicable: No voice input or read-aloud: no speech or microphone code in app.py, scanner.py, legacy.py (searched). | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A47 =&gt; done: Before (1aa5701) and after captures, first screen and raw scan, 974x668, 96 DPI, en, light, Windows 11 26300: pixel-identical. Other combinations unverified. No device preference changed. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A48 =&gt; blocked: Data inventory written in docs/ARCHITECTURE.md; writes are temp-then-replace; settings have no schema version; MakeItSafe keeps no backup. &lt;PLACEHOLDER: owner decision on backup, retention and RPO/RTO (A115, A113)&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A49 =&gt; done: Passed: process kill, interrupted and failed write, simulated disk full and low memory, read-only, corrupt inputs, change during run, cancel, settings upgrade/rollback with v1.0.9. No sync or multi-device exists. Residual: temp file after kill. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A51 =&gt; blocked: No accounts, forms, network or AI. Report warnings and in-folder refusal, limits, secret scan and OSV passed. Icon provenance unrecorded. &lt;PLACEHOLDER: owner confirms assets/app.ico, app.png, app.svg are original or licensed&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A52 =&gt; done: Stack Python 3.10, Tkinter 8.6, PyInstaller 6.16.0 on Windows. Used unittest, Tk events, UI Automation, tracemalloc, cProfile; consulted official unittest and PyInstaller docs. Nothing installed. No real-device claim. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A54 =&gt; failed: Build Windows App.cmd:10 passes --version 1.0.4 (latest tag v1.0.9); artifacts not named or placed as required; no static analysis gate. Staging smoke, rollback rehearsal and release approval also need a person. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A55 =&gt; blocked: docs/ARCHITECTURE.md now holds components, journeys, data, restore and release runbook; results recorded. &lt;PLACEHOLDER: owner decision on support scope and contact (A113)&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A66 =&gt; done: Component/dependency map and journeys J1-J6 with covering tests written in docs/ARCHITECTURE.md from current imports and tests. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A72 =&gt; done: Targeted probes then full suite. 35 to 42 tests, no assertion weakened or skipped. Budgets proposed in evidence, not approved. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A74 =&gt; done: Real filesystem, settings, Office, PDF and old-Office adapters; settings compatibility with v1.0.9 both ways; repeat MakeItSafe changes nothing; cancel. No network, auth or tenants. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A75 =&gt; done: J1-J6 plus first/returning, loading, empty, missing, denied, cancel and close-during-run passed in a real Tk window, source run; native dialogs scripted. No session or network. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A76 =&gt; blocked: Win 11 x64 source lane, local build and ZIP install passed; packaged launch blocked by Application Control; installer test refused by execution policy. &lt;PLACEHOLDER: clean Windows 10/11 machines, allow rule or signed build, approved installer test run or CI&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A77 =&gt; failed: Screen reader gets no names (0 of 27); no dark theme although profile lists it; DPI unaware. Keyboard trap fixed; no clipping at 920x660; contrast 5.64-10.37. Large text and reduced motion unverified. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A78 =&gt; done: Timings with samples, percentiles, hardware, memory peak, cProfile and overhead recorded; main-thread stall (212 s) found and fixed. Budgets are proposals. One machine, not a benchmark. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A80 =&gt; failed: MakeItSafe drops Zone.Identifier and other streams without a note (scanner.py:857); executable NotSigned. XXE, oversize, junction, secret scan and OSV passed. Residual-risk owner not named. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A81 =&gt; blocked: Settings v1.0.9 upgrade and rollback, corrupt/older/newer settings and failed commit passed. Installed update run not done. &lt;PLACEHOLDER: installer upgrade run via CI or approved execution policy on a clean machine&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A85 =&gt; failed: Single entry point is unittest discover only: no smoke/changed/release selectors, no pinned expected test identities, no per-case time bound. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A86 =&gt; done: Seeds 1-3, 150 actions each over tabs and controls with valid and invalid input, synthetic files: 0 violations, 0 callback errors; sequences reproduce from seed. No shared objects or accounts. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A89 =&gt; done: 42 records keyed by unittest ID with separate implementation and execution fields, revision, environment and time. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A90 =&gt; blocked: Passed: -X dev tests (42), leak cycles flat, secret scan 0, OSV 0. Static analysis NOT-VERIFIED: no analyser installed. &lt;PLACEHOLDER: approval to install a static analyser and dependency audit tool&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A91 =&gt; done: README, Build Windows App.cmd, release.yml and imports: Windows 10/11 x64, Tkinter, PyInstaller onedir, kernel32 stream APIs, install.ps1. Desktop only, no web substitute. Profile stack field is empty. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A92 =&gt; done: Reviewed and run: close during run leaves no partial file; settings recover; scan on worker thread; per-file cancel; no child processes or file associations. Finding: no single-instance guard. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A93 =&gt; failed: Keyboard trap fixed (app.py:196), but UI Automation shows no names, process is DPI unaware, and no dark theme. Localization is English only per profile. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A95 =&gt; blocked: Settings path is outside the install root; secret scan 0; Application Control block reported, not bypassed. Update install not run. &lt;PLACEHOLDER: installer update run via CI or approved execution policy&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A97 =&gt; blocked: Minimize/restore, resize, cancel passed; packaged launch blocked. &lt;PLACEHOLDER: signed or allow-listed build, second monitor, clean Windows 10/11 machines&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A100 =&gt; done: All 35 earlier tests pass unchanged, renders identical, settings readable by v1.0.9. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A101 =&gt; failed: Reversing "line" turns cell attribute t="inlineStr" into "inenilStr" and reports Processed (scanner.py:691): damaged workbook. Other functional and negative checks passed. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A102 =&gt; failed: A MakeItSafe rewrite drops the downloaded-file mark Zone.Identifier (scanner.py:857). Read-only, junction, in-folder report and XXE checks passed. No accounts exist. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A103 =&gt; failed: No accessible names for screen readers and no dark theme. Changes left renders identical and improved keyboard focus. | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A104 =&gt; blocked: Storage faults and settings upgrade/rollback passed; no backup feature exists. &lt;PLACEHOLDER: installer upgrade run via CI or approved execution policy&gt; | No Snapshot
+- 2026-12-24T16:54:21.815Z | agent:claude | item | A105 =&gt; done: Timings and regression tests recorded (42 passed). Budgets are proposals. | No Snapshot
