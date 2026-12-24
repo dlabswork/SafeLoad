@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Repository and reference discovery
 
-Prompt: P01; Platform: all; Revision: 36.
-Created: 2026-12-23T17:35:46.574Z; Updated: 2026-12-24T02:44:52.740Z; Last Completed Run: Never.
+Prompt: P01; Platform: all; Revision: 42.
+Created: 2026-12-23T17:35:46.574Z; Updated: 2026-12-24T12:17:46.208Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -17,57 +17,57 @@ Evidence: None.
 
 ### A2 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G02 Original visual quality: derive hierarchy, typography, spacing, illustrations, clipart, charts and motion from this project's audience and goal. References are inspiration only; never reproduce their names, prose, palettes, layouts, code or assets. Use original or properly licensed resources, record provenance and preserve copyright notices. In review, record copyright for copy, images, fonts, icons, code and third-party packages. Each item is original or licensed. A missing license or a copied asset is a finding. Decorative watermarks/backdrops must not obscure content or be confused with legal ownership marks.
 
-Note: None.
+Note: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A3 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G03 Themes and appearance: plan four distinct project-specific color/artwork themes for apps, with at least three unless an explicit exception is approved. Each supports light and dark; system appearance is a separate preference. Web needs appearance and text-size controls, plus multiple color presets when appropriate to its identity. Persist preferences; use shared semantic tokens and consistent components, states, headers and footers. Respect reduced motion, readable contrast, keyboard/screen-reader access and native text scaling.
 
-Note: None.
+Note: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A4 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G04 Complete localization: confirm the supported-language matrix at scoping; the default product requirement is English, Gujarati (`gu`), Hindi (`hi`) and Marathi (`mr`) across the three platforms. A selected language covers every page, screen, dialog, validation/error, notification and generated report, including dynamic application-owned copy. Do not conceal missing translations with English fallback. Check Indic shaping, fonts, clipping and formats, not only key parity. Preserve user-entered content unless translation is explicitly authorized; document proper-name/source-quotation exceptions.
 
-Note: None.
+Note: Owner confirms the supported languages and a native reviewer. &lt;PLACEHOLDER: languages, reviewer&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A5 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G05 Data safety and trust: treat zero silent user-data loss as an acceptance requirement, not an unprovable guarantee. Preserve data and settings through crashes, upgrades, migrations and failed imports. After the first deployment, every later release, including a small update, must still show the data a person already saved on a website, Android, iOS, desktop, or any other application they use. If a change would drop, reset, hide, or fail to open that data, highlight it as a finding in the investigation, the review, and the deployment prompt. It does not pass. Validate before committing, retain recoverable last-good state and test backup restoration. Never repair a bug by wiping user data or using destructive migration fallbacks. Protect account isolation, secrets, sessions, logs, exports, retention and copyright/licensing throughout.
 
-Note: None.
+Note: MakeItSafe rewrites files in place after a confirmation and keeps no backup; removed lines cannot be restored. &lt;PLACEHOLDER: owner accepts this or asks for a backup before rewrite&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A6 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G06 Product services: where reports exist, provide usable localized PDF export/download and appropriate sharing. Plan device import/export and user-controlled cloud/Google Drive backup when applicable, with consent, quota/retention settings and safe restore. Where accounts are required, include sign-up, login, forgotten-password recovery and shared account/entitlement behavior. Provide dedicated feedback and support paths; do not force accounts onto a public informational site merely to satisfy a checklist.
 
-Note: None.
+Note: Owner decides report, backup, account, feedback and support scope. &lt;PLACEHOLDER: decision per feature&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A7 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: done; Owner: ai; Updated: 2026-12-24T12:17:46.208Z.
 
 - G07 Optional assistance: assess voice input/assistant and read-aloud controls for suitable workflows; document value, privacy, language availability and text alternatives before implementation. AI integration may include approved Internet research, retrieval and tool-assisted actions, with provenance, injection defenses, permissions, human control and spending limits. Neither this policy nor a prompt download authorizes paid calls, purchases, deployment or third-party load tests.
 
-Note: None.
-Evidence: None.
+Note: Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md..
+Evidence: test/evidence/dlw-checks-2026-12-24.md (e25769cdcd5a338df2b0486f856f9744557928436c142afe20836a7c0adf97c5).
 
 ### A8 — P01 Repository and reference discovery: [Project Name]
 
@@ -458,3 +458,9 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (2e4
 - 2026-12-24T02:44:52.740Z | agent:claude | item | A39 =&gt; done: Pages, routes, components, sections and stored settings keys listed. Static scan, test/evidence/dlw-verification-2026-12-24.md. | No Snapshot
 - 2026-12-24T02:44:52.740Z | agent:claude | item | A40 =&gt; done: Data stores, schema files and export points listed with locations. Static scan, test/evidence/dlw-verification-2026-12-24.md. | No Snapshot
 - 2026-12-24T02:44:52.740Z | agent:claude | item | A41 =&gt; done: Server, fetch, auth and export lines listed with locations. Static scan, test/evidence/dlw-verification-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A2 =&gt; blocked: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A3 =&gt; blocked: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A4 =&gt; blocked: Owner confirms the supported languages and a native reviewer. &lt;PLACEHOLDER: languages, reviewer&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A5 =&gt; blocked: MakeItSafe rewrites files in place after a confirmation and keeps no backup; removed lines cannot be restored. &lt;PLACEHOLDER: owner accepts this or asks for a backup before rewrite&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A6 =&gt; blocked: Owner decides report, backup, account, feedback and support scope. &lt;PLACEHOLDER: decision per feature&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:17:46.208Z | agent:claude | item | A7 =&gt; done: Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
