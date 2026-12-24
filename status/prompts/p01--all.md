@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Repository and reference discovery
 
-Prompt: P01; Platform: all; Revision: 33.
-Created: 2026-12-23T17:35:46.574Z; Updated: 2026-12-23T17:41:14.079Z; Last Completed Run: Never.
+Prompt: P01; Platform: all; Revision: 36.
+Created: 2026-12-23T17:35:46.574Z; Updated: 2026-12-24T02:44:52.740Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -350,30 +350,30 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (2e4
 
 ### A39 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: done; Owner: ai; Updated: 2026-12-24T02:44:52.740Z.
 
 4. Screens, routes, components and settings inventory.
 
-Note: None.
-Evidence: None.
+Note: Pages, routes, components, sections and stored settings keys listed. Static scan, test/evidence/dlw-verification-2026-12-24.md..
+Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01ba6d798b26f01644f2351003afeb41a523d6b508d).
 
 ### A40 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: done; Owner: ai; Updated: 2026-12-24T02:44:52.740Z.
 
 5. Data stores, schemas, migrations and export formats.
 
-Note: None.
-Evidence: None.
+Note: Data stores, schema files and export points listed with locations. Static scan, test/evidence/dlw-verification-2026-12-24.md..
+Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01ba6d798b26f01644f2351003afeb41a523d6b508d).
 
 ### A41 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:35:46.574Z.
+Status: done; Owner: ai; Updated: 2026-12-24T02:44:52.740Z.
 
 6. API, identity and authorization boundaries.
 
-Note: None.
-Evidence: None.
+Note: Server, fetch, auth and export lines listed with locations. Static scan, test/evidence/dlw-verification-2026-12-24.md..
+Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01ba6d798b26f01644f2351003afeb41a523d6b508d).
 
 ### A42 — Detailed coverage and proof
 
@@ -455,3 +455,6 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (2e4
 - 2026-12-23T17:41:10.061Z | agent:codex | item | A44 =&gt; done: Ranked findings, evidence limits, and owner decisions are recorded in the report. | No Snapshot
 - 2026-12-23T17:41:10.061Z | agent:codex | item | A45 =&gt; done: Scoped work order: next applicable DLW prompt, exact verification gap and owner responsibility recorded. | No Snapshot
 - 2026-12-23T17:41:14.079Z | agent:codex | item | U-21c41177-fff9-4cdf-b2a1-9915c0483bb1 =&gt; pending: No approval was given; machine discovery is independent of this follow-up. | No Snapshot
+- 2026-12-24T02:44:52.740Z | agent:claude | item | A39 =&gt; done: Pages, routes, components, sections and stored settings keys listed. Static scan, test/evidence/dlw-verification-2026-12-24.md. | No Snapshot
+- 2026-12-24T02:44:52.740Z | agent:claude | item | A40 =&gt; done: Data stores, schema files and export points listed with locations. Static scan, test/evidence/dlw-verification-2026-12-24.md. | No Snapshot
+- 2026-12-24T02:44:52.740Z | agent:claude | item | A41 =&gt; done: Server, fetch, auth and export lines listed with locations. Static scan, test/evidence/dlw-verification-2026-12-24.md. | No Snapshot
