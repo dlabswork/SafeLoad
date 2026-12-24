@@ -1,8 +1,10 @@
 """Offline keyword inspection. Unknown content always requires review."""
 from __future__ import annotations
 
+import bisect
 import codecs
 import copy
+import functools
 import io
 import json
 import os
@@ -122,14 +124,18 @@ class Keywords:
 
     def drop_lines(self, text):
         """Remove every line containing a keyword; counts lines per matching keyword."""
+        parts = re.split(r'(\r\n|\r|\n)', text) + ['']  # line, ending pairs; the last ending is empty
         kept, counts = [], {}
-        for line in text.split('\n'):
+        for position in range(0, len(parts), 2):
+            line, ending = parts[position:position + 2]
             hits = self.matching(line)
             for index in hits:
                 counts[index] = counts.get(index, 0) + 1
             if not hits:
-                kept.append(line)
-        return '\n'.join(kept), counts
+                kept.append((line, ending))
+            elif not ending and kept:  # the unterminated last line goes with the break before it
+                kept[-1] = (kept[-1][0], '')
+        return ''.join(line + ending for line, ending in kept), counts
 
     def ranges(self, text):
         # Look ahead one character after every match so overlapping matches count.
@@ -151,6 +157,12 @@ class Keywords:
         for index, _, _ in self.ranges(text):
             counts[index] = counts.get(index, 0) + 1
         inspection.hits.extend(Hit(i, location, n, self.words[i - 1]) for i, n in counts.items())
+
+def line_finder(text):
+    """Map a character offset to its 1-based line number; indexes the line breaks once."""
+    breaks = [m.start() for m in re.finditer(r'\r(?!\n)|\n', text)]
+    return lambda offset: bisect.bisect_left(breaks, offset) + 1
+
 
 def decode_text(data):
     for bom, encoding in [(codecs.BOM_UTF32_LE, 'utf-32'),
@@ -293,8 +305,9 @@ def inspect_file(data, path, keys):
     text, _ = decode_text(data)
     result = Inspection()
     # Scan the entire string so multi-line keywords are not missed.
+    line_of = line_finder(text)
     for index, a, _ in keys.ranges(text):
-        result.hits.append(Hit(index, f'Line {text.count(chr(10), 0, a) + 1}', 1, keys.words[index - 1]))
+        result.hits.append(Hit(index, f'Line {line_of(a)}', 1, keys.words[index - 1]))
     return result
 
 
@@ -303,10 +316,9 @@ def is_link(path):
     return stat.S_ISLNK(info.st_mode) or bool(getattr(info, 'st_file_attributes', 0) & 0x400)
 
 
-def alternate_streams(path):
-    """Do not silently certify NTFS alternate data streams as inspected."""
-    if os.name != 'nt':
-        return []
+@functools.lru_cache(maxsize=None)
+def stream_api():
+    """Build the Windows stream bindings once: ctypes keeps every pointer type it is asked to make."""
     import ctypes
     from ctypes import wintypes
 
@@ -321,6 +333,15 @@ def alternate_streams(path):
     next_stream.argtypes = [wintypes.HANDLE, ctypes.POINTER(StreamData)]
     next_stream.restype = wintypes.BOOL
     api.FindClose.argtypes = [wintypes.HANDLE]
+    return ctypes, wintypes, StreamData, api
+
+
+def alternate_streams(path):
+    """Do not silently certify NTFS alternate data streams as inspected."""
+    if os.name != 'nt':
+        return []
+    ctypes, wintypes, StreamData, api = stream_api()
+    first, next_stream = api.FindFirstStreamW, api.FindNextStreamW
     value = StreamData()
     handle = first(str(path), 0, ctypes.byref(value), 0)
     if handle == wintypes.HANDLE(-1).value:
@@ -542,8 +563,9 @@ class TextScan:
 def scan_text(text, keys):
     """Keyword check of pasted text: one Hit per keyword and line, plus the matched character ranges."""
     counts = {}
+    line_of = line_finder(text)
     for index, start, _ in keys.ranges(text):
-        key = (index, text.count('\n', 0, start) + 1)
+        key = (index, line_of(start))
         counts[key] = counts.get(key, 0) + 1
     hits = [Hit(index, f'Line {line}', number, keys.words[index - 1])
             for (index, line), number in sorted(counts.items(), key=lambda item: (item[0][1], item[0][0]))]
@@ -563,8 +585,9 @@ def safe_text(data, plan):
     if new == text:
         return None, reversed_counts, removed, []
     left = Inspection()
+    line_of = line_finder(new)
     for index, start, _ in plan.check.ranges(new):
-        left.hits.append(Hit(index, f'Line {new.count(chr(10), 0, start) + 1}', 1, plan.check.words[index - 1]))
+        left.hits.append(Hit(index, f'Line {line_of(start)}', 1, plan.check.words[index - 1]))
     return bom + new.encode(codec), reversed_counts, removed, remaining(left)
 
 
@@ -663,8 +686,11 @@ def safe_xml(content, plan, source=None):
                     position += size
         for node in nodes:
             if isinstance(node.tag, str):
+                # An internal relationship target is a part name, and parts are never renamed.
+                internal = local(node) == 'Relationship' and node.get('TargetMode') != 'External'
                 for attr, value in list(node.attrib.items()):
-                    if etree.QName(attr).localname not in KEEP_ATTRIBUTES:
+                    name = etree.QName(attr).localname
+                    if name not in KEEP_ATTRIBUTES and not (internal and name == 'Target'):
                         new = reverse(value)
                         if new != value:
                             node.set(attr, new)
@@ -837,6 +863,7 @@ def write_atomic(path, data):
         os.replace(temporary, path)
     finally:
         if os.path.exists(temporary):
+            os.chmod(temporary, stat.S_IWRITE)  # copymode may have made it read-only
             os.unlink(temporary)
 
 

@@ -1,0 +1,218 @@
+{
+ "revision": "1aa57017b926871db04fe7cb1016711f7175ef01 plus uncommitted changes",
+ "run_at": "2026-12-24T16:44:53+00:00",
+ "environment": "Windows-10-10.0.26300-SP0 Python 3.10.11",
+ "command": "python -m unittest discover -s tests",
+ "cases": [
+  {
+   "case": "test_app.DesktopTests.test_scan_only_sorting_title_case_and_manual_rescan",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_app.KeywordSettingsTests.test_invalid_settings_do_not_prevent_startup",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_app.KeywordSettingsTests.test_keywords_survive_close_and_reopen",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_app.KeywordSettingsTests.test_makeitsafe_tab_rewrites_folder_and_reports_replacements",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_app.KeywordSettingsTests.test_raw_text_tab_scans_highlights_and_makes_safe",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_app.KeywordSettingsTests.test_single_file_source_renames_button_and_processes_only_it",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_app.ResultLayoutTests.test_compact_tabs_leave_room_for_results",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_app.ResultLayoutTests.test_details_name_keywords_and_explain_skipped_files",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_app.ResultLayoutTests.test_highlight_positions_across_lines_and_non_bmp_text",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_app.ResultLayoutTests.test_status_sequence_including_folder_errors",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_app.ResultLayoutTests.test_tab_and_shift_tab_leave_text_boxes_without_editing_them",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.MakeItSafeTests.test_clean_office_paragraphs_cells_and_links",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.MakeItSafeTests.test_clean_removes_lines_then_reverse_applies",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.MakeItSafeTests.test_folder_rewrites_text_office_and_leaves_rest",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.MakeItSafeTests.test_modern_script_and_rule_files_are_processed",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.MakeItSafeTests.test_pdf_lines_removed_and_matches_reversed",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.MakeItSafeTests.test_plan_needs_words_and_clean_may_be_palindrome",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.MakeItSafeTests.test_reverse_overlaps_case_and_palindromes",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.MakeItSafeTests.test_still_present_name_hits_and_cancel",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.OldOfficeTests.test_make_safe_edits_old_formats_in_place_at_same_size",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.OldOfficeTests.test_scan_reads_text_of_old_formats",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.RawTextTests.test_make_safe_text_removes_lines_then_reverses",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.RawTextTests.test_scan_text_reports_keyword_line_count_and_spans",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.RewriteRegressionTests.test_internal_office_targets_keep_naming_their_parts",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.RewriteRegressionTests.test_line_numbers_count_every_line_ending",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.RewriteRegressionTests.test_line_removal_keeps_other_lines_for_every_line_ending",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.RewriteRegressionTests.test_read_only_file_is_left_alone_without_a_temporary_file",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.RewriteRegressionTests.test_stream_checks_do_not_keep_new_types_per_file",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_empty_cancelled_and_safe_results",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_literals_overlaps_and_case",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_office_images_and_attributes",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_office_split_runs_and_metadata",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_path_keywords",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_pdf_text_metadata_and_review_limit",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_pdf_without_keyword_is_ok_despite_scope_notes",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_recursive_scan_preserves_files_and_orders_failures",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_report_names_matched_keywords_without_file_excerpts",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_scan_notes_do_not_cause_keyword_failure",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_spaces_around_commas_are_ignored",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_unknown_corrupt_and_binary_files_fail",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.ScannerTests.test_xml_entities_and_match_limit",
+   "implementation": "implemented",
+   "execution": "passed"
+  },
+  {
+   "case": "test_scanner.SingleFileTests.test_scan_and_make_safe_accept_one_file",
+   "implementation": "implemented",
+   "execution": "passed"
+  }
+ ]
+}
