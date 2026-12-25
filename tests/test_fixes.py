@@ -92,6 +92,19 @@ class FormattingWordTests(unittest.TestCase):
                           '<x:item t="elgnis" space="elgnis"/>', '<w:u w:val="elgnis enil"/>'):
             self.assertIn(reversed_, written)
 
+    def test_keeps_every_shape_name_and_language_tag(self):
+        xml = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+               'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:x="urn:custom">'
+               '<a:prstGeom prst="flowChartMagneticDisk"/><a:rPr lang="en-US" altLang="hi-IN"/>'
+               '<w:lang w:val="en-US" w:eastAsia="ja-JP" w:bidi="ar-SA"/>'
+               '<x:lang val="en-US"/><a:rPr lang="us disk"/></w:document>')
+        written = safe_xml(xml.encode(), Plan('us, disk, in, sa'))[0].decode()
+        for kept in ('prst="flowChartMagneticDisk"', 'lang="en-US" altLang="hi-IN"',
+                     'w:val="en-US" w:eastAsia="ja-JP" w:bidi="ar-SA"'):
+            self.assertIn(kept, written)
+        self.assertIn('<x:lang val="en-SU"/>', written)
+        self.assertIn('lang="su ksid"', written)
+
 
 @unittest.skipUnless(os.name == 'nt', 'Windows permissions')
 class PermissionTests(unittest.TestCase):
@@ -122,6 +135,30 @@ class PermissionTests(unittest.TestCase):
             self.assertEqual(path.read_text(), 'tig')
         self.assertTrue(any('permissions could not be copied' in note for note in item.issues), item.issues)
 
+
+@unittest.skipUnless(os.name == 'nt', 'Windows screen reader annotations')
+class ScreenReaderTests(unittest.TestCase):
+    def test_every_control_is_named_for_screen_readers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            window = app.App(Path(directory) / 'settings.json')
+            window.withdraw()
+            try:
+                window.update()
+                window.table.insert('', 'end', iid='0', values=('Failed', 'a.txt', 1, 'git'))
+                window.table.selection_set('0')
+                window.annotator.refresh(window)
+                described = window.annotator.sent
+                self.assertFalse([str(w) for w, (_, name, _value) in described.items() if not name])
+                self.assertEqual(described[window.source_entry][1], 'Folder Or File')
+                self.assertEqual(described[window.scan_button][1], 'Scan Folder')
+                self.assertEqual(described[window.table][2], 'Failed, a.txt, 1, git')
+            finally:
+                for callback in window.tk.call('after', 'info'):
+                    window.after_cancel(callback)
+                window.destroy()
+
+    def test_both_palettes_define_the_same_colours(self):
+        self.assertEqual(set(app.LIGHT), set(app.DARK))
 
 if __name__ == '__main__':
     unittest.main()

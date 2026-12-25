@@ -40,6 +40,10 @@ Alternatively extract the **entire** ZIP and open `SafeLoad\SafeLoad.exe` withou
 
 Saved keyword settings live in `%LOCALAPPDATA%\SafeLoad\settings.json`, separate from the installed version and scanned folders. Updates retain them. These settings contain your configured keywords and are never uploaded by SafeLoad.
 
+## Accessibility And Appearance
+
+SafeLoad follows the Windows light or dark app setting when it starts. On Windows, screen readers get a name and role for each control and the text of the text boxes. The results list is read as one control whose value is the selected row. All functions work from the keyboard. The interface is English only.
+
 ## Inspection Coverage
 
 | Format | Coverage |
@@ -62,9 +66,13 @@ Python 3.10+ with Tkinter:
 ```powershell
 python -m pip install -r requirements.txt
 python app.py
-python -m unittest discover -s tests -v
+python scripts\run_tests.py
 ```
 
-`Start SafeLoad.cmd` opens an existing build or the Python application. `Build Windows App.cmd` creates `.venv`, installs pinned runtime dependencies and PyInstaller, builds `dist\SafeLoad\SafeLoad.exe`, then packages the Windows ZIP and SHA-256 file. `scripts/package_release.py --version MAJOR.MINOR.PATCH` packages a built bundle with matching source and dependency licenses. Build on Windows x64; the destination needs no Python runtime.
+`scripts/run_tests.py [full|release|smoke|changed]` runs a static check and the tests; `list` updates the pinned test names in `tests/expected_tests.txt` after an intended change.
+
+`Start SafeLoad.cmd` opens an existing build or the Python application. `Build Windows App.cmd` creates `.venv`, installs pinned runtime dependencies and PyInstaller, builds `dist\SafeLoad\SafeLoad.exe`, then packages the Windows ZIP and SHA-256 file. `scripts/package_release.py [--version MAJOR.MINOR.PATCH]` packages a built bundle with matching source and dependency licenses, and keeps a versioned copy in `out/desktop/<version>/`. Build on Windows x64; the destination needs no Python runtime.
 
 Maintainers can run **Build Windows Release** in GitHub Actions with a new version to build, test and publish a release. The PowerShell installer uses the latest release's fixed asset names. SafeLoad is distributed under the GNU Affero General Public License v3.0 or later; see [LICENSE](LICENSE). The ZIP includes the matching application source and dependency notices. Runtime dependencies include PyMuPDF, distributed under AGPL or a commercial license; see [its license](https://pymupdf.readthedocs.io/en/latest/about.html#license).
+
+Icon: `assets/app.svg` was added to this repository in commit `f43daf5` (2026-10-26) and no third-party source is recorded for it; `app.png` and `app.ico` are renders of it. They carry the repository license.
