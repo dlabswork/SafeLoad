@@ -17,6 +17,15 @@ INK = '#1a3d5c'
 WASH = '#c5e2f6'
 
 
+def set_dpi_awareness():
+    """Stop Windows stretching the window as a bitmap. Does nothing where unsupported."""
+    try:
+        import ctypes
+        ctypes.windll.shcore.SetProcessDpiAwareness(1)  # system aware: Tk 8.6 is not per-monitor
+    except (AttributeError, OSError):
+        pass
+
+
 class App(tk.Tk):
     def __init__(self, settings_path=None):
         super().__init__()
@@ -26,10 +35,11 @@ class App(tk.Tk):
         self.title('SafeLoad | Offline Keyword Scanner')
         self.settings_path = Path(settings_path) if settings_path is not None else (
             Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'SafeLoad' / 'settings.json')
-        width = min(1120, self.winfo_screenwidth() - 50)
-        height = min(780, self.winfo_screenheight() - 100)
+        scale = max(1.0, self.winfo_fpixels('1i') / 96)  # pixel sizes below are for 96 DPI
+        width = min(round(1120 * scale), self.winfo_screenwidth() - 50)
+        height = min(round(780 * scale), self.winfo_screenheight() - 100)
         self.geometry(f'{width}x{height}')
-        self.minsize(min(920, width), min(660, height))
+        self.minsize(min(round(920 * scale), width), min(round(660 * scale), height))
         self.configure(bg=BG)
         style = ttk.Style(self)
         style.theme_use('clam')
@@ -47,7 +57,7 @@ class App(tk.Tk):
         style.map('TNotebook.Tab', background=[('selected', PANEL)], foreground=[('selected', INK)])
         style.configure('TPanedwindow', background=BG)
         style.configure('TProgressbar', background='#7eb6e0', troughcolor=WASH)
-        style.configure('Treeview', rowheight=29, background=PANEL, fieldbackground=PANEL, foreground=INK)
+        style.configure('Treeview', rowheight=round(29 * scale), background=PANEL, fieldbackground=PANEL, foreground=INK)
         style.configure('Treeview.Heading', background=WASH, foreground=INK)
         style.configure('TScrollbar', background=WASH, troughcolor=BG)
         self.events = queue.Queue()
@@ -159,7 +169,7 @@ class App(tk.Tk):
         for name, title, column_width in [('status', 'Status', 110), ('path', 'File', 390),
                                    ('matches', 'Matches', 65), ('keywords', 'Keywords', 150)]:
             self.table.heading(name, text=title)
-            self.table.column(name, width=column_width, minwidth=45, stretch=name == 'path')
+            self.table.column(name, width=round(column_width * scale), minwidth=round(45 * scale), stretch=name == 'path')
         scroll = ttk.Scrollbar(listing, orient='vertical', command=self.table.yview)
         horizontal = ttk.Scrollbar(listing, orient='horizontal', command=self.table.xview)
         self.table.configure(yscrollcommand=scroll.set, xscrollcommand=horizontal.set)
@@ -696,5 +706,10 @@ class App(tk.Tk):
             self.destroy()
 
 
-if __name__ == '__main__':
+def main():
+    set_dpi_awareness()  # before the first window exists
     App().mainloop()
+
+
+if __name__ == '__main__':
+    main()

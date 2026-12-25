@@ -164,7 +164,7 @@ P35     Status reconciliation, resume and human actions       executed        0 
 P36     Retrospective and catalogue evolution proposal        missing         -      -  -
 P44     AI opportunity and architecture design                missing         -      -  -
 P79     Multilingual and accessibility quality                missing         -      -  -
-P91     Desktop complete verification                         failed         35      8  -
+P91     Desktop complete verification                         failed         34      8  -
 
 C4  Firmware    1 of 27 executed    26 pending
 
