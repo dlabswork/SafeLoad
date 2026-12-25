@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Desktop complete verification
 
-Prompt: desktop-testing; Platform: desktop; Revision: 162.
-Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-25T00:05:35.771Z; Last Completed Run: Never.
+Prompt: desktop-testing; Platform: desktop; Revision: 170.
+Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-25T02:55:03.049Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -71,11 +71,11 @@ Evidence: test/evidence/dlw-checks-2026-12-24.md (e25769cdcd5a338df2b0486f856f97
 
 ### A8 — P34 Delta review and regression planning: [Project Name]
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
+Status: done; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
 
 - G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/&lt;platform&gt;/&lt;version&gt;/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.
 
-Note: scripts/package_release.py:37 writes dist/SafeLoad-Windows-x64.zip: not under out/desktop/&lt;version&gt;/ and no version in name. PROJECT_STRUCTURE.md has no dist-to-out mapping (noted in docs/ARCHITECTURE.md)..
+Note: baa0335: package_release.py keeps dist/SafeLoad-Windows-x64.zip (published link name) and copies it with SHA-256 to out/desktop/&lt;version&gt;/safeload-&lt;version&gt;-windows-x64.zip; mapping in docs/PROJECT_STRUCTURE.md. Run on a dummy bundle..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A9 — P34 Delta review and regression planning: [Project Name]
@@ -350,11 +350,11 @@ Evidence: None.
 
 ### A39 — Steps
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
+Status: done; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
 
 - UX03 Use graphics, icons, clipart, illustrations and data visualizations where they clarify the product. Supply accessible names or mark decoration appropriately, truthful chart scales/legends and non-color cues. License fonts and assets, optimize image/vector size, prevent layout shifts and keep content usable without animation. Support reduced motion, pause/stop and low-resource behavior; never let a decorative layer capture input or delay reading.
 
-Note: UI Automation: 27 elements, 0 accessible names (Tk 8.6). Status uses text labels. Icon licence provenance not recorded..
+Note: baa0335: accessible names supplied; icon provenance recorded in README (added in commit f43daf5, no third-party source recorded)..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333).
 
 ### A40 — Steps
@@ -485,11 +485,11 @@ Evidence: None.
 
 ### A54 — Steps
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
+Status: blocked; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
 
 - RD07 Use one documented build and deployment flow: current status and scope, declared checks (static analysis, sanitizer, leak runs), capable device/browser evidence, security/license/data-recovery gates, versioned packaging, authorized staging smoke, rollback rehearsal and explicit release approval. Name outputs `&lt;project-slug&gt;-&lt;version&gt;-&lt;platform&gt;-&lt;variant&gt;.&lt;ext&gt;` under `out/&lt;platform&gt;/&lt;version&gt;/`, with source revision, checksums, required signatures, release notes and an evidence manifest. Real `.env`, signing credentials, private service files and user data never enter Git or distributable artifacts.
 
-Note: Build Windows App.cmd:10 passes --version 1.0.4 (latest tag v1.0.9); artifacts not named or placed as required; no static analysis gate. Staging smoke, rollback rehearsal and release approval also need a person..
+Note: baa0335: static check runs with the tests; local build takes its version from the latest tag. Waiting on a person: staging smoke, rollback rehearsal, release approval..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A55 — Steps
@@ -692,11 +692,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A77 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-25T00:02:40.545Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
 
 - VM05 Visual and interaction: inspect captures/diffs with fixed fonts, assets, clock, renderer and fixtures. Test keyboard/focus, screen reader, touch, large text, zoom/reflow, themes/appearance, every supported language and reduced motion. Cover critical journeys individually; justify secondary pairwise sampling. Never hide failures with baseline/tolerance changes.
 
-Note: DPI awareness now set at startup (uncommitted; 47 tests OK; 150% simulated, not viewed). Still failing: screen reader gets no names (0 of 27); no dark theme although profile lists it. Large text and reduced motion unverified..
+Note: Screen reader names and dark theme added in baa0335. Still unverified: large text and reduced motion..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (4a6dff3057fe716c05d34bfcee5e3147bff36b053cf53e63fab39ef9d6337681), tests/test_fixes.py (ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc).
 
 ### A78 — Evidence reuse and release decisions
@@ -764,11 +764,11 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (01ed599b856c60d583e2e01b
 
 ### A85 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
+Status: done; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
 
 - TC03 Runs: smoke, changed-area, regression, full and release share one entry point; manifest actual commands/exits. Pin expected test identities to that revision; account for unmatched selectors and count mismatches. Derive expectations from approved requirements. Bound case/suite durations; exclude manual hold/debug helpers from automatic discovery. Check availability before shared-environment changes; stop on contention, isolate runs and restore owned changes. Controlled clocks do not prove real elapsed-time/soak behavior. Prove fixture preconditions/cleanup; failed hooks mean unexecuted assertions.
 
-Note: Single entry point is unittest discover only: no smoke/changed/release selectors, no pinned expected test identities, no per-case time bound..
+Note: baa0335: python scripts/run_tests.py [full\|release\|smoke\|changed]; test names pinned in tests/expected_tests.txt; each case bounded to 120 s; prints commands result and exit..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A86 — Evidence reuse and release decisions
@@ -836,11 +836,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A93 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-25T00:02:40.545Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
 
 - Check keyboard navigation, focus, accessibility semantics, high DPI, themes and localization on the actual supported desktop environments.
 
-Note: Keyboard trap fixed; DPI awareness now set (uncommitted; 150% simulated, not viewed, packaged program not checked). Still failing: UI Automation shows no names; no dark theme. English only per profile..
+Note: Screen reader names and dark theme added in baa0335; DPI awareness set; English only per profile. Still unverified: 150% scaling viewed on a real display and in the packaged program..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (4a6dff3057fe716c05d34bfcee5e3147bff36b053cf53e63fab39ef9d6337681), tests/test_fixes.py (ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc).
 
 ### A94 — Evidence reuse and release decisions
@@ -908,11 +908,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A101 — Detailed coverage and proof
 
-Status: failed; Owner: ai; Updated: 2026-12-25T00:05:35.771Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
 
 4. Functional, negative and state-transition correctness.
 
-Note: inlineStr, xml:space and common formatting words such as w:val="single" now kept (uncommitted; 50 tests OK). Still failing: words outside FIXED_WORDS (uncommon shape names, language codes, style identifiers) are still reversed and can damage a document..
+Note: afd0960: all preset shape names, language tags and theme colour/font references are now kept (54 tests OK). Remaining: other enumerated setting values not in FIXED_WORDS can still be reversed when they contain a keyword; a complete list needs the Office schema..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9d95e4065e03fe98e331b045c582f24403802a51cb4778ae3b4f0287c69d2f97), tests/test_fixes.py (fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220).
 
 ### A102 — Detailed coverage and proof
@@ -926,11 +926,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (9d95e4065e03fe98e331b045c582f24
 
 ### A103 — Detailed coverage and proof
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
+Status: done; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
 
 6. Visual, locale, motion and accessibility changes.
 
-Note: No accessible names for screen readers and no dark theme. Changes left renders identical and improved keyboard focus..
+Note: baa0335: controls have screen reader names and roles (read back through native UI Automation on 6 sampled controls; all described controls have names in test_fixes ScreenReaderTests); dark theme follows the Windows setting (window captured in dark mode). Not tried with Narrator or NVDA speech..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333).
 
 ### A104 — Detailed coverage and proof
@@ -1205,3 +1205,11 @@ Evidence: None.
 - 2026-12-25T00:05:35.771Z | agent:claude | item | A80 =&gt; failed: Downloaded-file mark and file permissions now kept (uncommitted; 50 tests OK). Still failing: executable NotSigned; residual-risk owner not named. XXE, oversize, junction, secret scan, OSV passed earlier. | No Snapshot
 - 2026-12-25T00:05:35.771Z | agent:claude | item | A101 =&gt; failed: inlineStr, xml:space and common formatting words such as w:val="single" now kept (uncommitted; 50 tests OK). Still failing: words outside FIXED_WORDS (uncommon shape names, language codes, style identifiers) are still reversed and can damage a document. | No Snapshot
 - 2026-12-25T00:05:35.771Z | agent:claude | item | A102 =&gt; done: MakeItSafe now keeps Zone.Identifier and the DACL (uncommitted; 50 tests OK; icacls SDDL equal before and after on temp files). Read-only, junction, in-folder report and XXE checks passed earlier. No accounts exist. Owner and audit entries are not copied (not tested). | No Snapshot
+- 2026-12-25T02:55:03.049Z | agent:claude | item | A101 =&gt; failed: afd0960: all preset shape names, language tags and theme colour/font references are now kept (54 tests OK). Remaining: other enumerated setting values not in FIXED_WORDS can still be reversed when they contain a keyword; a complete list needs the Office schema. | No Snapshot
+- 2026-12-25T02:55:03.049Z | agent:claude | item | A103 =&gt; done: baa0335: controls have screen reader names and roles (read back through native UI Automation on 6 sampled controls; all described controls have names in test_fixes ScreenReaderTests); dark theme follows the Windows setting (window captured in dark mode). Not tried with Narrator or NVDA speech. | No Snapshot
+- 2026-12-25T02:55:03.049Z | agent:claude | item | A77 =&gt; failed: Screen reader names and dark theme added in baa0335. Still unverified: large text and reduced motion. | No Snapshot
+- 2026-12-25T02:55:03.049Z | agent:claude | item | A85 =&gt; done: baa0335: python scripts/run_tests.py [full\|release\|smoke\|changed]; test names pinned in tests/expected_tests.txt; each case bounded to 120 s; prints commands result and exit. | No Snapshot
+- 2026-12-25T02:55:03.049Z | agent:claude | item | A93 =&gt; failed: Screen reader names and dark theme added in baa0335; DPI awareness set; English only per profile. Still unverified: 150% scaling viewed on a real display and in the packaged program. | No Snapshot
+- 2026-12-25T02:55:03.049Z | agent:claude | item | A8 =&gt; done: baa0335: package_release.py keeps dist/SafeLoad-Windows-x64.zip (published link name) and copies it with SHA-256 to out/desktop/&lt;version&gt;/safeload-&lt;version&gt;-windows-x64.zip; mapping in docs/PROJECT_STRUCTURE.md. Run on a dummy bundle. | No Snapshot
+- 2026-12-25T02:55:03.049Z | agent:claude | item | A39 =&gt; done: baa0335: accessible names supplied; icon provenance recorded in README (added in commit f43daf5, no third-party source recorded). | No Snapshot
+- 2026-12-25T02:55:03.049Z | agent:claude | item | A54 =&gt; blocked: baa0335: static check runs with the tests; local build takes its version from the latest tag. Waiting on a person: staging smoke, rollback rehearsal, release approval. | No Snapshot

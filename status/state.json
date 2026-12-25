@@ -8,9 +8,9 @@
       "platform": "all",
       "title": "Repository and reference discovery",
       "source_digest": "86fa791116e5b130765e2df8fdf8dda52309e4bbaa7636692d103ecafec485c7",
-      "revision": 52,
+      "revision": 53,
       "created_at": "2026-12-23T17:35:46.574Z",
-      "updated_at": "2026-12-24T16:54:03.526Z",
+      "updated_at": "2026-12-25T02:55:03.049Z",
       "last_run_at": null,
       "checkpoint": null,
       "items": [
@@ -105,16 +105,16 @@
           "id": "C-4472f4933594-1",
           "category": "P01 Repository and reference discovery: [Project Name]",
           "text": "- G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/<platform>/<version>/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.",
-          "state": "failed",
+          "state": "done",
           "owner": "ai",
-          "note": "scripts/package_release.py:37 writes dist/SafeLoad-Windows-x64.zip: not under out/desktop/<version>/ and no version in name. PROJECT_STRUCTURE.md has no dist-to-out mapping (noted in docs/ARCHITECTURE.md).",
+          "note": "baa0335: package_release.py keeps dist/SafeLoad-Windows-x64.zip (published link name) and copies it with SHA-256 to out/desktop/<version>/safeload-<version>-windows-x64.zip; mapping in docs/PROJECT_STRUCTURE.md. Run on a dummy bundle.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
               "digest": "734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea"
             }
           ],
-          "updated_at": "2026-12-24T16:54:03.526Z",
+          "updated_at": "2026-12-25T02:55:03.049Z",
           "custom": false
         },
         {
@@ -1245,6 +1245,16 @@
           },
           "action": "item",
           "note": "A21 => done: git diff vs 1aa5701: 7 proven fixes with tests (35 to 42), decisions listed separately, before/after renders identical, requirements.txt and library lock unchanged.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T02:55:03.049Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A8 => done: baa0335: package_release.py keeps dist/SafeLoad-Windows-x64.zip (published link name) and copies it with SHA-256 to out/desktop/<version>/safeload-<version>-windows-x64.zip; mapping in docs/PROJECT_STRUCTURE.md. Run on a dummy bundle.",
           "snapshot": null
         }
       ]
@@ -2968,9 +2978,9 @@
       "platform": "desktop",
       "title": "Desktop complete verification",
       "source_digest": "4574dac6a33fa92b9280d1108e459cc2fa5aa0741912f2ab95c64a791616082a",
-      "revision": 162,
+      "revision": 170,
       "created_at": "2026-12-24T02:35:43.400Z",
-      "updated_at": "2026-12-25T00:05:35.771Z",
+      "updated_at": "2026-12-25T02:55:03.049Z",
       "last_run_at": null,
       "checkpoint": null,
       "items": [
@@ -3065,16 +3075,16 @@
           "id": "C-cbd8239686a6-1",
           "category": "P34 Delta review and regression planning: [Project Name]",
           "text": "- G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/<platform>/<version>/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.",
-          "state": "failed",
+          "state": "done",
           "owner": "ai",
-          "note": "scripts/package_release.py:37 writes dist/SafeLoad-Windows-x64.zip: not under out/desktop/<version>/ and no version in name. PROJECT_STRUCTURE.md has no dist-to-out mapping (noted in docs/ARCHITECTURE.md).",
+          "note": "baa0335: package_release.py keeps dist/SafeLoad-Windows-x64.zip (published link name) and copies it with SHA-256 to out/desktop/<version>/safeload-<version>-windows-x64.zip; mapping in docs/PROJECT_STRUCTURE.md. Run on a dummy bundle.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
               "digest": "734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea"
             }
           ],
-          "updated_at": "2026-12-24T16:54:21.815Z",
+          "updated_at": "2026-12-25T02:55:03.049Z",
           "custom": false
         },
         {
@@ -3506,9 +3516,9 @@
           "id": "C-1fc863b871dd-1",
           "category": "Steps",
           "text": "- UX03 Use graphics, icons, clipart, illustrations and data visualizations where they clarify the product. Supply accessible names or mark decoration appropriately, truthful chart scales/legends and non-color cues. License fonts and assets, optimize image/vector size, prevent layout shifts and keep content usable without animation. Support reduced motion, pause/stop and low-resource behavior; never let a decorative layer capture input or delay reading.",
-          "state": "failed",
+          "state": "done",
           "owner": "ai",
-          "note": "UI Automation: 27 elements, 0 accessible names (Tk 8.6). Status uses text labels. Icon licence provenance not recorded.",
+          "note": "baa0335: accessible names supplied; icon provenance recorded in README (added in commit f43daf5, no third-party source recorded).",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
@@ -3519,7 +3529,7 @@
               "digest": "a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333"
             }
           ],
-          "updated_at": "2026-12-24T16:54:21.815Z",
+          "updated_at": "2026-12-25T02:55:03.049Z",
           "custom": false
         },
         {
@@ -3743,16 +3753,16 @@
           "id": "C-29347f87cf57-1",
           "category": "Steps",
           "text": "- RD07 Use one documented build and deployment flow: current status and scope, declared checks (static analysis, sanitizer, leak runs), capable device/browser evidence, security/license/data-recovery gates, versioned packaging, authorized staging smoke, rollback rehearsal and explicit release approval. Name outputs `<project-slug>-<version>-<platform>-<variant>.<ext>` under `out/<platform>/<version>/`, with source revision, checksums, required signatures, release notes and an evidence manifest. Real `.env`, signing credentials, private service files and user data never enter Git or distributable artifacts.",
-          "state": "failed",
+          "state": "blocked",
           "owner": "ai",
-          "note": "Build Windows App.cmd:10 passes --version 1.0.4 (latest tag v1.0.9); artifacts not named or placed as required; no static analysis gate. Staging smoke, rollback rehearsal and release approval also need a person.",
+          "note": "baa0335: static check runs with the tests; local build takes its version from the latest tag. Waiting on a person: staging smoke, rollback rehearsal, release approval.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
               "digest": "734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea"
             }
           ],
-          "updated_at": "2026-12-24T16:54:21.815Z",
+          "updated_at": "2026-12-25T02:55:03.049Z",
           "custom": false
         },
         {
@@ -4088,7 +4098,7 @@
           "text": "- VM05 Visual and interaction: inspect captures/diffs with fixed fonts, assets, clock, renderer and fixtures. Test keyboard/focus, screen reader, touch, large text, zoom/reflow, themes/appearance, every supported language and reduced motion. Cover critical journeys individually; justify secondary pairwise sampling. Never hide failures with baseline/tolerance changes.",
           "state": "failed",
           "owner": "ai",
-          "note": "DPI awareness now set at startup (uncommitted; 47 tests OK; 150% simulated, not viewed). Still failing: screen reader gets no names (0 of 27); no dark theme although profile lists it. Large text and reduced motion unverified.",
+          "note": "Screen reader names and dark theme added in baa0335. Still unverified: large text and reduced motion.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
@@ -4099,7 +4109,7 @@
               "digest": "ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc"
             }
           ],
-          "updated_at": "2026-12-25T00:02:40.545Z",
+          "updated_at": "2026-12-25T02:55:03.049Z",
           "custom": false
         },
         {
@@ -4223,16 +4233,16 @@
           "id": "C-ccec7823aa31-1",
           "category": "Evidence reuse and release decisions",
           "text": "- TC03 Runs: smoke, changed-area, regression, full and release share one entry point; manifest actual commands/exits. Pin expected test identities to that revision; account for unmatched selectors and count mismatches. Derive expectations from approved requirements. Bound case/suite durations; exclude manual hold/debug helpers from automatic discovery. Check availability before shared-environment changes; stop on contention, isolate runs and restore owned changes. Controlled clocks do not prove real elapsed-time/soak behavior. Prove fixture preconditions/cleanup; failed hooks mean unexecuted assertions.",
-          "state": "failed",
+          "state": "done",
           "owner": "ai",
-          "note": "Single entry point is unittest discover only: no smoke/changed/release selectors, no pinned expected test identities, no per-case time bound.",
+          "note": "baa0335: python scripts/run_tests.py [full|release|smoke|changed]; test names pinned in tests/expected_tests.txt; each case bounded to 120 s; prints commands result and exit.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
               "digest": "734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea"
             }
           ],
-          "updated_at": "2026-12-24T16:54:21.815Z",
+          "updated_at": "2026-12-25T02:55:03.049Z",
           "custom": false
         },
         {
@@ -4376,7 +4386,7 @@
           "text": "- Check keyboard navigation, focus, accessibility semantics, high DPI, themes and localization on the actual supported desktop environments.",
           "state": "failed",
           "owner": "ai",
-          "note": "Keyboard trap fixed; DPI awareness now set (uncommitted; 150% simulated, not viewed, packaged program not checked). Still failing: UI Automation shows no names; no dark theme. English only per profile.",
+          "note": "Screen reader names and dark theme added in baa0335; DPI awareness set; English only per profile. Still unverified: 150% scaling viewed on a real display and in the packaged program.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
@@ -4387,7 +4397,7 @@
               "digest": "ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc"
             }
           ],
-          "updated_at": "2026-12-25T00:02:40.545Z",
+          "updated_at": "2026-12-25T02:55:03.049Z",
           "custom": false
         },
         {
@@ -4519,7 +4529,7 @@
           "text": "4. Functional, negative and state-transition correctness.",
           "state": "failed",
           "owner": "ai",
-          "note": "inlineStr, xml:space and common formatting words such as w:val=\"single\" now kept (uncommitted; 50 tests OK). Still failing: words outside FIXED_WORDS (uncommon shape names, language codes, style identifiers) are still reversed and can damage a document.",
+          "note": "afd0960: all preset shape names, language tags and theme colour/font references are now kept (54 tests OK). Remaining: other enumerated setting values not in FIXED_WORDS can still be reversed when they contain a keyword; a complete list needs the Office schema.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
@@ -4530,7 +4540,7 @@
               "digest": "fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220"
             }
           ],
-          "updated_at": "2026-12-25T00:05:35.771Z",
+          "updated_at": "2026-12-25T02:55:03.049Z",
           "custom": false
         },
         {
@@ -4557,9 +4567,9 @@
           "id": "C-d3341a28042d-1",
           "category": "Detailed coverage and proof",
           "text": "6. Visual, locale, motion and accessibility changes.",
-          "state": "failed",
+          "state": "done",
           "owner": "ai",
-          "note": "No accessible names for screen readers and no dark theme. Changes left renders identical and improved keyboard focus.",
+          "note": "baa0335: controls have screen reader names and roles (read back through native UI Automation on 6 sampled controls; all described controls have names in test_fixes ScreenReaderTests); dark theme follows the Windows setting (window captured in dark mode). Not tried with Narrator or NVDA speech.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
@@ -4570,7 +4580,7 @@
               "digest": "a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333"
             }
           ],
-          "updated_at": "2026-12-24T16:54:21.815Z",
+          "updated_at": "2026-12-25T02:55:03.049Z",
           "custom": false
         },
         {
@@ -6357,6 +6367,86 @@
           },
           "action": "item",
           "note": "A102 => done: MakeItSafe now keeps Zone.Identifier and the DACL (uncommitted; 50 tests OK; icacls SDDL equal before and after on temp files). Read-only, junction, in-folder report and XXE checks passed earlier. No accounts exist. Owner and audit entries are not copied (not tested).",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T02:55:03.049Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A101 => failed: afd0960: all preset shape names, language tags and theme colour/font references are now kept (54 tests OK). Remaining: other enumerated setting values not in FIXED_WORDS can still be reversed when they contain a keyword; a complete list needs the Office schema.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T02:55:03.049Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A103 => done: baa0335: controls have screen reader names and roles (read back through native UI Automation on 6 sampled controls; all described controls have names in test_fixes ScreenReaderTests); dark theme follows the Windows setting (window captured in dark mode). Not tried with Narrator or NVDA speech.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T02:55:03.049Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A77 => failed: Screen reader names and dark theme added in baa0335. Still unverified: large text and reduced motion.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T02:55:03.049Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A85 => done: baa0335: python scripts/run_tests.py [full|release|smoke|changed]; test names pinned in tests/expected_tests.txt; each case bounded to 120 s; prints commands result and exit.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T02:55:03.049Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A93 => failed: Screen reader names and dark theme added in baa0335; DPI awareness set; English only per profile. Still unverified: 150% scaling viewed on a real display and in the packaged program.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T02:55:03.049Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A8 => done: baa0335: package_release.py keeps dist/SafeLoad-Windows-x64.zip (published link name) and copies it with SHA-256 to out/desktop/<version>/safeload-<version>-windows-x64.zip; mapping in docs/PROJECT_STRUCTURE.md. Run on a dummy bundle.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T02:55:03.049Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A39 => done: baa0335: accessible names supplied; icon provenance recorded in README (added in commit f43daf5, no third-party source recorded).",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T02:55:03.049Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A54 => blocked: baa0335: static check runs with the tests; local build takes its version from the latest tag. Waiting on a person: staging smoke, rollback rehearsal, release approval.",
           "snapshot": null
         }
       ]

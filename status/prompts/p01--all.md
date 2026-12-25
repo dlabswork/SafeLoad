@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Repository and reference discovery
 
-Prompt: P01; Platform: all; Revision: 52.
-Created: 2026-12-23T17:35:46.574Z; Updated: 2026-12-24T16:54:03.526Z; Last Completed Run: Never.
+Prompt: P01; Platform: all; Revision: 53.
+Created: 2026-12-23T17:35:46.574Z; Updated: 2026-12-25T02:55:03.049Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -71,11 +71,11 @@ Evidence: test/evidence/dlw-checks-2026-12-24.md (e25769cdcd5a338df2b0486f856f97
 
 ### A8 — P01 Repository and reference discovery: [Project Name]
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:03.526Z.
+Status: done; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
 
 - G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/&lt;platform&gt;/&lt;version&gt;/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.
 
-Note: scripts/package_release.py:37 writes dist/SafeLoad-Windows-x64.zip: not under out/desktop/&lt;version&gt;/ and no version in name. PROJECT_STRUCTURE.md has no dist-to-out mapping (noted in docs/ARCHITECTURE.md)..
+Note: baa0335: package_release.py keeps dist/SafeLoad-Windows-x64.zip (published link name) and copies it with SHA-256 to out/desktop/&lt;version&gt;/safeload-&lt;version&gt;-windows-x64.zip; mapping in docs/PROJECT_STRUCTURE.md. Run on a dummy bundle..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea).
 
 ### A9 — P01 Repository and reference discovery: [Project Name]
@@ -474,3 +474,4 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (2e4
 - 2026-12-24T16:54:03.526Z | agent:claude | item | A9 =&gt; blocked: Ran functional, window, security, recovery and timing checks, but no approved criterion IDs exist. &lt;PLACEHOLDER: owner-approved acceptance criteria, accessibility target and visual approval (A111, A114)&gt; | No Snapshot
 - 2026-12-24T16:54:03.526Z | agent:claude | item | A11 =&gt; blocked: File hashes recorded and producing scripts saved beside the evidence, but nothing is committed. &lt;PLACEHOLDER: approval to commit source changes, evidence and scripts&gt; | No Snapshot
 - 2026-12-24T16:54:03.526Z | agent:claude | item | A21 =&gt; done: git diff vs 1aa5701: 7 proven fixes with tests (35 to 42), decisions listed separately, before/after renders identical, requirements.txt and library lock unchanged. | No Snapshot
+- 2026-12-25T02:55:03.049Z | agent:claude | item | A8 =&gt; done: baa0335: package_release.py keeps dist/SafeLoad-Windows-x64.zip (published link name) and copies it with SHA-256 to out/desktop/&lt;version&gt;/safeload-&lt;version&gt;-windows-x64.zip; mapping in docs/PROJECT_STRUCTURE.md. Run on a dummy bundle. | No Snapshot
