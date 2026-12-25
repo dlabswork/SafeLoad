@@ -536,6 +536,14 @@ FIXED_WORDS = {key: frozenset(words.split()) for keys, words in [
     ('ph.type', 'title body ctrTitle subTitle dt sldNum ftr hdr obj chart tbl clipArt dgm media sldImg pic'),
     ('prstGeom.prst', SHAPES),
     ('schemeClr.val', SCHEME),
+    # Theme references
+    ('color.themeColor u.themeColor shd.themeColor shd.themeFill ' + ' '.join(
+        f'{side}.themeColor' for side in 'top left bottom right start end between bar insideH insideV'.split()),
+     'dark1 light1 dark2 light2 accent1 accent2 accent3 accent4 accent5 accent6 hyperlink followedHyperlink '
+     'none background1 text1 background2 text2'),
+    ('rFonts.asciiTheme rFonts.hAnsiTheme rFonts.eastAsiaTheme rFonts.cstheme',
+     'majorEastAsia majorBidi majorAscii majorHAnsi minorEastAsia minorBidi minorAscii minorHAnsi'),
+    ('rFonts.hint', 'default eastAsia cs'),
 ] for key in keys.split()}
 STILL = 'Keyword still present: '
 

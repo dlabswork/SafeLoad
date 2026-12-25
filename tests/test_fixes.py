@@ -106,6 +106,17 @@ class FormattingWordTests(unittest.TestCase):
         self.assertIn('lang="su ksid"', written)
 
 
+    def test_keeps_theme_references_and_renames_styles_consistently(self):
+        xml = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+               '<w:color w:themeColor="accent1"/><w:rFonts w:asciiTheme="minorHAnsi"/>'
+               '<w:style w:styleId="minorNote"/><w:pStyle w:val="minorNote"/></w:document>')
+        written = safe_xml(xml.encode(), Plan('minor, accent'))[0].decode()
+        for kept in ('w:themeColor="accent1"', 'w:asciiTheme="minorHAnsi"'):
+            self.assertIn(kept, written)
+        self.assertIn('w:styleId="ronimNote"', written)
+        self.assertIn('<w:pStyle w:val="ronimNote"/>', written)
+
+
 @unittest.skipUnless(os.name == 'nt', 'Windows permissions')
 class PermissionTests(unittest.TestCase):
     def acl(self, path):
