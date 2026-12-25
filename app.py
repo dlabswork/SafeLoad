@@ -31,6 +31,27 @@ def prefers_dark():
         return False
 
 
+def text_scale():
+    """Windows Settings > Accessibility > Text size as a factor, 1.0 to 2.25. Tk does not read it itself."""
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'SOFTWARE\Microsoft\Accessibility') as key:
+            return min(max(winreg.QueryValueEx(key, 'TextScaleFactor')[0], 100), 225) / 100
+    except (ImportError, OSError, TypeError):
+        return 1.0
+
+
+def prefers_motion():
+    """False when Windows animation effects are turned off."""
+    try:
+        import ctypes
+        enabled = ctypes.c_int(1)
+        ctypes.windll.user32.SystemParametersInfoW(0x1042, 0, ctypes.byref(enabled), 0)  # SPI_GETCLIENTAREAANIMATION
+        return bool(enabled.value)
+    except (AttributeError, OSError):
+        return True
+
+
 def set_dpi_awareness():
     """Stop Windows stretching the window as a bitmap. Does nothing where unsupported."""
     try:
@@ -38,6 +59,12 @@ def set_dpi_awareness():
         ctypes.windll.shcore.SetProcessDpiAwareness(1)  # system aware: Tk 8.6 is not per-monitor
     except (AttributeError, OSError):
         pass
+
+
+def wrap_to_width(label):
+    """Wrap a label at the width it is given, so large text is not cut off."""
+    label.bind('<Configure>', lambda event: label.configure(wraplength=max(event.width - 20, 200)))
+    return label
 
 
 class App(tk.Tk):
@@ -49,6 +76,9 @@ class App(tk.Tk):
         self.title('SafeLoad | Offline Keyword Scanner')
         self.settings_path = Path(settings_path) if settings_path is not None else (
             Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'SafeLoad' / 'settings.json')
+        factor = text_scale()
+        if factor > 1:  # fonts are in points, so this enlarges them; the sizes below grow with them
+            self.tk.call('tk', 'scaling', float(self.tk.call('tk', 'scaling')) * factor)
         scale = max(1.0, self.winfo_fpixels('1i') / 96)  # pixel sizes below are for 96 DPI
         width = min(round(1120 * scale), self.winfo_screenwidth() - 50)
         height = min(round(780 * scale), self.winfo_screenheight() - 100)
@@ -123,9 +153,10 @@ class App(tk.Tk):
         self.browse_source.grid(row=0, column=2, padx=(10, 0))
         self.browse_file = ttk.Button(directory, text='Browse File…', command=self.choose_file)
         self.browse_file.grid(row=0, column=3, padx=(8, 0))
-        ttk.Label(directory, text='A folder includes its subfolders; choose a single file to process only that file. '
-                 'Scanning only reads files; matching files appear first.').grid(
-            row=1, column=0, columnspan=4, sticky='w', pady=(4, 0))
+        wrap_to_width(ttk.Label(
+            directory, text='A folder includes its subfolders; choose a single file to process only that file. '
+                            'Scanning only reads files; matching files appear first.')).grid(
+            row=1, column=0, columnspan=4, sticky='we', pady=(4, 0))
         keyword_header = ttk.Frame(keywords)
         keyword_header.pack(fill='x')
         ttk.Label(keyword_header, text='Keywords Or Phrases, Separated By Commas').pack(side='left')
@@ -173,7 +204,7 @@ class App(tk.Tk):
         self.stop_button.pack(side='left', padx=8)
         self.export_button = ttk.Button(controls, text='Save Report…', command=self.export, state='disabled')
         self.export_button.pack(side='right')
-        self.status = ttk.Label(shell, textvariable=self.state_text, style='Status.TLabel')
+        self.status = wrap_to_width(ttk.Label(shell, textvariable=self.state_text, style='Status.TLabel'))
         self.status.pack(fill='x')
         ttk.Label(shell, textvariable=self.progress_text).pack(anchor='w', pady=(4, 4))
         self.bar = ttk.Progressbar(shell, mode='indeterminate')
@@ -333,7 +364,8 @@ class App(tk.Tk):
         self.lock(True)
         self.export_button.configure(state='disabled')
         self.stop_button.configure(state='normal')
-        self.bar.start(12)
+        if prefers_motion():
+            self.bar.start(12)
         source = self.source.get()
 
         def work():
@@ -537,7 +569,8 @@ class App(tk.Tk):
         self.lock(True)
         self.export_button.configure(state='disabled')
         self.stop_button.configure(state='normal')
-        self.bar.start(12)
+        if prefers_motion():
+            self.bar.start(12)
         source = self.source.get()
 
         def work():
