@@ -10,6 +10,8 @@ Offline Windows desktop keyword scanner. Python 3.10+, Tkinter, one process, no 
 | `scanner.py` | Text, Office and PDF inspection, MakeItSafe rewrite, reports, Windows stream and link checks | `legacy.py`, `lxml`, `PyMuPDF` (loaded on first PDF) | `tests/test_scanner.py` |
 | `legacy.py` | Old binary `.doc`, `.xls`, `.ppt` text and same-size edits | `olefile` | `tests/test_scanner.py` (`OldOfficeTests`) |
 | `install.ps1` | Download or offline install with checksum, versioned folders, shortcuts | Windows PowerShell 5.1 | `scripts/test_installer.ps1` |
+| `accessibility.py` | Screen reader names, roles and values (Windows annotations) | Windows `oleacc` through `ctypes` | `tests/test_fixes.py` (`ScreenReaderTests`) |
+| `scripts/run_tests.py` | Static check, pinned test names, smoke, changed, full and release runs | `tests/expected_tests.txt` | none |
 | `scripts/package_release.py` | ZIP, SHA-256, matching source and licences | PyInstaller output in `dist/` | none |
 
 A change to `scanner.Keywords` or `scanner.Plan` reaches both the folder actions and the RawTextScan tab. A change to `scanner.write_atomic` reaches every MakeItSafe format.
@@ -48,7 +50,7 @@ There are no accounts, caches, attachments or synchronisation.
 1. Run `python -m unittest discover -s tests -v` and `scripts/test_installer.ps1`.
 2. Run the **Build Windows Release** workflow (`.github/workflows/release.yml`) with a new `MAJOR.MINOR.PATCH` version. It tests, builds with PyInstaller, packages and publishes.
 3. Local builds use `Build Windows App.cmd`. It passes a fixed `--version`, so check that value first.
-4. Native output is `dist/SafeLoad/` and `dist/SafeLoad-Windows-x64.zip` with its `.sha256` file. The installer depends on these asset names. Copy final release files to `out/desktop/<version>/`; no script does this yet.
+4. Native output is `dist/SafeLoad/` and `dist/SafeLoad-Windows-x64.zip` with its `.sha256` file. The installer depends on these asset names. `scripts/package_release.py` copies the ZIP and its checksum to `out/desktop/<version>/`.
 
 The executable is unsigned. Application Control policies can block it; request an allow rule or a signed build and do not bypass the policy.
 

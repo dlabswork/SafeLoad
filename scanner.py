@@ -464,6 +464,33 @@ BORDER = ('nil none single thick double dotted dashed dotDash dotDotDash triple 
 LINE_STYLE = ('none thin medium dashed dotted thick double hair mediumDashed dashDot mediumDashDot '
               'dashDotDot mediumDashDotDot slantDashDot')
 SCHEME = 'bg1 tx1 bg2 tx2 accent1 accent2 accent3 accent4 accent5 accent6 hlink folHlink phClr dk1 lt1 dk2 lt2'
+# Every preset shape name in the drawing schema.
+SHAPES = ('''line lineInv triangle rtTriangle rect diamond parallelogram trapezoid nonIsoscelesTrapezoid pentagon hexagon
+heptagon octagon decagon dodecagon star4 star5 star6 star7 star8 star10 star12 star16 star24 star32 roundRect
+round1Rect round2SameRect round2DiagRect snipRoundRect snip1Rect snip2SameRect snip2DiagRect plaque ellipse
+teardrop homePlate chevron pieWedge pie blockArc donut noSmoking rightArrow leftArrow upArrow downArrow
+stripedRightArrow notchedRightArrow bentUpArrow leftRightArrow upDownArrow leftUpArrow leftRightUpArrow quadArrow
+leftArrowCallout rightArrowCallout upArrowCallout downArrowCallout leftRightArrowCallout upDownArrowCallout
+quadArrowCallout bentArrow uturnArrow circularArrow leftCircularArrow leftRightCircularArrow curvedRightArrow
+curvedLeftArrow curvedUpArrow curvedDownArrow swooshArrow cube can lightningBolt heart sun moon smileyFace
+irregularSeal1 irregularSeal2 foldedCorner bevel frame halfFrame corner diagStripe chord arc leftBracket
+rightBracket leftBrace rightBrace bracketPair bracePair straightConnector1 bentConnector2 bentConnector3
+bentConnector4 bentConnector5 curvedConnector2 curvedConnector3 curvedConnector4 curvedConnector5 callout1
+callout2 callout3 accentCallout1 accentCallout2 accentCallout3 borderCallout1 borderCallout2 borderCallout3
+accentBorderCallout1 accentBorderCallout2 accentBorderCallout3 wedgeRectCallout wedgeRoundRectCallout
+wedgeEllipseCallout cloudCallout cloud ribbon ribbon2 ellipseRibbon ellipseRibbon2 leftRightRibbon
+verticalScroll horizontalScroll wave doubleWave plus flowChartProcess flowChartDecision flowChartInputOutput
+flowChartPredefinedProcess flowChartInternalStorage flowChartDocument flowChartMultidocument
+flowChartTerminator flowChartPreparation flowChartManualInput flowChartManualOperation flowChartConnector
+flowChartPunchedCard flowChartPunchedTape flowChartSummingJunction flowChartOr flowChartCollate flowChartSort
+flowChartExtract flowChartMerge flowChartOfflineStorage flowChartOnlineStorage flowChartMagneticTape
+flowChartMagneticDisk flowChartMagneticDrum flowChartDisplay flowChartDelay flowChartAlternateProcess
+flowChartOffpageConnector actionButtonBlank actionButtonHome actionButtonHelp actionButtonInformation
+actionButtonForwardNext actionButtonBackPrevious actionButtonEnd actionButtonBeginning actionButtonReturn
+actionButtonDocument actionButtonSound actionButtonMovie gear6 gear9 funnel mathPlus mathMinus mathMultiply
+mathDivide mathEqual mathNotEqual cornerTabs squareTabs plaqueTabs chartX chartStar chartPlus''')
+# A language tag such as en-US or zh-Hans-CN; it names no user content.
+LANGUAGE_TAG = re.compile(r'[a-z]{2,3}(-[A-Za-z0-9]{2,8})*')
 FIXED_WORDS = {key: frozenset(words.split()) for keys, words in [
     # Word
     ('u.val', 'single words double thick dotted dottedHeavy dash dashedHeavy dashLong dashLongHeavy dotDash '
@@ -507,9 +534,7 @@ FIXED_WORDS = {key: frozenset(words.split()) for keys, words in [
     ('pPr.algn', 'l ctr r just justLow dist thaiDist'),
     ('bodyPr.anchor', 't ctr b just dist'),
     ('ph.type', 'title body ctrTitle subTitle dt sldNum ftr hdr obj chart tbl clipArt dgm media sldImg pic'),
-    ('prstGeom.prst', 'line rect roundRect ellipse triangle rtTriangle diamond parallelogram trapezoid pentagon '
-                      'hexagon octagon star5 rightArrow leftArrow upArrow downArrow straightConnector1 '
-                      'bentConnector3 curvedConnector3 flowChartProcess flowChartDecision'),
+    ('prstGeom.prst', SHAPES),
     ('schemeClr.val', SCHEME),
 ] for key in keys.split()}
 STILL = 'Keyword still present: '
@@ -722,8 +747,11 @@ def fixed_word(node, attr, value):
     if attr == '{http://www.w3.org/XML/1998/namespace}space':
         return value in ('default', 'preserve')
     element, name = etree.QName(node), etree.QName(attr)
-    return (str(element.namespace).startswith(OFFICE_SCHEMAS) and name.namespace in (None, element.namespace)
-            and value in FIXED_WORDS.get(f'{element.localname}.{name.localname}', ()))
+    if not (str(element.namespace).startswith(OFFICE_SCHEMAS) and name.namespace in (None, element.namespace)):
+        return False
+    if name.localname in ('lang', 'altLang') or element.localname in ('lang', 'themeFontLang'):
+        return LANGUAGE_TAG.fullmatch(value) is not None
+    return value in FIXED_WORDS.get(f'{element.localname}.{name.localname}', ())
 
 
 def safe_xml(content, plan, source=None):

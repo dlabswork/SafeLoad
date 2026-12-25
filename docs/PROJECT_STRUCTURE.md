@@ -20,3 +20,5 @@ Use names such as <project-slug>-<version>-<platform>-<variant>.<ext>, and keep 
 
 Existing action/status files remain authoritative until deliberately migrated. See status/legacy.md for links. Empty prompt checklists do not establish completed work or verified tests.
 <!-- /dlw:shared-project-layout -->
+
+SafeLoad: `scripts/package_release.py` writes `dist/SafeLoad-Windows-x64.zip` (the name the installer and published download links use) and copies it, with its SHA-256, to `out/desktop/<version>/safeload-<version>-windows-x64.zip`.

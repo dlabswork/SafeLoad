@@ -9,12 +9,26 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
+from accessibility import Annotator
 from scanner import Keywords, Plan, make_safe_folder, make_safe_text, scan_folder, scan_text
 
-BG = '#d7ebf8'
-PANEL = '#eef7fd'
-INK = '#1a3d5c'
-WASH = '#c5e2f6'
+LIGHT = {'bg': '#d7ebf8', 'panel': '#eef7fd', 'ink': '#1a3d5c', 'wash': '#c5e2f6', 'active': '#b7d7f2',
+         'off': '#e4eef6', 'off_ink': '#6b7f93', 'bar': '#7eb6e0', 'good': '#11633a', 'bad': '#a61b29',
+         'bad_bg': '#fff0f0', 'hit': '#ffd6d6', 'warn': '#8b4300', 'warn_bg': '#fff4de'}
+DARK = {'bg': '#121d29', 'panel': '#1a2939', 'ink': '#e3eef8', 'wash': '#25394e', 'active': '#32506c',
+        'off': '#1d2c3c', 'off_ink': '#8ea1b4', 'bar': '#4f93c8', 'good': '#7fd6a4', 'bad': '#ff9aa4',
+        'bad_bg': '#3d2027', 'hit': '#6e2b35', 'warn': '#ffc078', 'warn_bg': '#3a2b16'}
+
+
+def prefers_dark():
+    """True when Windows is set to dark app colours. Light everywhere else."""
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                            r'Software\Microsoft\Windows\CurrentVersion\Themes\Personalize') as key:
+            return winreg.QueryValueEx(key, 'AppsUseLightTheme')[0] == 0
+    except (ImportError, OSError):
+        return False
 
 
 def set_dpi_awareness():
@@ -40,26 +54,40 @@ class App(tk.Tk):
         height = min(round(780 * scale), self.winfo_screenheight() - 100)
         self.geometry(f'{width}x{height}')
         self.minsize(min(round(920 * scale), width), min(round(660 * scale), height))
-        self.configure(bg=BG)
+        self.colors = colors = DARK if prefers_dark() else LIGHT
+        bg, panel, ink, wash = colors['bg'], colors['panel'], colors['ink'], colors['wash']
+        self.configure(bg=bg)
         style = ttk.Style(self)
         style.theme_use('clam')
-        style.configure('.', font=('Segoe UI', 10), background=BG, foreground=INK)
-        style.configure('TFrame', background=BG)
-        style.configure('TLabel', background=BG, foreground=INK)
-        style.configure('Title.TLabel', font=('Segoe UI', 23, 'bold'), background=BG, foreground=INK)
-        style.configure('Status.TLabel', font=('Segoe UI', 13, 'bold'), padding=(8, 6), background=BG, foreground=INK)
-        style.configure('TButton', padding=(12, 7), background=WASH, foreground=INK)
-        style.map('TButton', background=[('active', '#b7d7f2'), ('disabled', '#e4eef6')])
-        style.configure('TCheckbutton', background=BG, foreground=INK)
-        style.configure('TEntry', fieldbackground=PANEL, foreground=INK)
-        style.configure('TNotebook', background=BG, borderwidth=0)
-        style.configure('TNotebook.Tab', padding=(16, 6), background=WASH, foreground=INK)
-        style.map('TNotebook.Tab', background=[('selected', PANEL)], foreground=[('selected', INK)])
-        style.configure('TPanedwindow', background=BG)
-        style.configure('TProgressbar', background='#7eb6e0', troughcolor=WASH)
-        style.configure('Treeview', rowheight=round(29 * scale), background=PANEL, fieldbackground=PANEL, foreground=INK)
-        style.configure('Treeview.Heading', background=WASH, foreground=INK)
-        style.configure('TScrollbar', background=WASH, troughcolor=BG)
+        style.configure('.', font=('Segoe UI', 10), background=bg, foreground=ink)
+        style.configure('TFrame', background=bg)
+        style.configure('TLabel', background=bg, foreground=ink)
+        style.configure('Title.TLabel', font=('Segoe UI', 23, 'bold'), background=bg, foreground=ink)
+        style.configure('Status.TLabel', font=('Segoe UI', 13, 'bold'), padding=(8, 6), background=bg, foreground=ink)
+        style.configure('TButton', padding=(12, 7), background=wash, foreground=ink)
+        style.map('TButton', background=[('active', colors['active']), ('disabled', colors['off'])])
+        style.configure('TCheckbutton', background=bg, foreground=ink)
+        style.configure('TEntry', fieldbackground=panel, foreground=ink)
+        style.configure('TNotebook', background=bg, borderwidth=0)
+        style.configure('TNotebook.Tab', padding=(16, 6), background=wash, foreground=ink)
+        style.map('TNotebook.Tab', background=[('selected', panel)], foreground=[('selected', ink)])
+        style.configure('TPanedwindow', background=bg)
+        style.configure('TProgressbar', background=colors['bar'], troughcolor=wash)
+        style.configure('Treeview', rowheight=round(29 * scale), background=panel, fieldbackground=panel, foreground=ink)
+        style.configure('Treeview.Heading', background=wash, foreground=ink)
+        style.configure('TScrollbar', background=wash, troughcolor=bg)
+        for name in ('TButton', 'TCheckbutton', 'TEntry'):
+            style.map(name, foreground=[('disabled', colors['off_ink'])])
+        style.map('TCheckbutton', background=[('active', bg)])
+        style.configure('TCheckbutton', indicatorbackground=panel, indicatorforeground=ink)
+        style.configure('TEntry', insertcolor=ink)
+        if colors is DARK:  # clam draws light borders and scrollbars unless every edge colour is set
+            for name in ('.', 'TButton', 'TEntry', 'TNotebook', 'TNotebook.Tab', 'TScrollbar', 'TProgressbar',
+                         'Treeview', 'Treeview.Heading'):
+                style.configure(name, bordercolor=wash, lightcolor=wash, darkcolor=wash)
+            style.configure('TScrollbar', arrowcolor=ink, gripcount=0, troughcolor=bg)
+            style.map('TScrollbar', background=[('disabled', bg)], arrowcolor=[('disabled', colors['off_ink'])])
+            style.configure('TEntry', bordercolor=colors['off_ink'])  # input edges stay visible (3:1)
         self.events = queue.Queue()
         self.cancel = threading.Event()
         self.report = None
@@ -104,7 +132,7 @@ class App(tk.Tk):
         self.case_check = ttk.Checkbutton(keyword_header, text='Case-Sensitive Matching', variable=self.case)
         self.case_check.pack(side='right')
         self.keywords = tk.Text(keywords, height=2, font=('Segoe UI', 11), wrap='word', relief='solid', bd=1,
-                                bg=PANEL, fg=INK, insertbackground=INK)
+                                bg=panel, fg=ink, insertbackground=ink)
         self.keywords.pack(fill='x', pady=4)
         ttk.Label(keywords, text='Literal substring matches, including inside longer words. Commas separate entries; no regex.').pack(anchor='w', pady=(4, 0))
         makesafe.columnconfigure(0, weight=1, uniform='safe')
@@ -112,10 +140,10 @@ class App(tk.Tk):
         ttk.Label(makesafe, text='Reverse These Keywords (git → tig)').grid(row=0, column=0, sticky='w')
         ttk.Label(makesafe, text='Remove Every Line Containing These Keywords').grid(row=0, column=1, sticky='w', padx=(12, 0))
         self.safe_keywords = tk.Text(makesafe, height=2, font=('Segoe UI', 11), wrap='word', relief='solid', bd=1,
-                                     bg=PANEL, fg=INK, insertbackground=INK)
+                                     bg=panel, fg=ink, insertbackground=ink)
         self.safe_keywords.grid(row=1, column=0, sticky='ew', pady=4)
         self.safe_clean = tk.Text(makesafe, height=2, font=('Segoe UI', 11), wrap='word', relief='solid', bd=1,
-                                  bg=PANEL, fg=INK, insertbackground=INK)
+                                  bg=panel, fg=ink, insertbackground=ink)
         self.safe_clean.grid(row=1, column=1, sticky='ew', pady=4, padx=(12, 0))
         safe_row = ttk.Frame(makesafe)
         safe_row.grid(row=2, column=0, columnspan=2, sticky='ew')
@@ -158,12 +186,12 @@ class App(tk.Tk):
         panes.add(details, weight=2)
         self.raw_frame = ttk.Frame(panes)
         self.raw_text = tk.Text(self.raw_frame, wrap='word', undo=True, maxundo=-1, font=('Consolas', 10),
-                                relief='solid', bd=1, padx=8, pady=6, bg=PANEL, fg=INK, insertbackground=INK)
+                                relief='solid', bd=1, padx=8, pady=6, bg=panel, fg=ink, insertbackground=ink)
         raw_scroll = ttk.Scrollbar(self.raw_frame, command=self.raw_text.yview)
         self.raw_text.configure(yscrollcommand=raw_scroll.set)
         raw_scroll.pack(side='right', fill='y')
         self.raw_text.pack(fill='both', expand=True)
-        self.raw_text.tag_configure('hit', background='#ffd6d6', foreground='#a61b29')
+        self.raw_text.tag_configure('hit', background=colors['hit'], foreground=ink)
         self.raw_text.bind('<<Modified>>', self.raw_modified)
         self.table = ttk.Treeview(listing, columns=('status', 'path', 'matches', 'keywords'), height=6, show='headings', selectmode='browse')
         for name, title, column_width in [('status', 'Status', 110), ('path', 'File', 390),
@@ -178,23 +206,34 @@ class App(tk.Tk):
         horizontal.grid(row=1, column=0, sticky='ew')
         listing.rowconfigure(0, weight=1)
         listing.columnconfigure(0, weight=1)
-        self.table.tag_configure('Failed', foreground='#a61b29', background='#fff0f0')
-        self.table.tag_configure('OK', foreground='#11633a')
-        self.table.tag_configure('Not Scanned', foreground='#8b4300', background='#fff4de')
-        self.table.tag_configure('Processed', foreground='#11633a')
-        self.table.tag_configure('Partly Processed', foreground='#8b4300', background='#fff4de')
-        self.table.tag_configure('Skipped', foreground='#8b4300', background='#fff4de')
-        self.table.tag_configure('Error', foreground='#a61b29', background='#fff0f0')
+        self.table.tag_configure('Failed', foreground=colors['bad'], background=colors['bad_bg'])
+        self.table.tag_configure('OK', foreground=colors['good'])
+        self.table.tag_configure('Not Scanned', foreground=colors['warn'], background=colors['warn_bg'])
+        self.table.tag_configure('Processed', foreground=colors['good'])
+        self.table.tag_configure('Partly Processed', foreground=colors['warn'], background=colors['warn_bg'])
+        self.table.tag_configure('Skipped', foreground=colors['warn'], background=colors['warn_bg'])
+        self.table.tag_configure('Error', foreground=colors['bad'], background=colors['bad_bg'])
         self.table.bind('<<TreeviewSelect>>', self.show_details)
         self.detail = tk.Text(details, width=34, height=6, wrap='word', state='disabled',
                               font=('Segoe UI', 10), padx=12, pady=10, relief='flat',
-                              bg=PANEL, fg=INK, insertbackground=INK)
+                              bg=panel, fg=ink, insertbackground=ink)
         detail_scroll = ttk.Scrollbar(details, command=self.detail.yview)
         self.detail.configure(yscrollcommand=detail_scroll.set)
         detail_scroll.pack(side='right', fill='y')
         self.detail.pack(fill='both', expand=True)
         ttk.Label(shell, wraplength=min(1000, width - 60), text='Safe = no configured keyword matches in inspected text, within documented format limits. '
                   'Not a security certification.\nOK = no keyword match. Failed = keyword match. Not Scanned = unable to check the file.').pack(before=panes, side='bottom', fill='x', pady=(8, 0))
+        self.annotator = Annotator(
+            {self.source_entry: 'Folder Or File', self.keywords: 'Keywords Or Phrases, Separated By Commas',
+             self.safe_keywords: 'Reverse These Keywords',
+             self.safe_clean: 'Remove Every Line Containing These Keywords',
+             self.raw_text: 'Text To Scan Or Make Safe', self.detail: 'Details', self.table: 'Files And Results',
+             tabs: 'Steps', self.bar: 'Progress'},
+            {self.source_entry: self.source.get,
+             tabs: lambda: tabs.tab(tabs.select(), 'text'),
+             self.table: lambda: '; '.join(', '.join(map(str, self.table.item(i, 'values'))) for i in self.table.selection()),
+             **{box: (lambda box=box: box.get('1.0', 'end-1c'))
+                for box in (self.keywords, self.safe_keywords, self.safe_clean, self.raw_text, self.detail)}})
         self.load_settings()
         self.after(100, self.poll)
         for variable in (self.source, self.case):
@@ -250,7 +289,7 @@ class App(tk.Tk):
             return
         self.report = None
         self.state_text.set('Not Scanned — Settings Changed; Scan Again')
-        self.status.configure(foreground=INK)
+        self.status.configure(foreground=self.colors['ink'])
         self.export_button.configure(state='disabled')
         self.table.delete(*self.table.get_children())
         self.set_details('Scan again to check the current folder or file and keywords.')
@@ -290,7 +329,7 @@ class App(tk.Tk):
         self.table.delete(*self.table.get_children())
         self.set_details('Select a file to inspect match locations and review reasons.')
         self.state_text.set('Scanning — No Safety Result Yet')
-        self.status.configure(foreground=INK)
+        self.status.configure(foreground=self.colors['ink'])
         self.lock(True)
         self.export_button.configure(state='disabled')
         self.stop_button.configure(state='normal')
@@ -390,7 +429,7 @@ class App(tk.Tk):
             return
         self.raw_replace(text)
         self.state_text.set('Not Scanned — Text Pasted')
-        self.status.configure(foreground=INK)
+        self.status.configure(foreground=self.colors['ink'])
         self.progress_text.set(f'{len(text)} characters pasted. Select Scan Text or MakeItSafe Text.')
 
     def raw_copy(self):
@@ -401,7 +440,7 @@ class App(tk.Tk):
     def raw_clear(self):
         self.raw_replace('')
         self.state_text.set('Not Scanned — Paste Text And Enter Keywords')
-        self.status.configure(foreground=INK)
+        self.status.configure(foreground=self.colors['ink'])
         self.set_details(self.view_details['raw'])
 
     def raw_report(self, scan, text):
@@ -427,7 +466,7 @@ class App(tk.Tk):
         self.raw_highlight(scan.spans)
         failed = bool(scan.hits)
         self.state_text.set('Unsafe — Keyword Matches Found' if failed else 'Safe — No Keyword Matches Found')
-        self.status.configure(foreground='#a61b29' if failed else '#11633a')
+        self.status.configure(foreground=self.colors['bad' if failed else 'good'])
         self.progress_text.set(f'{sum(h.count for h in scan.hits)} match(es) in the pasted text.')
         self.set_details('\n'.join(['Status: ' + ('Failed' if failed else 'OK'),
                                     'Reason: ' + ('Keyword Match Found.' if failed else 'No Keyword Match Found.'), ''] +
@@ -458,7 +497,7 @@ class App(tk.Tk):
             lines.extend(['', 'Keywords still present (highlighted):'] + [
                 f'Keyword {json.dumps(h.keyword_text, ensure_ascii=False)} · {h.location} · {h.count} match(es)' for h in left.hits])
         self.state_text.set('MakeItSafe Complete' if not left.hits else 'MakeItSafe Finished — Review Remaining Items')
-        self.status.configure(foreground='#11633a' if not left.hits else '#a61b29')
+        self.status.configure(foreground=self.colors['good' if not left.hits else 'bad'])
         self.progress_text.set(f'{sum(reversed_counts.values())} reversed · {sum(removed.values())} lines removed')
         self.set_details('\n'.join(lines))
 
@@ -494,7 +533,7 @@ class App(tk.Tk):
         self.table.delete(*self.table.get_children())
         self.set_details('Select a file to see what was replaced.')
         self.state_text.set('Processing — Files Are Being Changed')
-        self.status.configure(foreground=INK)
+        self.status.configure(foreground=self.colors['ink'])
         self.lock(True)
         self.export_button.configure(state='disabled')
         self.stop_button.configure(state='normal')
@@ -530,7 +569,7 @@ class App(tk.Tk):
         else:
             state = f'MakeItSafe Finished — {changed} Files Processed, Review Remaining Items'
         self.state_text.set(state)
-        self.status.configure(foreground='#11633a' if clean else '#a61b29')
+        self.status.configure(foreground=self.colors['good' if clean else 'bad'])
         self.progress_text.set(f'{len(report.files)} files · ' + ' · '.join(
             f'{count.get(s, 0)} {s}' for s in ('Processed', 'Partly Processed', 'Skipped', 'Unchanged', 'Error')))
         for i, item in enumerate(report.files):
@@ -578,6 +617,7 @@ class App(tk.Tk):
                 self.finish(kind, value)
         if latest:
             self.progress_text.set(f'Inspected {latest[0]} files · {latest[1]}')
+        self.annotator.refresh(self)
         self.after(100, self.poll)
 
     def finish(self, kind, value):
@@ -587,7 +627,7 @@ class App(tk.Tk):
         self.stop_button.configure(state='disabled')
         if kind == 'error':
             self.state_text.set('Scan Incomplete — Unable To Finish')
-            self.status.configure(foreground='#a61b29')
+            self.status.configure(foreground=self.colors['bad'])
             self.progress_text.set(value)
             messagebox.showerror('Scan Failed', value)
             return
@@ -601,7 +641,7 @@ class App(tk.Tk):
         if value.cancelled:
             state = 'Scan Incomplete — Cancelled'
         self.state_text.set(state)
-        self.status.configure(foreground='#11633a' if value.safe else '#a61b29')
+        self.status.configure(foreground=self.colors['good' if value.safe else 'bad'])
         self.progress_text.set(f'{len(value.files)} files · {failed} Failed · '
                                f'{unscanned} Not Scanned · {len(value.files) - failed - unscanned} OK')
         for i, item in enumerate(value.files):
