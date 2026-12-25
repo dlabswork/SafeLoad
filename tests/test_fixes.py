@@ -117,6 +117,24 @@ class FormattingWordTests(unittest.TestCase):
         self.assertIn('<w:pStyle w:val="ronimNote"/>', written)
 
 
+    def test_keeps_enumerated_values_from_the_office_schemas(self):
+        xml = ('<root xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" '
+               'xmlns:wp="http://purl.oclc.org/ooxml/drawingml/wordprocessingDrawing" '
+               'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+               'xmlns:v="urn:schemas-microsoft-com:vml" xmlns:x="urn:custom">'
+               '<c:barDir val="col"/><c:legendPos val="b"/><c:grouping val="clustered"/>'
+               '<wp:align>center</wp:align><a:fld type="datetimeFigureOut"><a:t>center col</a:t></a:fld>'
+               '<v:stroke dashstyle="dash" joinstyle="miter"/>'
+               '<c:v>center col</c:v><x:align>center</x:align><x:barDir val="col"/></root>')
+        written = safe_xml(xml.encode(), Plan('col, cluster, center, date, dash, miter'))[0].decode()
+        for kept in ('barDir val="col"', 'val="clustered"', '<wp:align>center</wp:align>',
+                     'type="datetimeFigureOut"', 'joinstyle="miter"'):
+            self.assertIn(kept, written)
+        for reversed_ in ('<a:t>retnec loc</a:t>', '<c:v>retnec loc</c:v>', '<x:align>retnec</x:align>',
+                          '<x:barDir val="loc"/>'):
+            self.assertIn(reversed_, written)
+
+
 @unittest.skipUnless(os.name == 'nt', 'Windows permissions')
 class PermissionTests(unittest.TestCase):
     def acl(self, path):

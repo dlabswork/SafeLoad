@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from lxml import etree
 
 import legacy
+from office_values import GROUPS
 
 MAX_FILE = 100 * 1024 * 1024
 MAX_PACKAGE = 250 * 1024 * 1024
@@ -456,95 +457,30 @@ BOMS = [(codecs.BOM_UTF32_LE, 'utf-32-le'), (codecs.BOM_UTF32_BE, 'utf-32-be'),
         (codecs.BOM_UTF16_BE, 'utf-16-be')]
 KEEP_ATTRIBUTES = {'Type', 'ContentType', 'Extension', 'PartName'}  # package structure
 KEEP_PARTS = {'[Content_Types].xml'}
-# Office formatting vocabulary: fixed schema words, never user text. A value is kept only on the listed
-# element and attribute in an Office namespace; every other value is still reversed.
+# Office vocabulary: fixed schema words, never user text. A value is kept only on the element or attribute that the
+# schema declares it for, in an Office namespace; every other value is still reversed.
 OFFICE_SCHEMAS = ('http://schemas.openxmlformats.org/', 'http://purl.oclc.org/ooxml/')
-BORDER = ('nil none single thick double dotted dashed dotDash dotDotDash triple wave doubleWave '
-          'dashSmallGap dashDotStroked threeDEmboss threeDEngrave outset inset')
-LINE_STYLE = ('none thin medium dashed dotted thick double hair mediumDashed dashDot mediumDashDot '
-              'dashDotDot mediumDashDotDot slantDashDot')
-SCHEME = 'bg1 tx1 bg2 tx2 accent1 accent2 accent3 accent4 accent5 accent6 hlink folHlink phClr dk1 lt1 dk2 lt2'
-# Every preset shape name in the drawing schema.
-SHAPES = ('''line lineInv triangle rtTriangle rect diamond parallelogram trapezoid nonIsoscelesTrapezoid pentagon hexagon
-heptagon octagon decagon dodecagon star4 star5 star6 star7 star8 star10 star12 star16 star24 star32 roundRect
-round1Rect round2SameRect round2DiagRect snipRoundRect snip1Rect snip2SameRect snip2DiagRect plaque ellipse
-teardrop homePlate chevron pieWedge pie blockArc donut noSmoking rightArrow leftArrow upArrow downArrow
-stripedRightArrow notchedRightArrow bentUpArrow leftRightArrow upDownArrow leftUpArrow leftRightUpArrow quadArrow
-leftArrowCallout rightArrowCallout upArrowCallout downArrowCallout leftRightArrowCallout upDownArrowCallout
-quadArrowCallout bentArrow uturnArrow circularArrow leftCircularArrow leftRightCircularArrow curvedRightArrow
-curvedLeftArrow curvedUpArrow curvedDownArrow swooshArrow cube can lightningBolt heart sun moon smileyFace
-irregularSeal1 irregularSeal2 foldedCorner bevel frame halfFrame corner diagStripe chord arc leftBracket
-rightBracket leftBrace rightBrace bracketPair bracePair straightConnector1 bentConnector2 bentConnector3
-bentConnector4 bentConnector5 curvedConnector2 curvedConnector3 curvedConnector4 curvedConnector5 callout1
-callout2 callout3 accentCallout1 accentCallout2 accentCallout3 borderCallout1 borderCallout2 borderCallout3
-accentBorderCallout1 accentBorderCallout2 accentBorderCallout3 wedgeRectCallout wedgeRoundRectCallout
-wedgeEllipseCallout cloudCallout cloud ribbon ribbon2 ellipseRibbon ellipseRibbon2 leftRightRibbon
-verticalScroll horizontalScroll wave doubleWave plus flowChartProcess flowChartDecision flowChartInputOutput
-flowChartPredefinedProcess flowChartInternalStorage flowChartDocument flowChartMultidocument
-flowChartTerminator flowChartPreparation flowChartManualInput flowChartManualOperation flowChartConnector
-flowChartPunchedCard flowChartPunchedTape flowChartSummingJunction flowChartOr flowChartCollate flowChartSort
-flowChartExtract flowChartMerge flowChartOfflineStorage flowChartOnlineStorage flowChartMagneticTape
-flowChartMagneticDisk flowChartMagneticDrum flowChartDisplay flowChartDelay flowChartAlternateProcess
-flowChartOffpageConnector actionButtonBlank actionButtonHome actionButtonHelp actionButtonInformation
-actionButtonForwardNext actionButtonBackPrevious actionButtonEnd actionButtonBeginning actionButtonReturn
-actionButtonDocument actionButtonSound actionButtonMovie gear6 gear9 funnel mathPlus mathMinus mathMultiply
-mathDivide mathEqual mathNotEqual cornerTabs squareTabs plaqueTabs chartX chartStar chartPlus''')
+
+
+def short_namespace(uri):
+    """The key form shared by the transitional and strict names of an Office namespace; None for any other."""
+    for prefix in OFFICE_SCHEMAS:
+        if str(uri).startswith(prefix):
+            return uri[len(prefix):].replace('/2006/', '/')
+    return uri if str(uri).startswith('urn:schemas-microsoft-com:') else None
+
+
 # A language tag such as en-US or zh-Hans-CN; it names no user content.
 LANGUAGE_TAG = re.compile(r'[a-z]{2,3}(-[A-Za-z0-9]{2,8})*')
-FIXED_WORDS = {key: frozenset(words.split()) for keys, words in [
-    # Word
-    ('u.val', 'single words double thick dotted dottedHeavy dash dashedHeavy dashLong dashLongHeavy dotDash '
-              'dashDotHeavy dotDotDash dashDotDotHeavy wave wavyHeavy wavyDouble none '
-              'singleAccounting doubleAccounting'),
-    ('b.val bCs.val i.val iCs.val caps.val smallCaps.val strike.val dstrike.val vanish.val keepNext.val '
-     'keepLines.val', 'true false on off'),
-    ('jc.val', 'start left center end right both distribute'),
-    ('vertAlign.val', 'baseline superscript subscript'),
-    ('highlight.val', 'black blue cyan green magenta red yellow white darkBlue darkCyan darkGreen '
-                      'darkMagenta darkRed darkYellow darkGray lightGray none'),
-    ('color.val shd.color shd.fill', 'auto'),
-    ('shd.val', 'nil clear solid horzStripe vertStripe diagStripe reverseDiagStripe horzCross diagCross'),
-    ('top.val left.val bottom.val right.val start.val end.val between.val bar.val insideH.val insideV.val', BORDER),
-    ('br.type', 'page column textWrapping'),
-    ('fldChar.fldCharType', 'begin separate end'),
-    ('tab.val', 'clear start center end decimal bar num left right'),
-    ('tab.leader', 'none dot hyphen underscore heavy middleDot'),
-    ('tblW.type tcW.type tblInd.type tblCellSpacing.type', 'nil pct dxa auto'),
-    ('spacing.lineRule', 'auto exact atLeast'),
-    ('vMerge.val hMerge.val', 'continue restart'),
-    ('vAlign.val', 'top center both bottom'),
-    ('type.val', 'nextPage nextColumn continuous evenPage oddPage'),
-    ('pgSz.orient', 'portrait landscape'),
-    ('numFmt.val', 'decimal upperRoman lowerRoman upperLetter lowerLetter ordinal bullet none'),
-    # Excel
-    ('c.t', 'b d e inlineStr n s str'),
-    ('f.t', 'array dataTable normal shared'),
-    ('patternFill.patternType', 'none solid mediumGray darkGray lightGray darkHorizontal darkVertical darkDown '
-                                'darkUp darkGrid darkTrellis lightHorizontal lightVertical lightDown lightUp '
-                                'lightGrid lightTrellis gray125 gray0625'),
-    ('alignment.horizontal', 'general left center right fill justify centerContinuous distributed'),
-    ('alignment.vertical', 'top center bottom justify distributed'),
-    ('left.style right.style top.style bottom.style diagonal.style', LINE_STYLE),
-    ('sheet.state', 'visible hidden veryHidden'),
-    ('pageSetup.orientation', 'default portrait landscape'),
-    # PowerPoint and drawings
-    ('rPr.u', 'none words sng dbl heavy dotted dottedHeavy dash dashHeavy dashLong dashLongHeavy dotDash '
-              'dotDashHeavy dotDotDash dotDotDashHeavy wavy wavyHeavy wavyDbl'),
-    ('rPr.strike', 'noStrike sngStrike dblStrike'),
-    ('pPr.algn', 'l ctr r just justLow dist thaiDist'),
-    ('bodyPr.anchor', 't ctr b just dist'),
-    ('ph.type', 'title body ctrTitle subTitle dt sldNum ftr hdr obj chart tbl clipArt dgm media sldImg pic'),
-    ('prstGeom.prst', SHAPES),
-    ('schemeClr.val', SCHEME),
-    # Theme references
-    ('color.themeColor u.themeColor shd.themeColor shd.themeFill ' + ' '.join(
-        f'{side}.themeColor' for side in 'top left bottom right start end between bar insideH insideV'.split()),
-     'dark1 light1 dark2 light2 accent1 accent2 accent3 accent4 accent5 accent6 hyperlink followedHyperlink '
-     'none background1 text1 background2 text2'),
-    ('rFonts.asciiTheme rFonts.hAnsiTheme rFonts.eastAsiaTheme rFonts.cstheme',
-     'majorEastAsia majorBidi majorAscii majorHAnsi minorEastAsia minorBidi minorAscii minorHAnsi'),
-    ('rFonts.hint', 'default eastAsia cs'),
-] for key in keys.split()}
+FIXED_WORDS = {}
+for words, keys in GROUPS:
+    FIXED_WORDS.update(dict.fromkeys(keys.split('|'), frozenset(words.split('|'))))
+# Not enumerated in those schemas: a font hint that Microsoft Office writes, the slide field types that Part 1
+# describes, and a package relationship setting (Part 2).
+FIXED_WORDS['drawingml/main fld type'] = frozenset(
+    {'slidenum', 'datetimeFigureOut', 'datetime', *(f'datetime{number}' for number in range(1, 14))})
+FIXED_WORDS['wordprocessingml/main rFonts hint'] |= {'cs'}
+FIXED_WORDS['package/relationships Relationship TargetMode'] = frozenset({'External', 'Internal'})
 STILL = 'Keyword still present: '
 
 
@@ -750,16 +686,30 @@ def clean_relationships(tree, clean, source):
     return removed
 
 
-def fixed_word(node, attr, value):
-    """True for a schema keyword: reversing it would damage the file and redact nothing."""
+def fixed_word(node, value, attr=None):
+    """True for a schema keyword as attribute value or element text: reversing it damages the file, redacts nothing."""
     if attr == '{http://www.w3.org/XML/1998/namespace}space':
         return value in ('default', 'preserve')
-    element, name = etree.QName(node), etree.QName(attr)
-    if not (str(element.namespace).startswith(OFFICE_SCHEMAS) and name.namespace in (None, element.namespace)):
+    if attr == '{http://www.w3.org/2001/XMLSchema-instance}type':
+        return value == 'dcterms:W3CDTF'  # the date type named in docProps/core.xml
+    if not isinstance(node.tag, str):
         return False
-    if name.localname in ('lang', 'altLang') or element.localname in ('lang', 'themeFontLang'):
-        return LANGUAGE_TAG.fullmatch(value) is not None
-    return value in FIXED_WORDS.get(f'{element.localname}.{name.localname}', ())
+    element = etree.QName(node)
+    key = f'{short_namespace(element.namespace)} {element.localname}'
+    if attr is not None:
+        name = etree.QName(attr)
+        attribute = name.localname
+        if name.namespace not in (None, element.namespace):
+            attribute = f'{short_namespace(name.namespace)}:{attribute}'
+        key = f'{key} {attribute}'
+        if (str(element.namespace).startswith(OFFICE_SCHEMAS) and name.namespace in (None, element.namespace)
+                and (name.localname in ('lang', 'altLang') or element.localname in ('lang', 'themeFontLang'))):
+            return LANGUAGE_TAG.fullmatch(value) is not None
+    words = FIXED_WORDS.get(key)
+    if not words:
+        return False
+    parts = value.split()
+    return value in words or bool(parts) and all('*' + part in words for part in parts)
 
 
 def safe_xml(content, plan, source=None):
@@ -779,6 +729,8 @@ def safe_xml(content, plan, source=None):
 
         for group in text_groups(nodes):
             text = ''.join(n.text or '' for n in group)
+            if len(group) == 1 and fixed_word(group[0], text):
+                continue
             new = reverse(text)
             if new != text:
                 position = 0
@@ -793,7 +745,7 @@ def safe_xml(content, plan, source=None):
                 for attr, value in list(node.attrib.items()):
                     name = etree.QName(attr).localname
                     if name not in KEEP_ATTRIBUTES and not (internal and name == 'Target') \
-                            and not fixed_word(node, attr, value):
+                            and not fixed_word(node, value, attr):
                         new = reverse(value)
                         if new != value:
                             node.set(attr, new)

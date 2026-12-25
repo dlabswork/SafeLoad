@@ -8,6 +8,8 @@ Offline Windows desktop keyword scanner. Python 3.10+, Tkinter, one process, no 
 |---|---|---|---|
 | `app.py` | Window, four tabs, settings, report export, worker thread and event queue | `scanner.py`, Tkinter | `tests/test_app.py` |
 | `scanner.py` | Text, Office and PDF inspection, MakeItSafe rewrite, reports, Windows stream and link checks | `legacy.py`, `lxml`, `PyMuPDF` (loaded on first PDF) | `tests/test_scanner.py` |
+| `office_values.py` | Generated list of Office schema words that MakeItSafe must not reverse (source and checksums in its header) | none | `tests/test_fixes.py` |
+| `scripts/office_values.py` | Regenerates `office_values.py` from the ECMA-376 XML schemas, which are downloaded separately and not stored here | `lxml` | none |
 | `legacy.py` | Old binary `.doc`, `.xls`, `.ppt` text and same-size edits | `olefile` | `tests/test_scanner.py` (`OldOfficeTests`) |
 | `install.ps1` | Download or offline install with checksum, versioned folders, shortcuts | Windows PowerShell 5.1 | `scripts/test_installer.ps1` |
 | `accessibility.py` | Screen reader names, roles and values (Windows annotations) | Windows `oleacc` through `ctypes` | `tests/test_fixes.py` (`ScreenReaderTests`) |
