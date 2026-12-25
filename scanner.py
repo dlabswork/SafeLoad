@@ -4,6 +4,7 @@ from __future__ import annotations
 import bisect
 import codecs
 import copy
+import errno
 import functools
 import io
 import json
@@ -455,6 +456,62 @@ BOMS = [(codecs.BOM_UTF32_LE, 'utf-32-le'), (codecs.BOM_UTF32_BE, 'utf-32-be'),
         (codecs.BOM_UTF16_BE, 'utf-16-be')]
 KEEP_ATTRIBUTES = {'Type', 'ContentType', 'Extension', 'PartName'}  # package structure
 KEEP_PARTS = {'[Content_Types].xml'}
+# Office formatting vocabulary: fixed schema words, never user text. A value is kept only on the listed
+# element and attribute in an Office namespace; every other value is still reversed.
+OFFICE_SCHEMAS = ('http://schemas.openxmlformats.org/', 'http://purl.oclc.org/ooxml/')
+BORDER = ('nil none single thick double dotted dashed dotDash dotDotDash triple wave doubleWave '
+          'dashSmallGap dashDotStroked threeDEmboss threeDEngrave outset inset')
+LINE_STYLE = ('none thin medium dashed dotted thick double hair mediumDashed dashDot mediumDashDot '
+              'dashDotDot mediumDashDotDot slantDashDot')
+SCHEME = 'bg1 tx1 bg2 tx2 accent1 accent2 accent3 accent4 accent5 accent6 hlink folHlink phClr dk1 lt1 dk2 lt2'
+FIXED_WORDS = {key: frozenset(words.split()) for keys, words in [
+    # Word
+    ('u.val', 'single words double thick dotted dottedHeavy dash dashedHeavy dashLong dashLongHeavy dotDash '
+              'dashDotHeavy dotDotDash dashDotDotHeavy wave wavyHeavy wavyDouble none '
+              'singleAccounting doubleAccounting'),
+    ('b.val bCs.val i.val iCs.val caps.val smallCaps.val strike.val dstrike.val vanish.val keepNext.val '
+     'keepLines.val', 'true false on off'),
+    ('jc.val', 'start left center end right both distribute'),
+    ('vertAlign.val', 'baseline superscript subscript'),
+    ('highlight.val', 'black blue cyan green magenta red yellow white darkBlue darkCyan darkGreen '
+                      'darkMagenta darkRed darkYellow darkGray lightGray none'),
+    ('color.val shd.color shd.fill', 'auto'),
+    ('shd.val', 'nil clear solid horzStripe vertStripe diagStripe reverseDiagStripe horzCross diagCross'),
+    ('top.val left.val bottom.val right.val start.val end.val between.val bar.val insideH.val insideV.val', BORDER),
+    ('br.type', 'page column textWrapping'),
+    ('fldChar.fldCharType', 'begin separate end'),
+    ('tab.val', 'clear start center end decimal bar num left right'),
+    ('tab.leader', 'none dot hyphen underscore heavy middleDot'),
+    ('tblW.type tcW.type tblInd.type tblCellSpacing.type', 'nil pct dxa auto'),
+    ('spacing.lineRule', 'auto exact atLeast'),
+    ('vMerge.val hMerge.val', 'continue restart'),
+    ('vAlign.val', 'top center both bottom'),
+    ('type.val', 'nextPage nextColumn continuous evenPage oddPage'),
+    ('pgSz.orient', 'portrait landscape'),
+    ('numFmt.val', 'decimal upperRoman lowerRoman upperLetter lowerLetter ordinal bullet none'),
+    # Excel
+    ('c.t', 'b d e inlineStr n s str'),
+    ('f.t', 'array dataTable normal shared'),
+    ('patternFill.patternType', 'none solid mediumGray darkGray lightGray darkHorizontal darkVertical darkDown '
+                                'darkUp darkGrid darkTrellis lightHorizontal lightVertical lightDown lightUp '
+                                'lightGrid lightTrellis gray125 gray0625'),
+    ('alignment.horizontal', 'general left center right fill justify centerContinuous distributed'),
+    ('alignment.vertical', 'top center bottom justify distributed'),
+    ('left.style right.style top.style bottom.style diagonal.style', LINE_STYLE),
+    ('sheet.state', 'visible hidden veryHidden'),
+    ('pageSetup.orientation', 'default portrait landscape'),
+    # PowerPoint and drawings
+    ('rPr.u', 'none words sng dbl heavy dotted dottedHeavy dash dashHeavy dashLong dashLongHeavy dotDash '
+              'dotDashHeavy dotDotDash dotDotDashHeavy wavy wavyHeavy wavyDbl'),
+    ('rPr.strike', 'noStrike sngStrike dblStrike'),
+    ('pPr.algn', 'l ctr r just justLow dist thaiDist'),
+    ('bodyPr.anchor', 't ctr b just dist'),
+    ('ph.type', 'title body ctrTitle subTitle dt sldNum ftr hdr obj chart tbl clipArt dgm media sldImg pic'),
+    ('prstGeom.prst', 'line rect roundRect ellipse triangle rtTriangle diamond parallelogram trapezoid pentagon '
+                      'hexagon octagon star5 rightArrow leftArrow upArrow downArrow straightConnector1 '
+                      'bentConnector3 curvedConnector3 flowChartProcess flowChartDecision'),
+    ('schemeClr.val', SCHEME),
+] for key in keys.split()}
 STILL = 'Keyword still present: '
 
 
@@ -660,6 +717,15 @@ def clean_relationships(tree, clean, source):
     return removed
 
 
+def fixed_word(node, attr, value):
+    """True for a schema keyword: reversing it would damage the file and redact nothing."""
+    if attr == '{http://www.w3.org/XML/1998/namespace}space':
+        return value in ('default', 'preserve')
+    element, name = etree.QName(node), etree.QName(attr)
+    return (str(element.namespace).startswith(OFFICE_SCHEMAS) and name.namespace in (None, element.namespace)
+            and value in FIXED_WORDS.get(f'{element.localname}.{name.localname}', ()))
+
+
 def safe_xml(content, plan, source=None):
     """Return (new bytes or None, reversed counts, removed counts). source: bytes of the part a .rels file describes."""
     tree = parse_xml(content)
@@ -690,7 +756,8 @@ def safe_xml(content, plan, source=None):
                 internal = local(node) == 'Relationship' and node.get('TargetMode') != 'External'
                 for attr, value in list(node.attrib.items()):
                     name = etree.QName(attr).localname
-                    if name not in KEEP_ATTRIBUTES and not (internal and name == 'Target'):
+                    if name not in KEEP_ATTRIBUTES and not (internal and name == 'Target') \
+                            and not fixed_word(node, attr, value):
                         new = reverse(value)
                         if new != value:
                             node.set(attr, new)
@@ -854,17 +921,70 @@ def safe_legacy(data, suffix, plan):
     return new, counts, removed, issues
 
 
+@functools.lru_cache(maxsize=None)
+def security_api():
+    """Build the Windows permission bindings once."""
+    import ctypes
+    from ctypes import wintypes
+    api = ctypes.WinDLL('advapi32', use_last_error=True)
+    get, put = api.GetFileSecurityW, api.SetFileSecurityW
+    get.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD,
+                    ctypes.POINTER(wintypes.DWORD)]
+    put.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, ctypes.c_void_p]
+    keep = api.SetSecurityDescriptorControl
+    keep.argtypes = [ctypes.c_void_p, wintypes.WORD, wintypes.WORD]
+    get.restype = put.restype = keep.restype = wintypes.BOOL
+    return ctypes, wintypes, get, put, keep
+
+
+def copy_permissions(source, target):
+    """Give target the explicit and inherited permissions (DACL) of source. Raises OSError if it cannot."""
+    ctypes, wintypes, get, put, keep = security_api()
+    dacl, needed = 4, wintypes.DWORD()  # DACL_SECURITY_INFORMATION
+    get(str(source), dacl, None, 0, ctypes.byref(needed))
+    descriptor = ctypes.create_string_buffer(needed.value)
+    auto_inherit = 0x100  # SE_DACL_AUTO_INHERIT_REQ: without it the "inherited automatically" flag is lost
+    if not (get(str(source), dacl, descriptor, needed, ctypes.byref(needed))
+            and keep(descriptor, auto_inherit, auto_inherit) and put(str(target), dacl, descriptor)):
+        raise ctypes.WinError(ctypes.get_last_error())
+
+
 def write_atomic(path, data):
+    """Replace path with data, keeping permissions and the downloaded-file mark. Return notes on what was lost."""
+    notes, mark = [], None
+    if os.name == 'nt':  # elsewhere 'name:Zone.Identifier' is an ordinary file
+        try:
+            others = [s for s in alternate_streams(path) if s.lower() != ':zone.identifier:$data']
+            if others:
+                notes.append('Other alternate data streams were not copied: ' + ', '.join(others))
+        except OSError:
+            notes.append('Alternate data streams could not be listed; only a downloaded-file mark is copied.')
+        try:
+            mark = Path(f'{path}:Zone.Identifier').read_bytes()
+        except FileNotFoundError:
+            pass
+        except OSError as exc:
+            if exc.errno != errno.EINVAL:  # EINVAL: this file system has no streams
+                raise
     handle, temporary = tempfile.mkstemp(prefix='.safeload-', dir=path.parent)
     try:
         with os.fdopen(handle, 'wb') as stream:
             stream.write(data)
+        if mark is not None:  # before copymode, which may make the file read-only
+            Path(f'{temporary}:Zone.Identifier').write_bytes(mark)
         shutil.copymode(path, temporary)
+        if os.name == 'nt':  # last, so a strict permission cannot block the writes above
+            try:
+                copy_permissions(path, temporary)
+            except OSError:
+                notes.append('File permissions could not be copied; the rewritten file has the folder\'s '
+                             'inherited permissions.')
         os.replace(temporary, path)
     finally:
         if os.path.exists(temporary):
             os.chmod(temporary, stat.S_IWRITE)  # copymode may have made it read-only
             os.unlink(temporary)
+    return notes
 
 
 def make_safe_file(path, relative, plan):
@@ -898,7 +1018,7 @@ def make_safe_file(path, relative, plan):
             after = path.stat()
             if (info.st_size, info.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
                 raise ValueError('File changed while processing; nothing was written. Retry with files closed.')
-            write_atomic(path, new)
+            item.issues.extend(write_atomic(path, new))
             item.replaced, item.removed = counts, removed
             item.status = 'Processed'
         item.issues.extend(left)

@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Desktop complete verification
 
-Prompt: desktop-testing; Platform: desktop; Revision: 154.
-Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-24T16:54:21.815Z; Last Completed Run: Never.
+Prompt: desktop-testing; Platform: desktop; Revision: 162.
+Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-25T00:05:35.771Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -692,12 +692,12 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A77 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T00:02:40.545Z.
 
 - VM05 Visual and interaction: inspect captures/diffs with fixed fonts, assets, clock, renderer and fixtures. Test keyboard/focus, screen reader, touch, large text, zoom/reflow, themes/appearance, every supported language and reduced motion. Cover critical journeys individually; justify secondary pairwise sampling. Never hide failures with baseline/tolerance changes.
 
-Note: Screen reader gets no names (0 of 27); no dark theme although profile lists it; DPI unaware. Keyboard trap fixed; no clipping at 920x660; contrast 5.64-10.37. Large text and reduced motion unverified..
-Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333).
+Note: DPI awareness now set at startup (uncommitted; 47 tests OK; 150% simulated, not viewed). Still failing: screen reader gets no names (0 of 27); no dark theme although profile lists it. Large text and reduced motion unverified..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (4a6dff3057fe716c05d34bfcee5e3147bff36b053cf53e63fab39ef9d6337681), tests/test_fixes.py (ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc).
 
 ### A78 — Evidence reuse and release decisions
 
@@ -719,12 +719,12 @@ Evidence: None.
 
 ### A80 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T00:05:35.771Z.
 
 - VM08 Security and privacy: abuse/negative paths, authorization at every trust boundary, cross-account isolation, injection, credentials, exported/private data, permissions, dependencies and signed-artifact provenance. Scan authorized targets only; retain redacted reproducible evidence and residual-risk owners.
 
-Note: MakeItSafe drops Zone.Identifier and other streams without a note (scanner.py:857); executable NotSigned. XXE, oversize, junction, secret scan and OSV passed. Residual-risk owner not named..
-Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16), test/evidence/dlw-agent-2026-12-24-scripts/probe.py (4101baf574cdacad07a64a038d01cfe0b4d66cb044a8847107f88d3fe63f7b11).
+Note: Downloaded-file mark and file permissions now kept (uncommitted; 50 tests OK). Still failing: executable NotSigned; residual-risk owner not named. XXE, oversize, junction, secret scan, OSV passed earlier..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9d95e4065e03fe98e331b045c582f24403802a51cb4778ae3b4f0287c69d2f97), tests/test_fixes.py (fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220).
 
 ### A81 — Evidence reuse and release decisions
 
@@ -836,12 +836,12 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A93 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T00:02:40.545Z.
 
 - Check keyboard navigation, focus, accessibility semantics, high DPI, themes and localization on the actual supported desktop environments.
 
-Note: Keyboard trap fixed (app.py:196), but UI Automation shows no names, process is DPI unaware, and no dark theme. Localization is English only per profile..
-Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333).
+Note: Keyboard trap fixed; DPI awareness now set (uncommitted; 150% simulated, not viewed, packaged program not checked). Still failing: UI Automation shows no names; no dark theme. English only per profile..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (4a6dff3057fe716c05d34bfcee5e3147bff36b053cf53e63fab39ef9d6337681), tests/test_fixes.py (ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc).
 
 ### A94 — Evidence reuse and release decisions
 
@@ -908,21 +908,21 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A101 — Detailed coverage and proof
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T00:05:35.771Z.
 
 4. Functional, negative and state-transition correctness.
 
-Note: Reversing "line" turns cell attribute t="inlineStr" into "inenilStr" and reports Processed (scanner.py:691): damaged workbook. Other functional and negative checks passed..
-Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/gui.py (a287bcb5ec2e7c8ae130f4bc6a7723147e86a732eccaac31c33d034c3a964333), test/evidence/dlw-agent-2026-12-24-scripts/probe.py (4101baf574cdacad07a64a038d01cfe0b4d66cb044a8847107f88d3fe63f7b11).
+Note: inlineStr, xml:space and common formatting words such as w:val="single" now kept (uncommitted; 50 tests OK). Still failing: words outside FIXED_WORDS (uncommon shape names, language codes, style identifiers) are still reversed and can damage a document..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9d95e4065e03fe98e331b045c582f24403802a51cb4778ae3b4f0287c69d2f97), tests/test_fixes.py (fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220).
 
 ### A102 — Detailed coverage and proof
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:54:21.815Z.
+Status: done; Owner: ai; Updated: 2026-12-25T00:05:35.771Z.
 
 5. Security, account and permission boundaries.
 
-Note: A MakeItSafe rewrite drops the downloaded-file mark Zone.Identifier (scanner.py:857). Read-only, junction, in-folder report and XXE checks passed. No accounts exist..
-Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e87665b37422956ae3e940783057f4d72400ea), test/evidence/dlw-agent-2026-12-24-scripts/probe.py (4101baf574cdacad07a64a038d01cfe0b4d66cb044a8847107f88d3fe63f7b11), test/evidence/dlw-agent-2026-12-24-scripts/checks.py (a9e705b034d4ea60959753b3d505ab680180175737af3f1dd12e7c9c9f1d4f16).
+Note: MakeItSafe now keeps Zone.Identifier and the DACL (uncommitted; 50 tests OK; icacls SDDL equal before and after on temp files). Read-only, junction, in-folder report and XXE checks passed earlier. No accounts exist. Owner and audit entries are not copied (not tested)..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9d95e4065e03fe98e331b045c582f24403802a51cb4778ae3b4f0287c69d2f97), tests/test_fixes.py (fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220).
 
 ### A103 — Detailed coverage and proof
 
@@ -1197,3 +1197,11 @@ Evidence: None.
 - 2026-12-24T16:54:21.815Z | agent:claude | item | A103 =&gt; failed: No accessible names for screen readers and no dark theme. Changes left renders identical and improved keyboard focus. | No Snapshot
 - 2026-12-24T16:54:21.815Z | agent:claude | item | A104 =&gt; blocked: Storage faults and settings upgrade/rollback passed; no backup feature exists. &lt;PLACEHOLDER: installer upgrade run via CI or approved execution policy&gt; | No Snapshot
 - 2026-12-24T16:54:21.815Z | agent:claude | item | A105 =&gt; done: Timings and regression tests recorded (42 passed). Budgets are proposals. | No Snapshot
+- 2026-12-25T00:02:40.545Z | agent:claude | item | A77 =&gt; failed: DPI awareness now set at startup (uncommitted; 47 tests OK; 150% simulated, not viewed). Still failing: screen reader gets no names (0 of 27); no dark theme although profile lists it. Large text and reduced motion unverified. | No Snapshot
+- 2026-12-25T00:02:40.545Z | agent:claude | item | A80 =&gt; failed: Downloaded-file mark now kept and uncopied streams noted (uncommitted; 47 tests OK). Still failing: executable NotSigned; rewrite replaces explicit file permissions with inherited ones; residual-risk owner not named. XXE, oversize, junction, secret scan, OSV passed earlier. | No Snapshot
+- 2026-12-25T00:02:40.545Z | agent:claude | item | A93 =&gt; failed: Keyboard trap fixed; DPI awareness now set (uncommitted; 150% simulated, not viewed, packaged program not checked). Still failing: UI Automation shows no names; no dark theme. English only per profile. | No Snapshot
+- 2026-12-25T00:02:40.545Z | agent:claude | item | A101 =&gt; failed: inlineStr and xml:space damage fixed (uncommitted; 47 tests OK). Still failing: other fixed-word attributes are reversed, e.g. w:val="single" becomes "elgnis" (scanner.py safe_xml), which can damage a document while reporting Processed. Needs owner decision on which attributes hold text. | No Snapshot
+- 2026-12-25T00:02:40.545Z | agent:claude | item | A102 =&gt; failed: Zone.Identifier now kept (uncommitted; 47 tests OK). Still failing: a MakeItSafe rewrite replaces explicit file permissions with inherited folder ones (scanner.py write_atomic; probe 1 explicit entry before, 4 inherited after). No accounts exist. | No Snapshot
+- 2026-12-25T00:05:35.771Z | agent:claude | item | A80 =&gt; failed: Downloaded-file mark and file permissions now kept (uncommitted; 50 tests OK). Still failing: executable NotSigned; residual-risk owner not named. XXE, oversize, junction, secret scan, OSV passed earlier. | No Snapshot
+- 2026-12-25T00:05:35.771Z | agent:claude | item | A101 =&gt; failed: inlineStr, xml:space and common formatting words such as w:val="single" now kept (uncommitted; 50 tests OK). Still failing: words outside FIXED_WORDS (uncommon shape names, language codes, style identifiers) are still reversed and can damage a document. | No Snapshot
+- 2026-12-25T00:05:35.771Z | agent:claude | item | A102 =&gt; done: MakeItSafe now keeps Zone.Identifier and the DACL (uncommitted; 50 tests OK; icacls SDDL equal before and after on temp files). Read-only, junction, in-folder report and XXE checks passed earlier. No accounts exist. Owner and audit entries are not copied (not tested). | No Snapshot
