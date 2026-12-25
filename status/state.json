@@ -2978,9 +2978,9 @@
       "platform": "desktop",
       "title": "Desktop complete verification",
       "source_digest": "4574dac6a33fa92b9280d1108e459cc2fa5aa0741912f2ab95c64a791616082a",
-      "revision": 171,
+      "revision": 175,
       "created_at": "2026-12-24T02:35:43.400Z",
-      "updated_at": "2026-12-25T06:41:52.989Z",
+      "updated_at": "2026-12-25T07:30:39.504Z",
       "last_run_at": null,
       "checkpoint": null,
       "items": [
@@ -4098,7 +4098,7 @@
           "text": "- VM05 Visual and interaction: inspect captures/diffs with fixed fonts, assets, clock, renderer and fixtures. Test keyboard/focus, screen reader, touch, large text, zoom/reflow, themes/appearance, every supported language and reduced motion. Cover critical journeys individually; justify secondary pairwise sampling. Never hide failures with baseline/tolerance changes.",
           "state": "failed",
           "owner": "ai",
-          "note": "d0b40c1: Windows Text size and animation-effects settings are now honoured. Layout measured on a 1024x768 screen: no clipped control at 100, 150 or 200%, but at 200% the results list and footer are pushed off that screen. Not checked: keyboard and focus pass, touch, screen reader by ear.",
+          "note": "51d663d: large text on 1024x768 now scrolls and reflows (factors 1.0 to 2.25: nothing clipped, every control reachable by Tab and in view); keyboard and focus pass done; controls read through MSAA with names and roles; dark theme viewed at 200%. 56 tests OK. See test/evidence/dlw-agent-2026-12-25.md. Needs a person: Narrator listen-through, a touch device, visual baseline approval (A111) and the language list (A108).",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
@@ -4109,7 +4109,7 @@
               "digest": "ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc"
             }
           ],
-          "updated_at": "2026-12-25T06:41:52.989Z",
+          "updated_at": "2026-12-25T07:30:39.504Z",
           "custom": false
         },
         {
@@ -4157,7 +4157,7 @@
           "text": "- VM08 Security and privacy: abuse/negative paths, authorization at every trust boundary, cross-account isolation, injection, credentials, exported/private data, permissions, dependencies and signed-artifact provenance. Scan authorized targets only; retain redacted reproducible evidence and residual-risk owners.",
           "state": "failed",
           "owner": "ai",
-          "note": "Downloaded-file mark and file permissions now kept (uncommitted; 50 tests OK). Still failing: executable NotSigned; residual-risk owner not named. XXE, oversize, junction, secret scan, OSV passed earlier.",
+          "note": "Downloaded-file mark and file permissions are kept (committed). Needs the owner: a code-signing certificate or signed build (executable is NotSigned) and a named residual-risk owner. XXE, oversize, junction, secret scan and OSV passed earlier.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
@@ -4168,7 +4168,7 @@
               "digest": "fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220"
             }
           ],
-          "updated_at": "2026-12-25T00:05:35.771Z",
+          "updated_at": "2026-12-25T07:30:39.504Z",
           "custom": false
         },
         {
@@ -4386,7 +4386,7 @@
           "text": "- Check keyboard navigation, focus, accessibility semantics, high DPI, themes and localization on the actual supported desktop environments.",
           "state": "failed",
           "owner": "ai",
-          "note": "Screen reader names and dark theme added in baa0335; DPI awareness set; English only per profile. Still unverified: 150% scaling viewed on a real display and in the packaged program.",
+          "note": "51d663d: keyboard navigation, focus, MSAA names and roles, 100 to 225% text and dark theme checked from source on Windows 11 with a simulated 1024x768 screen. Packaged build succeeds but Application Control blocks it (WinError 4551). Needs: a signed or allow-listed build, or a clean Windows 10/11 machine, and a real display at 150% or more.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
@@ -4397,7 +4397,7 @@
               "digest": "ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc"
             }
           ],
-          "updated_at": "2026-12-25T02:55:03.049Z",
+          "updated_at": "2026-12-25T07:30:39.504Z",
           "custom": false
         },
         {
@@ -4529,7 +4529,7 @@
           "text": "4. Functional, negative and state-transition correctness.",
           "state": "failed",
           "owner": "ai",
-          "note": "afd0960: all preset shape names, language tags and theme colour/font references are now kept (54 tests OK). Remaining: other enumerated setting values not in FIXED_WORDS can still be reversed when they contain a keyword; a complete list needs the Office schema.",
+          "note": "Office enumerated values outside FIXED_WORDS can still be reversed when they contain a keyword. Needs the user's permission to download the ECMA-376 XML schemas (Transitional and Strict, from ecma-international.org) to generate the full list, or the schema files placed locally. Installed python-docx and python-pptx hold only part of the values.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
@@ -4540,7 +4540,7 @@
               "digest": "fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220"
             }
           ],
-          "updated_at": "2026-12-25T02:55:03.049Z",
+          "updated_at": "2026-12-25T07:30:39.504Z",
           "custom": false
         },
         {
@@ -6457,6 +6457,46 @@
           },
           "action": "item",
           "note": "A77 => failed: d0b40c1: Windows Text size and animation-effects settings are now honoured. Layout measured on a 1024x768 screen: no clipped control at 100, 150 or 200%, but at 200% the results list and footer are pushed off that screen. Not checked: keyboard and focus pass, touch, screen reader by ear.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T07:30:39.504Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A77 => failed: 51d663d: large text on 1024x768 now scrolls and reflows (factors 1.0 to 2.25: nothing clipped, every control reachable by Tab and in view); keyboard and focus pass done; controls read through MSAA with names and roles; dark theme viewed at 200%. 56 tests OK. See test/evidence/dlw-agent-2026-12-25.md. Needs a person: Narrator listen-through, a touch device, visual baseline approval (A111) and the language list (A108).",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T07:30:39.504Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A80 => failed: Downloaded-file mark and file permissions are kept (committed). Needs the owner: a code-signing certificate or signed build (executable is NotSigned) and a named residual-risk owner. XXE, oversize, junction, secret scan and OSV passed earlier.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T07:30:39.504Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A93 => failed: 51d663d: keyboard navigation, focus, MSAA names and roles, 100 to 225% text and dark theme checked from source on Windows 11 with a simulated 1024x768 screen. Packaged build succeeds but Application Control blocks it (WinError 4551). Needs: a signed or allow-listed build, or a clean Windows 10/11 machine, and a real display at 150% or more.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T07:30:39.504Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A101 => failed: Office enumerated values outside FIXED_WORDS can still be reversed when they contain a keyword. Needs the user's permission to download the ECMA-376 XML schemas (Transitional and Strict, from ecma-international.org) to generate the full list, or the schema files placed locally. Installed python-docx and python-pptx hold only part of the values.",
           "snapshot": null
         }
       ]

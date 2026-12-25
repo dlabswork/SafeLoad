@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Desktop complete verification
 
-Prompt: desktop-testing; Platform: desktop; Revision: 171.
-Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-25T06:41:52.989Z; Last Completed Run: Never.
+Prompt: desktop-testing; Platform: desktop; Revision: 175.
+Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-25T07:30:39.504Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -692,11 +692,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A77 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-25T06:41:52.989Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T07:30:39.504Z.
 
 - VM05 Visual and interaction: inspect captures/diffs with fixed fonts, assets, clock, renderer and fixtures. Test keyboard/focus, screen reader, touch, large text, zoom/reflow, themes/appearance, every supported language and reduced motion. Cover critical journeys individually; justify secondary pairwise sampling. Never hide failures with baseline/tolerance changes.
 
-Note: d0b40c1: Windows Text size and animation-effects settings are now honoured. Layout measured on a 1024x768 screen: no clipped control at 100, 150 or 200%, but at 200% the results list and footer are pushed off that screen. Not checked: keyboard and focus pass, touch, screen reader by ear..
+Note: 51d663d: large text on 1024x768 now scrolls and reflows (factors 1.0 to 2.25: nothing clipped, every control reachable by Tab and in view); keyboard and focus pass done; controls read through MSAA with names and roles; dark theme viewed at 200%. 56 tests OK. See test/evidence/dlw-agent-2026-12-25.md. Needs a person: Narrator listen-through, a touch device, visual baseline approval (A111) and the language list (A108)..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (4a6dff3057fe716c05d34bfcee5e3147bff36b053cf53e63fab39ef9d6337681), tests/test_fixes.py (ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc).
 
 ### A78 — Evidence reuse and release decisions
@@ -719,11 +719,11 @@ Evidence: None.
 
 ### A80 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-25T00:05:35.771Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T07:30:39.504Z.
 
 - VM08 Security and privacy: abuse/negative paths, authorization at every trust boundary, cross-account isolation, injection, credentials, exported/private data, permissions, dependencies and signed-artifact provenance. Scan authorized targets only; retain redacted reproducible evidence and residual-risk owners.
 
-Note: Downloaded-file mark and file permissions now kept (uncommitted; 50 tests OK). Still failing: executable NotSigned; residual-risk owner not named. XXE, oversize, junction, secret scan, OSV passed earlier..
+Note: Downloaded-file mark and file permissions are kept (committed). Needs the owner: a code-signing certificate or signed build (executable is NotSigned) and a named residual-risk owner. XXE, oversize, junction, secret scan and OSV passed earlier..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9d95e4065e03fe98e331b045c582f24403802a51cb4778ae3b4f0287c69d2f97), tests/test_fixes.py (fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220).
 
 ### A81 — Evidence reuse and release decisions
@@ -836,11 +836,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A93 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T07:30:39.504Z.
 
 - Check keyboard navigation, focus, accessibility semantics, high DPI, themes and localization on the actual supported desktop environments.
 
-Note: Screen reader names and dark theme added in baa0335; DPI awareness set; English only per profile. Still unverified: 150% scaling viewed on a real display and in the packaged program..
+Note: 51d663d: keyboard navigation, focus, MSAA names and roles, 100 to 225% text and dark theme checked from source on Windows 11 with a simulated 1024x768 screen. Packaged build succeeds but Application Control blocks it (WinError 4551). Needs: a signed or allow-listed build, or a clean Windows 10/11 machine, and a real display at 150% or more..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (4a6dff3057fe716c05d34bfcee5e3147bff36b053cf53e63fab39ef9d6337681), tests/test_fixes.py (ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc).
 
 ### A94 — Evidence reuse and release decisions
@@ -908,11 +908,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A101 — Detailed coverage and proof
 
-Status: failed; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T07:30:39.504Z.
 
 4. Functional, negative and state-transition correctness.
 
-Note: afd0960: all preset shape names, language tags and theme colour/font references are now kept (54 tests OK). Remaining: other enumerated setting values not in FIXED_WORDS can still be reversed when they contain a keyword; a complete list needs the Office schema..
+Note: Office enumerated values outside FIXED_WORDS can still be reversed when they contain a keyword. Needs the user's permission to download the ECMA-376 XML schemas (Transitional and Strict, from ecma-international.org) to generate the full list, or the schema files placed locally. Installed python-docx and python-pptx hold only part of the values..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9d95e4065e03fe98e331b045c582f24403802a51cb4778ae3b4f0287c69d2f97), tests/test_fixes.py (fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220).
 
 ### A102 — Detailed coverage and proof
@@ -1214,3 +1214,7 @@ Evidence: None.
 - 2026-12-25T02:55:03.049Z | agent:claude | item | A39 =&gt; done: baa0335: accessible names supplied; icon provenance recorded in README (added in commit f43daf5, no third-party source recorded). | No Snapshot
 - 2026-12-25T02:55:03.049Z | agent:claude | item | A54 =&gt; blocked: baa0335: static check runs with the tests; local build takes its version from the latest tag. Waiting on a person: staging smoke, rollback rehearsal, release approval. | No Snapshot
 - 2026-12-25T06:41:52.989Z | agent:claude | item | A77 =&gt; failed: d0b40c1: Windows Text size and animation-effects settings are now honoured. Layout measured on a 1024x768 screen: no clipped control at 100, 150 or 200%, but at 200% the results list and footer are pushed off that screen. Not checked: keyboard and focus pass, touch, screen reader by ear. | No Snapshot
+- 2026-12-25T07:30:39.504Z | agent:claude | item | A77 =&gt; failed: 51d663d: large text on 1024x768 now scrolls and reflows (factors 1.0 to 2.25: nothing clipped, every control reachable by Tab and in view); keyboard and focus pass done; controls read through MSAA with names and roles; dark theme viewed at 200%. 56 tests OK. See test/evidence/dlw-agent-2026-12-25.md. Needs a person: Narrator listen-through, a touch device, visual baseline approval (A111) and the language list (A108). | No Snapshot
+- 2026-12-25T07:30:39.504Z | agent:claude | item | A80 =&gt; failed: Downloaded-file mark and file permissions are kept (committed). Needs the owner: a code-signing certificate or signed build (executable is NotSigned) and a named residual-risk owner. XXE, oversize, junction, secret scan and OSV passed earlier. | No Snapshot
+- 2026-12-25T07:30:39.504Z | agent:claude | item | A93 =&gt; failed: 51d663d: keyboard navigation, focus, MSAA names and roles, 100 to 225% text and dark theme checked from source on Windows 11 with a simulated 1024x768 screen. Packaged build succeeds but Application Control blocks it (WinError 4551). Needs: a signed or allow-listed build, or a clean Windows 10/11 machine, and a real display at 150% or more. | No Snapshot
+- 2026-12-25T07:30:39.504Z | agent:claude | item | A101 =&gt; failed: Office enumerated values outside FIXED_WORDS can still be reversed when they contain a keyword. Needs the user's permission to download the ECMA-376 XML schemas (Transitional and Strict, from ecma-international.org) to generate the full list, or the schema files placed locally. Installed python-docx and python-pptx hold only part of the values. | No Snapshot
