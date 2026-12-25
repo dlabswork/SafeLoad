@@ -7,7 +7,7 @@ import tempfile
 import queue
 import threading
 import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, font, messagebox, ttk
 
 from accessibility import Annotator
 from scanner import Keywords, Plan, make_safe_folder, make_safe_text, scan_folder, scan_text
@@ -67,6 +67,62 @@ def wrap_to_width(label):
     return label
 
 
+class ScrollingBody(ttk.Frame):
+    """The window contents at their natural height, with a scrollbar when the window is shorter than that.
+
+    Large text on a small screen would otherwise push the results list and footer out of reach.
+    """
+
+    def __init__(self, master, background):
+        super().__init__(master)
+        self.canvas = tk.Canvas(self, bg=background, highlightthickness=0, yscrollincrement=20)
+        self.canvas.pack(fill='both', expand=True)
+        self.scrollbar = ttk.Scrollbar(self, orient='vertical', command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=self.scrollbar.set)
+        edge = max(16, self.scrollbar.winfo_reqwidth())  # the scrollbar lies over this margin, so nothing re-wraps
+        self.body = ttk.Frame(self.canvas, padding=(16, 16, edge, 16))
+        self.item = self.canvas.create_window(0, 0, window=self.body, anchor='nw')
+        self.size = None
+        self.canvas.bind('<Configure>', self.fit)
+        self.bind_all('<MouseWheel>', self.wheel)
+        self.bind_all('<KeyRelease-Tab>', self.reveal)
+
+    def fit(self, _=None):
+        """Fill the window, or keep the natural height and scroll. Safe to call repeatedly."""
+        width, height = self.canvas.winfo_width(), self.canvas.winfo_height()
+        needed = self.body.winfo_reqheight()
+        size = width, height, needed
+        if size == self.size:
+            return
+        self.size = size
+        self.canvas.itemconfigure(self.item, width=width, height=max(height, needed))
+        self.canvas.configure(scrollregion=(0, 0, width, max(height, needed)))
+        if needed > height:
+            self.scrollbar.place(relx=1, rely=0, relheight=1, anchor='ne')
+        else:
+            self.scrollbar.place_forget()
+            self.canvas.yview_moveto(0)
+
+    def overflowing(self):
+        return bool(self.scrollbar.winfo_manager())
+
+    def wheel(self, event):
+        kind = getattr(event.widget, 'winfo_class', str)()
+        if self.overflowing() and kind not in ('Text', 'Treeview'):  # those two scroll their own contents
+            self.canvas.yview_scroll(int(-event.delta / 40), 'units')
+
+    def reveal(self, _=None):
+        """After Tab or Shift+Tab, bring the focused control into view."""
+        widget = self.focus_get()
+        if not self.overflowing() or widget is None or not str(widget).startswith(f'{self.body}.'):
+            return
+        top = widget.winfo_rooty() - self.body.winfo_rooty()
+        shown = self.canvas.canvasy(0)
+        if top < shown or top + widget.winfo_height() > shown + self.canvas.winfo_height():
+            # the view moves in 20 px steps and rounds to the nearest, so aim half a step above the control
+            self.canvas.yview_moveto(max(top - 10, 0) / self.body.winfo_height())
+
+
 class App(tk.Tk):
     def __init__(self, settings_path=None):
         super().__init__()
@@ -89,7 +145,9 @@ class App(tk.Tk):
         self.configure(bg=bg)
         style = ttk.Style(self)
         style.theme_use('clam')
-        style.configure('.', font=('Segoe UI', 10), background=bg, foreground=ink)
+        style.configure('.', font=('Segoe UI', 10), background=bg, foreground=ink, focuscolor=ink)
+        style.configure('TScrollbar', arrowsize=round(13 * scale))
+        self.bind_class('TButton', '<Return>', lambda event: event.widget.invoke())  # Tk only binds Space
         style.configure('TFrame', background=bg)
         style.configure('TLabel', background=bg, foreground=ink)
         style.configure('Title.TLabel', font=('Segoe UI', 23, 'bold'), background=bg, foreground=ink)
@@ -111,6 +169,7 @@ class App(tk.Tk):
         style.map('TCheckbutton', background=[('active', bg)])
         style.configure('TCheckbutton', indicatorbackground=panel, indicatorforeground=ink)
         style.configure('TEntry', insertcolor=ink)
+        style.map('TEntry', bordercolor=[('focus', ink)], lightcolor=[('focus', ink)])
         if colors is DARK:  # clam draws light borders and scrollbars unless every edge colour is set
             for name in ('.', 'TButton', 'TEntry', 'TNotebook', 'TNotebook.Tab', 'TScrollbar', 'TProgressbar',
                          'Treeview', 'Treeview.Heading'):
@@ -131,8 +190,9 @@ class App(tk.Tk):
         self.state_text = tk.StringVar(value='Not Scanned — Choose A Folder Or File And Enter Keywords')
         self.progress_text = tk.StringVar(value='All file processing stays on this computer.')
         self.protocol('WM_DELETE_WINDOW', self.close)
-        shell = ttk.Frame(self, padding=16)
-        shell.pack(fill='both', expand=True)
+        self.scroller = ScrollingBody(self, bg)
+        self.scroller.pack(fill='both', expand=True)
+        shell = self.scroller.body
         ttk.Label(shell, text='SafeLoad', style='Title.TLabel').pack(anchor='w')
         ttk.Label(shell, text='Scan Folders For Keywords. Review File Status.').pack(anchor='w', pady=(2, 10))
         self.tabs = tabs = ttk.Notebook(shell)
@@ -146,7 +206,8 @@ class App(tk.Tk):
         rawtab = ttk.Frame(tabs, padding=(12, 8))
         tabs.add(rawtab, text='4  RawTextScan')
         directory.columnconfigure(1, weight=1)
-        ttk.Label(directory, text='Folder Or File').grid(row=0, column=0, sticky='w', padx=(0, 16))
+        source_label = ttk.Label(directory, text='Folder Or File')
+        source_label.grid(row=0, column=0, sticky='w', padx=(0, 16))
         self.source_entry = ttk.Entry(directory, textvariable=self.source)
         self.source_entry.grid(row=0, column=1, sticky='ew', pady=5)
         self.browse_source = ttk.Button(directory, text='Browse Folder…', command=self.choose_source)
@@ -159,17 +220,21 @@ class App(tk.Tk):
             row=1, column=0, columnspan=4, sticky='we', pady=(4, 0))
         keyword_header = ttk.Frame(keywords)
         keyword_header.pack(fill='x')
-        ttk.Label(keyword_header, text='Keywords Or Phrases, Separated By Commas').pack(side='left')
+        keyword_header.columnconfigure(0, weight=1)
+        wrap_to_width(ttk.Label(keyword_header, text='Keywords Or Phrases, Separated By Commas')).grid(
+            row=0, column=0, sticky='we')
         self.case_check = ttk.Checkbutton(keyword_header, text='Case-Sensitive Matching', variable=self.case)
-        self.case_check.pack(side='right')
+        self.case_check.grid(row=0, column=1, sticky='e')
         self.keywords = tk.Text(keywords, height=2, font=('Segoe UI', 11), wrap='word', relief='solid', bd=1,
                                 bg=panel, fg=ink, insertbackground=ink)
         self.keywords.pack(fill='x', pady=4)
-        ttk.Label(keywords, text='Literal substring matches, including inside longer words. Commas separate entries; no regex.').pack(anchor='w', pady=(4, 0))
+        wrap_to_width(ttk.Label(keywords, text='Literal substring matches, including inside longer words. '
+                                'Commas separate entries; no regex.')).pack(fill='x', pady=(4, 0))
         makesafe.columnconfigure(0, weight=1, uniform='safe')
         makesafe.columnconfigure(1, weight=1, uniform='safe')
-        ttk.Label(makesafe, text='Reverse These Keywords (git → tig)').grid(row=0, column=0, sticky='w')
-        ttk.Label(makesafe, text='Remove Every Line Containing These Keywords').grid(row=0, column=1, sticky='w', padx=(12, 0))
+        wrap_to_width(ttk.Label(makesafe, text='Reverse These Keywords (git → tig)')).grid(row=0, column=0, sticky='we')
+        wrap_to_width(ttk.Label(makesafe, text='Remove Every Line Containing These Keywords')).grid(
+            row=0, column=1, sticky='we', padx=(12, 0))
         self.safe_keywords = tk.Text(makesafe, height=2, font=('Segoe UI', 11), wrap='word', relief='solid', bd=1,
                                      bg=panel, fg=ink, insertbackground=ink)
         self.safe_keywords.grid(row=1, column=0, sticky='ew', pady=4)
@@ -180,7 +245,9 @@ class App(tk.Tk):
         safe_row.grid(row=2, column=0, columnspan=2, sticky='ew')
         self.safe_case_check = ttk.Checkbutton(safe_row, text='Case-Sensitive Matching', variable=self.safe_case)
         self.safe_case_check.pack(side='left', padx=(0, 12))
-        ttk.Label(safe_row, text='Uses the folder or file from tab 1. The button below becomes MakeItSafe Folder or MakeItSafe File. Lines are removed first, then matches reversed.').pack(side='left')
+        wrap_to_width(ttk.Label(safe_row, text='Uses the folder or file from tab 1. The button below becomes '
+                                'MakeItSafe Folder or MakeItSafe File. Lines are removed first, then matches '
+                                'reversed.')).pack(side='left', fill='x', expand=True)
         raw_row = ttk.Frame(rawtab)
         raw_row.pack(fill='x')
         self.raw_paste_button = ttk.Button(raw_row, text='Paste From Clipboard', command=self.raw_paste)
@@ -193,9 +260,9 @@ class App(tk.Tk):
         self.raw_copy_button.pack(side='left', padx=8)
         self.raw_clear_button = ttk.Button(raw_row, text='Clear', command=self.raw_clear)
         self.raw_clear_button.pack(side='left')
-        ttk.Label(rawtab, text='Scan Text uses the keywords from tab 2. MakeItSafe Text uses the boxes in tab 3 '
-                  'and rewrites the text here; Ctrl+Z undoes it. Nothing is saved or sent anywhere.',
-                  wraplength=800).pack(anchor='w', pady=(6, 0))
+        wrap_to_width(ttk.Label(rawtab, text='Scan Text uses the keywords from tab 2. MakeItSafe Text uses the boxes '
+                                'in tab 3 and rewrites the text here; Ctrl+Z undoes it. Nothing is saved or sent '
+                                'anywhere.')).pack(fill='x', pady=(6, 0))
         controls = ttk.Frame(shell)
         controls.pack(fill='x', pady=8)
         self.scan_button = ttk.Button(controls, text='Scan Folder', command=self.act)
@@ -206,17 +273,18 @@ class App(tk.Tk):
         self.export_button.pack(side='right')
         self.status = wrap_to_width(ttk.Label(shell, textvariable=self.state_text, style='Status.TLabel'))
         self.status.pack(fill='x')
-        ttk.Label(shell, textvariable=self.progress_text).pack(anchor='w', pady=(4, 4))
+        wrap_to_width(ttk.Label(shell, textvariable=self.progress_text)).pack(fill='x', pady=(4, 4))
         self.bar = ttk.Progressbar(shell, mode='indeterminate')
         self.bar.pack(fill='x', pady=(0, 8))
-        self.panes = panes = ttk.Panedwindow(shell, orient='horizontal')
+        stacked = width / scale < 600  # large text in a narrow window: results above details, not beside
+        self.panes = panes = ttk.Panedwindow(shell, orient='vertical' if stacked else 'horizontal')
         panes.pack(fill='both', expand=True)
         self.listing = listing = ttk.Frame(panes)
         details = ttk.Frame(panes)
         panes.add(listing, weight=3)
         panes.add(details, weight=2)
         self.raw_frame = ttk.Frame(panes)
-        self.raw_text = tk.Text(self.raw_frame, wrap='word', undo=True, maxundo=-1, font=('Consolas', 10),
+        self.raw_text = tk.Text(self.raw_frame, height=5, wrap='word', undo=True, maxundo=-1, font=('Consolas', 10),
                                 relief='solid', bd=1, padx=8, pady=6, bg=panel, fg=ink, insertbackground=ink)
         raw_scroll = ttk.Scrollbar(self.raw_frame, command=self.raw_text.yview)
         self.raw_text.configure(yscrollcommand=raw_scroll.set)
@@ -224,7 +292,7 @@ class App(tk.Tk):
         self.raw_text.pack(fill='both', expand=True)
         self.raw_text.tag_configure('hit', background=colors['hit'], foreground=ink)
         self.raw_text.bind('<<Modified>>', self.raw_modified)
-        self.table = ttk.Treeview(listing, columns=('status', 'path', 'matches', 'keywords'), height=6, show='headings', selectmode='browse')
+        self.table = ttk.Treeview(listing, columns=('status', 'path', 'matches', 'keywords'), height=5, show='headings', selectmode='browse')
         for name, title, column_width in [('status', 'Status', 110), ('path', 'File', 390),
                                    ('matches', 'Matches', 65), ('keywords', 'Keywords', 150)]:
             self.table.heading(name, text=title)
@@ -245,7 +313,7 @@ class App(tk.Tk):
         self.table.tag_configure('Skipped', foreground=colors['warn'], background=colors['warn_bg'])
         self.table.tag_configure('Error', foreground=colors['bad'], background=colors['bad_bg'])
         self.table.bind('<<TreeviewSelect>>', self.show_details)
-        self.detail = tk.Text(details, width=34, height=6, wrap='word', state='disabled',
+        self.detail = tk.Text(details, width=34, height=5, wrap='word', state='disabled',
                               font=('Segoe UI', 10), padx=12, pady=10, relief='flat',
                               bg=panel, fg=ink, insertbackground=ink)
         detail_scroll = ttk.Scrollbar(details, command=self.detail.yview)
@@ -254,6 +322,7 @@ class App(tk.Tk):
         self.detail.pack(fill='both', expand=True)
         ttk.Label(shell, wraplength=min(1000, width - 60), text='Safe = no configured keyword matches in inspected text, within documented format limits. '
                   'Not a security certification.\nOK = no keyword match. Failed = keyword match. Not Scanned = unable to check the file.').pack(before=panes, side='bottom', fill='x', pady=(8, 0))
+        self.fit_width(width, source_label)
         self.annotator = Annotator(
             {self.source_entry: 'Folder Or File', self.keywords: 'Keywords Or Phrases, Separated By Commas',
              self.safe_keywords: 'Reverse These Keywords',
@@ -272,9 +341,49 @@ class App(tk.Tk):
         self.source.trace_add('write', self.tab_changed)
         self.keywords.bind('<<Modified>>', self.keywords_modified)
         tabs.bind('<<NotebookTabChanged>>', self.tab_changed)
-        for box in (self.keywords, self.safe_keywords, self.safe_clean, self.detail):  # Tk text boxes trap Tab
+        self.table.bind('<FocusIn>', self.focus_row)
+        self.table.bind('<Up>', self.focus_row)
+        self.table.bind('<Down>', self.focus_row)
+        # Tk text boxes trap Tab and show no focus. Ctrl+I still types a tab character.
+        for box in (self.keywords, self.safe_keywords, self.safe_clean, self.raw_text, self.detail):
+            box.configure(highlightthickness=2, highlightcolor=ink, highlightbackground=bg)
             box.bind('<Tab>', lambda event: event.widget.tk_focusNext().focus_set() or 'break')
             box.bind('<Shift-Tab>', lambda event: event.widget.tk_focusPrev().focus_set() or 'break')
+
+    def fit_width(self, width, source_label):
+        """Large text in a narrow window: rearrange what would otherwise be cut off."""
+        self.update_idletasks()  # requested sizes are known only after this
+        room = width - 90  # margins of the window and of a tab
+        browse = self.browse_source.winfo_reqwidth() + self.browse_file.winfo_reqwidth()
+        if source_label.winfo_reqwidth() + browse * 2 > room:  # the path box needs as much as both buttons
+            self.source_entry.grid(columnspan=3)
+            self.browse_source.grid(row=1, column=1, sticky='e')
+            self.browse_file.grid(row=1, column=2, sticky='e')
+            self.source_entry.master.grid_slaves(row=1, column=0)[0].grid(row=2)
+        raw_buttons = self.raw_paste_button.master.pack_slaves()
+        if sum(button.winfo_reqwidth() + 8 for button in raw_buttons) > room:
+            for button in raw_buttons:
+                button.pack_forget()
+            for place, button in enumerate(raw_buttons):
+                button.grid(row=place // 3, column=place % 3, sticky='we', padx=(0, 8), pady=(0, 4))
+        label_font = font.nametofont('TkDefaultFont').copy()
+        label_font.configure(family='Segoe UI', size=10)
+        names = [self.tabs.tab(tab, 'text') for tab in self.tabs.tabs()]
+        if sum(label_font.measure(name) + 36 for name in names) > width - 60:
+            ttk.Style(self).configure('TNotebook.Tab', padding=(4, 6))
+            if sum(label_font.measure(name) + 12 for name in names) > width - 60:
+                for tab, name in zip(self.tabs.tabs(), names):
+                    self.tabs.tab(tab, text=name.split()[-1])
+
+    def focus_row(self, _=None):
+        """Arrow keys do nothing in a Tk list until a row has focus, so give one focus."""
+        rows = self.table.get_children()
+        if not rows or self.table.focus():
+            return None
+        row = (self.table.selection() or rows)[0]
+        self.table.focus(row)
+        self.table.selection_set(row)
+        return 'break'
 
     def load_settings(self):
         try:
@@ -650,6 +759,7 @@ class App(tk.Tk):
                 self.finish(kind, value)
         if latest:
             self.progress_text.set(f'Inspected {latest[0]} files · {latest[1]}')
+        self.scroller.fit()  # status and label text can change height
         self.annotator.refresh(self)
         self.after(100, self.poll)
 

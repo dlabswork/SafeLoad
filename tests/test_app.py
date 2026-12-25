@@ -133,6 +133,54 @@ class ResultLayoutTests(unittest.TestCase):
         finally:
             close_app(app)
 
+    def test_short_window_scrolls_and_keeps_the_focused_control_in_view(self):
+        app = make_app()
+        try:
+            app.minsize(600, 300)
+            app.geometry('1000x400')
+            app.update()
+            scroller = app.scroller
+            scroller.fit()
+            app.update()
+            self.assertTrue(scroller.overflowing())
+            for control in (app.table, app.source_entry):
+                control.focus_force()
+                app.update()
+                scroller.reveal()
+                app.update()
+                top = control.winfo_rooty() - scroller.canvas.winfo_rooty()
+                self.assertGreaterEqual(top, 0)
+                self.assertLess(top, scroller.canvas.winfo_height())
+            app.geometry('1000x900')
+            app.update()
+            scroller.fit()
+            app.update()
+            self.assertFalse(scroller.overflowing())
+        finally:
+            close_app(app)
+
+    def test_keyboard_can_pick_a_result_and_press_a_button_with_enter(self):
+        app = make_app()
+        try:
+            app.finish('done', Report('C:/example', 'test', files=[
+                FileResult('a.txt', 'OK', [], []), FileResult('b.txt', 'OK', [], [])]))
+            app.update()
+            app.table.focus_force()
+            app.update()
+            self.assertEqual(app.table.focus(), '0')
+            app.table.event_generate('<Down>', when='now')
+            app.update()
+            self.assertEqual(app.table.selection(), ('1',))
+            with patch('app.filedialog.askdirectory', return_value='C:/picked') as chooser:
+                app.browse_source.focus_force()
+                app.update()
+                app.browse_source.event_generate('<Return>', when='now')
+                app.update()
+                chooser.assert_called_once()
+            self.assertEqual(app.source.get(), 'C:/picked')
+        finally:
+            close_app(app)
+
     def test_highlight_positions_across_lines_and_non_bmp_text(self):
         app = make_app()
         try:
@@ -148,7 +196,8 @@ class ResultLayoutTests(unittest.TestCase):
     def test_tab_and_shift_tab_leave_text_boxes_without_editing_them(self):
         app = make_app()
         try:
-            for tab, box in ((1, app.keywords), (2, app.safe_keywords), (2, app.safe_clean), (0, app.detail)):
+            for tab, box in ((1, app.keywords), (2, app.safe_keywords), (2, app.safe_clean), (0, app.detail),
+                             (3, app.raw_text)):
                 app.tabs.select(tab)
                 app.update()
                 before = box.get('1.0', 'end')
