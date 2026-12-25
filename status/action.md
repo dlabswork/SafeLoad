@@ -5,7 +5,7 @@ Complete independently authorized AI work. Human-owned settings and approvals re
 
 ## AI Work — Detailed coverage and proof
 
-- [desktop-testing / A101](prompts/desktop-testing--desktop.md): **failed** — 4. Functional, negative and state-transition correctness. — Office enumerated values outside FIXED_WORDS can still be reversed when they contain a keyword. Needs the user's permission to download the ECMA-376 XML schemas (Transitional and Strict, from ecma-international.org) to generate the full list, or the schema files placed locally. Installed python-docx and python-pptx hold only part of the values. (Updated: 2026-12-25T07:30:39.504Z). Close it with dlw mark.
+- [desktop-testing / A101](prompts/desktop-testing--desktop.md): **failed** — 4. Functional, negative and state-transition correctness. — Enumerated values done: office_values.py generated from the ECMA-376 5th edition schemas, 57 tests OK, see test/evidence/dlw-agent-2026-12-25-office.md (files not opened in Microsoft Office). Still open: Word field codes (PAGE) and Excel function names (SUM) are reversed when they match a keyword. Needs an owner decision: keep those names and report the match, or rewrite them as now. (Updated: 2026-12-25T07:45:36.846Z). Close it with dlw mark.
 - [desktop-testing / A104](prompts/desktop-testing--desktop.md): **blocked** — 7. Storage, upgrade and backup compatibility. — Storage faults and settings upgrade/rollback passed; no backup feature exists. &lt;PLACEHOLDER: installer upgrade run via CI or approved execution policy&gt; (Updated: 2026-12-24T16:54:21.815Z). Close it with dlw mark.
 
 ## AI Work — Evidence reuse and release decisions

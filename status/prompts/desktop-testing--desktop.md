@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Desktop complete verification
 
-Prompt: desktop-testing; Platform: desktop; Revision: 175.
-Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-25T07:30:39.504Z; Last Completed Run: Never.
+Prompt: desktop-testing; Platform: desktop; Revision: 176.
+Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-25T07:45:36.846Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -908,11 +908,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A101 — Detailed coverage and proof
 
-Status: failed; Owner: ai; Updated: 2026-12-25T07:30:39.504Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T07:45:36.846Z.
 
 4. Functional, negative and state-transition correctness.
 
-Note: Office enumerated values outside FIXED_WORDS can still be reversed when they contain a keyword. Needs the user's permission to download the ECMA-376 XML schemas (Transitional and Strict, from ecma-international.org) to generate the full list, or the schema files placed locally. Installed python-docx and python-pptx hold only part of the values..
+Note: Enumerated values done: office_values.py generated from the ECMA-376 5th edition schemas, 57 tests OK, see test/evidence/dlw-agent-2026-12-25-office.md (files not opened in Microsoft Office). Still open: Word field codes (PAGE) and Excel function names (SUM) are reversed when they match a keyword. Needs an owner decision: keep those names and report the match, or rewrite them as now..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9d95e4065e03fe98e331b045c582f24403802a51cb4778ae3b4f0287c69d2f97), tests/test_fixes.py (fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220).
 
 ### A102 — Detailed coverage and proof
@@ -1218,3 +1218,4 @@ Evidence: None.
 - 2026-12-25T07:30:39.504Z | agent:claude | item | A80 =&gt; failed: Downloaded-file mark and file permissions are kept (committed). Needs the owner: a code-signing certificate or signed build (executable is NotSigned) and a named residual-risk owner. XXE, oversize, junction, secret scan and OSV passed earlier. | No Snapshot
 - 2026-12-25T07:30:39.504Z | agent:claude | item | A93 =&gt; failed: 51d663d: keyboard navigation, focus, MSAA names and roles, 100 to 225% text and dark theme checked from source on Windows 11 with a simulated 1024x768 screen. Packaged build succeeds but Application Control blocks it (WinError 4551). Needs: a signed or allow-listed build, or a clean Windows 10/11 machine, and a real display at 150% or more. | No Snapshot
 - 2026-12-25T07:30:39.504Z | agent:claude | item | A101 =&gt; failed: Office enumerated values outside FIXED_WORDS can still be reversed when they contain a keyword. Needs the user's permission to download the ECMA-376 XML schemas (Transitional and Strict, from ecma-international.org) to generate the full list, or the schema files placed locally. Installed python-docx and python-pptx hold only part of the values. | No Snapshot
+- 2026-12-25T07:45:36.846Z | agent:claude | item | A101 =&gt; failed: Enumerated values done: office_values.py generated from the ECMA-376 5th edition schemas, 57 tests OK, see test/evidence/dlw-agent-2026-12-25-office.md (files not opened in Microsoft Office). Still open: Word field codes (PAGE) and Excel function names (SUM) are reversed when they match a keyword. Needs an owner decision: keep those names and report the match, or rewrite them as now. | No Snapshot

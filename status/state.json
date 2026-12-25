@@ -2978,9 +2978,9 @@
       "platform": "desktop",
       "title": "Desktop complete verification",
       "source_digest": "4574dac6a33fa92b9280d1108e459cc2fa5aa0741912f2ab95c64a791616082a",
-      "revision": 175,
+      "revision": 176,
       "created_at": "2026-12-24T02:35:43.400Z",
-      "updated_at": "2026-12-25T07:30:39.504Z",
+      "updated_at": "2026-12-25T07:45:36.846Z",
       "last_run_at": null,
       "checkpoint": null,
       "items": [
@@ -4529,7 +4529,7 @@
           "text": "4. Functional, negative and state-transition correctness.",
           "state": "failed",
           "owner": "ai",
-          "note": "Office enumerated values outside FIXED_WORDS can still be reversed when they contain a keyword. Needs the user's permission to download the ECMA-376 XML schemas (Transitional and Strict, from ecma-international.org) to generate the full list, or the schema files placed locally. Installed python-docx and python-pptx hold only part of the values.",
+          "note": "Enumerated values done: office_values.py generated from the ECMA-376 5th edition schemas, 57 tests OK, see test/evidence/dlw-agent-2026-12-25-office.md (files not opened in Microsoft Office). Still open: Word field codes (PAGE) and Excel function names (SUM) are reversed when they match a keyword. Needs an owner decision: keep those names and report the match, or rewrite them as now.",
           "evidence": [
             {
               "path": "test/evidence/dlw-agent-2026-12-24.md",
@@ -4540,7 +4540,7 @@
               "digest": "fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220"
             }
           ],
-          "updated_at": "2026-12-25T07:30:39.504Z",
+          "updated_at": "2026-12-25T07:45:36.846Z",
           "custom": false
         },
         {
@@ -6497,6 +6497,16 @@
           },
           "action": "item",
           "note": "A101 => failed: Office enumerated values outside FIXED_WORDS can still be reversed when they contain a keyword. Needs the user's permission to download the ECMA-376 XML schemas (Transitional and Strict, from ecma-international.org) to generate the full list, or the schema files placed locally. Installed python-docx and python-pptx hold only part of the values.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-25T07:45:36.846Z",
+          "actor": {
+            "type": "agent",
+            "id": "claude"
+          },
+          "action": "item",
+          "note": "A101 => failed: Enumerated values done: office_values.py generated from the ECMA-376 5th edition schemas, 57 tests OK, see test/evidence/dlw-agent-2026-12-25-office.md (files not opened in Microsoft Office). Still open: Word field codes (PAGE) and Excel function names (SUM) are reversed when they match a keyword. Needs an owner decision: keep those names and report the match, or rewrite them as now.",
           "snapshot": null
         }
       ]
