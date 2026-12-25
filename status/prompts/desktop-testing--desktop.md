@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Desktop complete verification
 
-Prompt: desktop-testing; Platform: desktop; Revision: 170.
-Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-25T02:55:03.049Z; Last Completed Run: Never.
+Prompt: desktop-testing; Platform: desktop; Revision: 171.
+Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-25T06:41:52.989Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -692,11 +692,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A77 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-25T02:55:03.049Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T06:41:52.989Z.
 
 - VM05 Visual and interaction: inspect captures/diffs with fixed fonts, assets, clock, renderer and fixtures. Test keyboard/focus, screen reader, touch, large text, zoom/reflow, themes/appearance, every supported language and reduced motion. Cover critical journeys individually; justify secondary pairwise sampling. Never hide failures with baseline/tolerance changes.
 
-Note: Screen reader names and dark theme added in baa0335. Still unverified: large text and reduced motion..
+Note: d0b40c1: Windows Text size and animation-effects settings are now honoured. Layout measured on a 1024x768 screen: no clipped control at 100, 150 or 200%, but at 200% the results list and footer are pushed off that screen. Not checked: keyboard and focus pass, touch, screen reader by ear..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (4a6dff3057fe716c05d34bfcee5e3147bff36b053cf53e63fab39ef9d6337681), tests/test_fixes.py (ac6178b0790319fa9258d648cb783997d2db130b71775a5f79e1e4fa43d6a8fc).
 
 ### A78 — Evidence reuse and release decisions
@@ -1213,3 +1213,4 @@ Evidence: None.
 - 2026-12-25T02:55:03.049Z | agent:claude | item | A8 =&gt; done: baa0335: package_release.py keeps dist/SafeLoad-Windows-x64.zip (published link name) and copies it with SHA-256 to out/desktop/&lt;version&gt;/safeload-&lt;version&gt;-windows-x64.zip; mapping in docs/PROJECT_STRUCTURE.md. Run on a dummy bundle. | No Snapshot
 - 2026-12-25T02:55:03.049Z | agent:claude | item | A39 =&gt; done: baa0335: accessible names supplied; icon provenance recorded in README (added in commit f43daf5, no third-party source recorded). | No Snapshot
 - 2026-12-25T02:55:03.049Z | agent:claude | item | A54 =&gt; blocked: baa0335: static check runs with the tests; local build takes its version from the latest tag. Waiting on a person: staging smoke, rollback rehearsal, release approval. | No Snapshot
+- 2026-12-25T06:41:52.989Z | agent:claude | item | A77 =&gt; failed: d0b40c1: Windows Text size and animation-effects settings are now honoured. Layout measured on a 1024x768 screen: no clipped control at 100, 150 or 200%, but at 200% the results list and footer are pushed off that screen. Not checked: keyboard and focus pass, touch, screen reader by ear. | No Snapshot
