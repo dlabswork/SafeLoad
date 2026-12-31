@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Desktop complete verification
 
-Prompt: desktop-testing; Platform: desktop; Revision: 176.
-Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-25T07:45:36.846Z; Last Completed Run: Never.
+Prompt: desktop-testing; Platform: desktop; Revision: 178.
+Created: 2026-12-24T02:35:43.400Z; Updated: 2026-12-29T15:12:43.777Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -908,12 +908,12 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (734642608827551131470d82e7e8766
 
 ### A101 — Detailed coverage and proof
 
-Status: failed; Owner: ai; Updated: 2026-12-25T07:45:36.846Z.
+Status: failed; Owner: ai; Updated: 2026-12-29T15:12:43.777Z.
 
 4. Functional, negative and state-transition correctness.
 
-Note: Enumerated values done: office_values.py generated from the ECMA-376 5th edition schemas, 57 tests OK, see test/evidence/dlw-agent-2026-12-25-office.md (files not opened in Microsoft Office). Still open: Word field codes (PAGE) and Excel function names (SUM) are reversed when they match a keyword. Needs an owner decision: keep those names and report the match, or rewrite them as now..
-Evidence: test/evidence/dlw-agent-2026-12-24.md (9d95e4065e03fe98e331b045c582f24403802a51cb4778ae3b4f0287c69d2f97), tests/test_fixes.py (fa329a54b635902073e2e24ca794b90fc3f05af7bffd5e9732d509736e908220).
+Note: Current full runner executed all 57 tests, with zero static problems. Existing unresolved functional choice remains: rewriting matching Word field codes (e.g. PAGE) or Excel formula functions (e.g. SUM) changes their meaning. Owner decides whether to preserve and report or rewrite them; Microsoft Office not run..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9d95e4065e03fe98e331b045c582f24403802a51cb4778ae3b4f0287c69d2f97), test/evidence/dlw-machine-2026-12-29.md (5c5747c0a445d701aa548556c53b2e7b0427ddaa3f776b527b6cd461d9be39c8).
 
 ### A102 — Detailed coverage and proof
 
@@ -1040,6 +1040,15 @@ Decide whether MakeItSafe must keep a backup before rewriting files: &lt;PLACEHO
 
 Note: Needed to close G05..
 Evidence: None.
+
+### A116 — Machine verification
+
+Status: done; Owner: ai; Updated: 2026-12-29T15:11:29.613Z.
+
+Record the 2026-12-29 machine verification result and remaining blockers.
+
+Note: All 57 tests and static checks passed. Signing, hands-on accessibility, and Office field-code policy stay open..
+Evidence: test/evidence/dlw-machine-2026-12-29.md (5c5747c0a445d701aa548556c53b2e7b0427ddaa3f776b527b6cd461d9be39c8).
 
 ## History
 
@@ -1219,3 +1228,5 @@ Evidence: None.
 - 2026-12-25T07:30:39.504Z | agent:claude | item | A93 =&gt; failed: 51d663d: keyboard navigation, focus, MSAA names and roles, 100 to 225% text and dark theme checked from source on Windows 11 with a simulated 1024x768 screen. Packaged build succeeds but Application Control blocks it (WinError 4551). Needs: a signed or allow-listed build, or a clean Windows 10/11 machine, and a real display at 150% or more. | No Snapshot
 - 2026-12-25T07:30:39.504Z | agent:claude | item | A101 =&gt; failed: Office enumerated values outside FIXED_WORDS can still be reversed when they contain a keyword. Needs the user's permission to download the ECMA-376 XML schemas (Transitional and Strict, from ecma-international.org) to generate the full list, or the schema files placed locally. Installed python-docx and python-pptx hold only part of the values. | No Snapshot
 - 2026-12-25T07:45:36.846Z | agent:claude | item | A101 =&gt; failed: Enumerated values done: office_values.py generated from the ECMA-376 5th edition schemas, 57 tests OK, see test/evidence/dlw-agent-2026-12-25-office.md (files not opened in Microsoft Office). Still open: Word field codes (PAGE) and Excel function names (SUM) are reversed when they match a keyword. Needs an owner decision: keep those names and report the match, or rewrite them as now. | No Snapshot
+- 2026-12-29T15:11:29.613Z | agent:codex | item | U-588bf3d8-0ae2-4df2-9bd1-072ddeaa1503 =&gt; done: All 57 tests and static checks passed. Signing, hands-on accessibility, and Office field-code policy stay open. | No Snapshot
+- 2026-12-29T15:12:43.777Z | agent:codex | item | A101 =&gt; failed: Current full runner executed all 57 tests, with zero static problems. Existing unresolved functional choice remains: rewriting matching Word field codes (e.g. PAGE) or Excel formula functions (e.g. SUM) changes their meaning. Owner decides whether to preserve and report or rewrite them; Microsoft Office not run. | No Snapshot

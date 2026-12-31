@@ -5,7 +5,7 @@ Complete independently authorized AI work. Human-owned settings and approvals re
 
 ## AI Work — Detailed coverage and proof
 
-- [desktop-testing / A101](prompts/desktop-testing--desktop.md): **failed** — 4. Functional, negative and state-transition correctness. — Enumerated values done: office_values.py generated from the ECMA-376 5th edition schemas, 57 tests OK, see test/evidence/dlw-agent-2026-12-25-office.md (files not opened in Microsoft Office). Still open: Word field codes (PAGE) and Excel function names (SUM) are reversed when they match a keyword. Needs an owner decision: keep those names and report the match, or rewrite them as now. (Updated: 2026-12-25T07:45:36.846Z). Close it with dlw mark.
+- [desktop-testing / A101](prompts/desktop-testing--desktop.md): **failed** — 4. Functional, negative and state-transition correctness. — Current full runner executed all 57 tests, with zero static problems. Existing unresolved functional choice remains: rewriting matching Word field codes (e.g. PAGE) or Excel formula functions (e.g. SUM) changes their meaning. Owner decides whether to preserve and report or rewrite them; Microsoft Office not run. (Updated: 2026-12-29T15:12:43.777Z). Close it with dlw mark.
 - [desktop-testing / A104](prompts/desktop-testing--desktop.md): **blocked** — 7. Storage, upgrade and backup compatibility. — Storage faults and settings upgrade/rollback passed; no backup feature exists. &lt;PLACEHOLDER: installer upgrade run via CI or approved execution policy&gt; (Updated: 2026-12-24T16:54:21.815Z). Close it with dlw mark.
 
 ## AI Work — Evidence reuse and release decisions
